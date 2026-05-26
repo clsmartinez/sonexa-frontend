@@ -1,22 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+
 import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-iniciar-sesion',
   standalone:true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './iniciar-sesion.component.html',
   styleUrl: './iniciar-sesion.component.css'
 })
 export class IniciarSesionComponent implements OnInit {
-  email = '';
-  password = '';
+  formularioLogin!: FormGroup;
+
   mensaxeErro = '';
 
   constructor(
+    private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
   ) {}
@@ -24,16 +26,25 @@ export class IniciarSesionComponent implements OnInit {
   ngOnInit(): void {
     if (this.authService.estaLogueado()) {
       this.router.navigate(['/perfil']);
+      return;
     }
+
+    this.formularioLogin = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required]]
+    });
   }
 
   iniciarSesion(): void {
-    const datos = {
-      email: this.email,
-      password: this.password
-    };
+    this.mensaxeErro = '';
 
-    this.authService.login(datos).subscribe({
+    if (this.formularioLogin.invalid) {
+      this.formularioLogin.markAllAsTouched();
+      this.mensaxeErro = 'Completa correctamente todos os campos.';
+      return;
+    }
+
+    this.authService.login(this.formularioLogin.value).subscribe({
       next: resposta => {
         this.authService.gardarSesion(resposta);
         this.router.navigate(['/perfil']);
@@ -48,5 +59,10 @@ export class IniciarSesionComponent implements OnInit {
         }
       }
     });
+  }
+
+  campoInvalido(campo: string): boolean {
+    const control = this.formularioLogin.get(campo);
+    return !!control && control.invalid && control.touched;
   }
 }

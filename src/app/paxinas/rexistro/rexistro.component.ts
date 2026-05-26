@@ -1,6 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+  AbstractControl,
+  ValidationErrors
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../servizos/auth.service';
@@ -8,21 +15,18 @@ import { AuthService } from '../../servizos/auth.service';
 @Component({
   selector: 'app-rexistro',
   standalone:true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './rexistro.component.html',
   styleUrl: './rexistro.component.css'
 })
 export class RexistroComponent implements OnInit {
-  name = '';
-  nome_usuario = '';
-  email = '';
-  password = '';
-  repetirPassword = '';
+  formularioRexistro!: FormGroup;
 
   mensaxeErro = '';
   mensaxeExito = '';
 
   constructor(
+    private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
   ) {}
@@ -30,28 +34,38 @@ export class RexistroComponent implements OnInit {
   ngOnInit(): void {
     if (this.authService.estaLogueado()) {
       this.router.navigate(['/perfil']);
+      return;
     }
+
+    this.formularioRexistro = this.fb.group(
+      {
+        name: ['', [Validators.required, Validators.minLength(2)]],
+        nome_usuario: ['', [Validators.required, Validators.minLength(3)]],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        repetirPassword: ['', [Validators.required]]
+      },
+      {
+        validators: this.contrasinaisCoinciden
+      }
+    );
   }
 
   rexistrarse(): void {
     this.mensaxeErro = '';
     this.mensaxeExito = '';
 
-    if (this.password !== this.repetirPassword) {
-      this.mensaxeErro = 'As contrasinais non coinciden.';
-      return;
-    }
-
-    if (this.password.length < 6) {
-      this.mensaxeErro = 'A contrasinal debe ter como mínimo 6 caracteres.';
+    if (this.formularioRexistro.invalid) {
+      this.formularioRexistro.markAllAsTouched();
+      this.mensaxeErro = 'Revisa os campos do formulario.';
       return;
     }
 
     const datos = {
-      name: this.name.trim(),
-      nome_usuario: this.nome_usuario.trim(),
-      email: this.email.trim(),
-      password: this.password
+      name: this.formularioRexistro.value.name.trim(),
+      nome_usuario: this.formularioRexistro.value.nome_usuario.trim(),
+      email: this.formularioRexistro.value.email.trim(),
+      password: this.formularioRexistro.value.password
     };
 
     this.authService.rexistro(datos).subscribe({
@@ -73,5 +87,28 @@ export class RexistroComponent implements OnInit {
         }
       }
     });
+  }
+
+  campoInvalido(campo: string): boolean {
+    const control = this.formularioRexistro.get(campo);
+    return !!control && control.invalid && control.touched;
+  }
+
+  contrasinaisNonCoinciden(): boolean {
+    return (
+      this.formularioRexistro.hasError('contrasinaisNonCoinciden') &&
+      !!this.formularioRexistro.get('repetirPassword')?.touched
+    );
+  }
+
+  private contrasinaisCoinciden(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('password')?.value;
+    const repetirPassword = control.get('repetirPassword')?.value;
+
+    if (!password || !repetirPassword) {
+      return null;
+    }
+
+    return password === repetirPassword ? null : { contrasinaisNonCoinciden: true };
   }
 }

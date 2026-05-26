@@ -9,60 +9,74 @@
     {{ mensaxeExito }}
   </p>
 
-  <form class="formulario-rexistro" (ngSubmit)="rexistrarse()">
+  <form
+    class="formulario-rexistro"
+    [formGroup]="formularioRexistro"
+    (ngSubmit)="rexistrarse()"
+  >
     <label>
       Nome completo:
       <input
         type="text"
-        name="name"
-        [(ngModel)]="name"
+        formControlName="name"
         placeholder="Ex: Carlos Martínez"
-        required
       >
     </label>
+
+    <small class="erro-campo" *ngIf="campoInvalido('name')">
+      O nome é obrigatorio.
+    </small>
 
     <label>
       Nome de usuario:
       <input
         type="text"
-        name="nome_usuario"
-        [(ngModel)]="nome_usuario"
+        formControlName="nome_usuario"
         placeholder="Ex: carlosmusic"
-        required
       >
     </label>
+
+    <small class="erro-campo" *ngIf="campoInvalido('nome_usuario')">
+      O nome de usuario debe ter polo menos 3 caracteres.
+    </small>
 
     <label>
       Correo:
       <input
         type="email"
-        name="email"
-        [(ngModel)]="email"
+        formControlName="email"
         placeholder="correo@exemplo.com"
-        required
       >
     </label>
+
+    <small class="erro-campo" *ngIf="campoInvalido('email')">
+      Introduce un correo válido.
+    </small>
 
     <label>
       Contrasinal:
       <input
         type="password"
-        name="password"
-        [(ngModel)]="password"
+        formControlName="password"
         placeholder="Mínimo 6 caracteres"
-        required
       >
     </label>
+
+    <small class="erro-campo" *ngIf="campoInvalido('password')">
+      A contrasinal debe ter como mínimo 6 caracteres.
+    </small>
 
     <label>
       Repetir contrasinal:
       <input
         type="password"
-        name="repetirPassword"
-        [(ngModel)]="repetirPassword"
-        required
+        formControlName="repetirPassword"
       >
     </label>
+
+    <small class="erro-campo" *ngIf="contrasinaisNonCoinciden()">
+      As contrasinais non coinciden.
+    </small>
 
     <button class="botón" type="submit">
       Crear conta
@@ -71,6 +85,7 @@
 
   <div class="ligazon-formulario">
     <span>Xa tes conta?</span>
+
     <a routerLink="/iniciar-sesion" class="botón">
       Iniciar sesión
     </a>
