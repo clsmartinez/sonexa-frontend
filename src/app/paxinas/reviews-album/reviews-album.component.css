@@ -1,0 +1,70 @@
+.reviews-album {
+  min-height: 760px;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+.cabecera-reviews {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.cabecera-reviews h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.cabecera-reviews p {
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.lista-reviews-completa {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.tarxeta-review-completa {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.review-superior {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.review-superior p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.review-superior span {
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.tarxeta-review-completa strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 8px;
+}
+
+.tarxeta-review-completa small {
+  display: block;
+  color: #444444;
+  line-height: 1.5;
+}

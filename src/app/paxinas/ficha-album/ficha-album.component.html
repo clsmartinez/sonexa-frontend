@@ -1,0 +1,155 @@
+<section class="ficha-album contedor">
+  <p class="estado-carga" *ngIf="cargando">
+    Cargando álbum...
+  </p>
+
+  <p class="mensaxe-album" *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <p class="mensaxe-album" *ngIf="mensaxeExito">
+    {{ mensaxeExito }}
+  </p>
+  <ng-container *ngIf="album && !cargando">
+    <section class="resumo-album">
+      <div class="datos-album">
+
+
+        <h1>{{ album.titulo }}</h1>
+        <h2>{{ album.artista }}</h2>
+
+        <div class="caixa-puntuacion">
+          <span>Puntúa:</span>
+
+          <div class="estrelas-clickables">
+            <button type="button" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHoverRapida = estrela"
+              (mouseleave)="estrelaHoverRapida = 0" (click)="puntuarRapido(estrela)"
+              [class.activa]="estrela <= (estrelaHoverRapida || puntuacionRapida)">
+              ★
+            </button>
+          </div>
+        </div>
+
+        <p class="media">
+          Nota media:
+          <strong>{{ obterNotaMedia() }}</strong>
+        </p>
+
+        <p class="media" *ngIf="cancions.length > 1">
+          Número de cancións:
+          <strong>{{ album.numeroCancions }}</strong>
+        </p>
+
+        <div class="botons-escoita" *ngIf="album.enlace">
+          <a [href]="album.enlace" target="_blank" class="boton-escoita">
+            Ver álbum
+          </a>
+        </div>
+
+        <a class="etiqueta-blog-album" *ngIf="postsBlogAlbum.length > 0" [routerLink]="['/blog', postsBlogAlbum[0].id]">
+          Descubre máis en Sonexa Blog
+        </a>
+      </div>
+
+      <img [src]="album.portada" [alt]="'Portada de ' + album.titulo" class="portada-album">
+    </section>
+
+    <section class="detalle-album">
+      <div class="lista-cancions">
+        <h2>Lista de cancións</h2>
+
+        <ol *ngIf="cancions.length > 1">
+          <li *ngFor="let cancion of cancions">
+            {{ cancion.titulo }}
+          </li>
+        </ol>
+
+        <p class="sen-cancions" *ngIf="cancions.length === 1 || cancions.length === 0">
+          Este disco é un single/EP.
+        </p>
+      </div>
+
+      <div class="reseñas">
+        <div class="cabecera-reseñas">
+          <h2>Reseñas</h2>
+
+          <button class="boton-review" type="button" (click)="abrirFormularioReview()">
+            {{ amosarFormularioReview ? 'Cancelar' : 'Añadir reseña' }}
+          </button>
+        </div>
+
+        <small class="aviso-login" *ngIf="!authService.estaLogueado()">
+          Inicia sesión para poder escribir unha reseña.
+        </small>
+
+        <form class="formulario-review" *ngIf="amosarFormularioReview" (ngSubmit)="gardarReview()">
+          <label>
+            Título:
+            <input type="text" name="titulo" [(ngModel)]="novaReview.titulo" placeholder="Ex: Un disco imprescindible">
+          </label>
+
+          <label>
+            Puntuación:
+            <div class="estrelas-formulario">
+              <button type="button" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHover = estrela"
+                (mouseleave)="estrelaHover = 0" (click)="seleccionarPuntuacion(estrela)"
+                [class.activa]="estrela <= (estrelaHover || novaReview.puntuacion)">
+                ★
+              </button>
+            </div>
+          </label>
+
+          <label>
+            Descrición:
+            <textarea name="contido" [(ngModel)]="novaReview.contido"
+              placeholder="Escribe a túa opinión sobre o álbum..."></textarea>
+          </label>
+
+          <button class="botón" type="submit">
+            Gardar reseña
+          </button>
+        </form>
+
+        <section class="lista-reseñas">
+          <article class="tarxeta-reseña" *ngFor="let review of reviewsVisibles()">
+            <div class="review-superior">
+              <p>
+                {{ review.user?.nome_usuario || review.user?.name || 'Usuario' }} dixo:
+              </p>
+
+              <span class="estrelas-review">
+                {{ obterEstrelas(review.puntuacion) }}
+              </span>
+            </div>
+
+            <strong>
+              {{ review.titulo || 'Review sen título' }}
+            </strong>
+
+            <small *ngIf="review.contido">
+              {{ review.contido }}
+            </small>
+
+            <small *ngIf="!review.contido">
+              Sen descrición.
+            </small>
+
+            <button class="boton-eliminar-review" type="button" *ngIf="eMinaReview(review)"
+              (click)="eliminarReview(review.id)">
+              Eliminar
+            </button>
+          </article>
+
+          <p class="sen-reseñas" *ngIf="reviews.length === 0">
+            Aínda non hai reseñas para este álbum.
+          </p>
+
+          <a class="ver-todas-reseñas" *ngIf="reviews.length > 3 && album"
+            [routerLink]="['/album', album.id, 'reviews']">
+            Ver todas as reseñas
+          </a>
+        </section>
+      </div>
+    </section>
+  </ng-container>
+</section>

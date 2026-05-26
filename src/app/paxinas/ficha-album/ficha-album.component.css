@@ -1,0 +1,528 @@
+.ficha-album {
+  min-height: 780px;
+}
+
+.resumo-album {
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: center;
+  gap: 64px;
+  padding: 56px 96px;
+}
+
+.nomeAlbum {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 800;
+  margin: 0;
+}
+
+.datos-album h1 {
+  font-size: 36px;
+  
+}
+
+.caixa-puntuacion {
+  width: 360px;
+  min-height: 56px;
+  background-color: var(--cor-caixa);
+  color: var(--cor-caixa-texto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 28px;
+  margin-bottom: 10px;
+}
+
+.control-puntuacion {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.boton-estrela {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  padding: 0;
+}
+
+.boton-estrela.activa,
+.boton-estrela:hover,
+.boton-estrela:focus-visible {
+  color: #f6c343;
+}
+
+.boton-estrela:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mensaxe-puntuacion {
+  min-height: 20px;
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.media {
+  font-weight: 700;
+}
+
+.media strong {
+  margin-left: 80px;
+}
+
+.portada-album {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+}
+
+.detalle-album {
+  border-top: 1px solid var(--cor-bordo);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding: 48px 96px 72px;
+}
+
+.detalle-album h2 {
+  font-size: 24px;
+  margin-bottom: 32px;
+}
+
+.lista-cancions ol {
+  line-height: 2;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.botons-escoita {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+}
+
+.boton-escoita {
+  background-color: #000;
+  border: 1px solid #222;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.tarxeta-reseña {
+  background-color: var(--cor-caixa);
+  color: var(--cor-caixa-texto);
+  padding: 16px 22px;
+  margin-bottom: 24px;
+  min-height: 74px;
+  position: relative;
+}
+
+.tarxeta-reseña p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.tarxeta-reseña .estrelas {
+  position: absolute;
+  right: 22px;
+  top: 14px;
+}
+
+.mais-reseñas {
+  display: block;
+  text-align: center;
+  margin-top: 28px;
+  font-weight: 700;
+}
+
+h2{
+  margin-bottom: 40px;
+}
+
+
+.reseñas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bloque-puntuacion {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.bloque-puntuacion p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.bloque-puntuacion small {
+  display: block;
+  margin-top: 10px;
+  color: var(--cor-texto-suave);
+}
+
+.estrelas-clickables {
+  display: flex;
+  gap: 6px;
+}
+
+.estrelas-clickables button,
+.estrelas-formulario button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 27px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.estrelas-clickables button:hover,
+.estrelas-formulario button:hover,
+.estrelas-formulario button.activa {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.boton-review {
+  width: fit-content;
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 800;
+}
+
+.formulario-review {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 20px;
+  border-radius: 10px;
+  display: grid;
+  gap: 16px;
+}
+
+.formulario-review label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.formulario-review input,
+.formulario-review textarea,
+.formulario-review select {
+  width: 100%;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.formulario-review textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.estrelas-formulario {
+  display: flex;
+  gap: 4px;
+}
+
+.estrelas-formulario button {
+  color: #111111;
+}
+
+.lista-reseñas {
+  display: grid;
+  gap: 18px;
+}
+
+.tarxeta-reseña {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 18px 20px;
+  border-radius: 10px;
+  min-height: 90px;
+}
+
+.review-superior {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.review-superior p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.estrelas-review {
+  color: #111111;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.tarxeta-reseña strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.tarxeta-reseña small {
+  display: block;
+  color: #444444;
+  line-height: 1.5;
+}
+
+.sen-reseñas {
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+.mensaxe-album {
+  width: fit-content;
+  max-width: min(90%, 720px);
+  margin: 20px auto;
+  background-color: rgba(36, 75, 143, 0.95);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.estrelas-clickables button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.estrelas-clickables button:hover,
+.estrelas-clickables button.activa {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.estrelas-formulario button {
+  border: none;
+  background: transparent;
+  color: #111111;
+  font-size: 28px;
+  cursor: pointer;
+  opacity: 0.35;
+}
+
+.estrelas-formulario button.activa,
+.estrelas-formulario button:hover {
+  opacity: 1;
+}
+
+.cabecera-reseñas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.aviso-login {
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+.boton-review {
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 800;
+}
+
+.formulario-review {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 20px;
+  border-radius: 12px;
+  display: grid;
+  gap: 16px;
+}
+
+.formulario-review label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.formulario-review input,
+.formulario-review textarea {
+  width: 100%;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.formulario-review textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.estrelas-formulario {
+  display: flex;
+  gap: 4px;
+}
+
+.estrelas-formulario button {
+  border: none;
+  background: transparent;
+  color: #111111;
+  font-size: 32px;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.estrelas-formulario button.activa {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.estrelas-formulario button:hover {
+  opacity: 1;
+}
+
+.estrelas-review {
+  color: #111111;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.ver-todas-reseñas {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.ver-todas-reseñas:hover {
+  opacity: 0.85;
+}
+
+.estrelas-clickables,
+.estrelas-formulario {
+  display: flex;
+  gap: 4px;
+}
+
+.estrelas-clickables button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 30px;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.estrelas-clickables button.activa,
+.estrelas-clickables button:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.estrelas-formulario button {
+  border: none;
+  background: transparent;
+  color: #111111;
+  font-size: 32px;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.estrelas-formulario button.activa,
+.estrelas-formulario button:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.caixa-puntuacion {
+  width: fit-content;
+  min-height: 56px;
+  background-color: var(--cor-caixa);
+  color: var(--cor-caixa-texto);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  margin: 28px 0;
+  border-radius: 8px;
+}
+
+.caixa-puntuacion .estrelas-clickables button {
+  color: #111111;
+}
+
+.boton-eliminar-review {
+  width: fit-content;
+  margin-top: 10px;
+  background-color: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-eliminar-review:hover {
+  background-color: #b00020;
+  color: #ffffff;
+}
+
+.etiqueta-blog-album {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 18px;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 800;
+}
+
+.etiqueta-blog-album:hover {
+  opacity: 0.85;
+}

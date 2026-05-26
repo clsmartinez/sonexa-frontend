@@ -1,0 +1,78 @@
+<section class="rexistro contedor">
+  <h1>Crear conta</h1>
+
+  <p class="mensaxe-rexistro mensaxe-erro" *ngIf="mensaxeErro">
+    {{ mensaxeErro }}
+  </p>
+
+  <p class="mensaxe-rexistro mensaxe-correcta" *ngIf="mensaxeExito">
+    {{ mensaxeExito }}
+  </p>
+
+  <form class="formulario-rexistro" (ngSubmit)="rexistrarse()">
+    <label>
+      Nome completo:
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Ex: Carlos Martínez"
+        required
+      >
+    </label>
+
+    <label>
+      Nome de usuario:
+      <input
+        type="text"
+        name="nome_usuario"
+        [(ngModel)]="nome_usuario"
+        placeholder="Ex: carlosmusic"
+        required
+      >
+    </label>
+
+    <label>
+      Correo:
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="correo@exemplo.com"
+        required
+      >
+    </label>
+
+    <label>
+      Contrasinal:
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Mínimo 6 caracteres"
+        required
+      >
+    </label>
+
+    <label>
+      Repetir contrasinal:
+      <input
+        type="password"
+        name="repetirPassword"
+        [(ngModel)]="repetirPassword"
+        required
+      >
+    </label>
+
+    <button class="botón" type="submit">
+      Crear conta
+    </button>
+  </form>
+
+  <div class="ligazon-formulario">
+    <span>Xa tes conta?</span>
+    <a routerLink="/iniciar-sesion" class="botón">
+      Iniciar sesión
+    </a>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+<section class="inicio contedor">
+  <section class="hero-inicio">
+    <div class="texto-hero">
+      <h1>SONEXA</h1>
+
+      <p>
+        Descubre álbums, consulta reseñas e comparte a túa opinión sobre a música que escoitas.
+      </p>
+
+      <a routerLink="/blog" class="botón">
+        Ir ao blog
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion-inicio seccion-blog-inicio">
+    <div class="titulo-seccion">
+      <h2>Última entrada do blog</h2>
+      <a routerLink="/blog">Ver blog</a>
+    </div>
+
+    <p class="estado-carga" *ngIf="cargandoBlog">
+      Cargando última entrada...
+    </p>
+
+    <p class="mensaxe-inicio" *ngIf="mensaxeBlog">
+      {{ mensaxeBlog }}
+    </p>
+
+    <article class="entrada-destacada" *ngIf="ultimoPost && !cargandoBlog">
+      <img
+        [src]="blogService.obterUrlImaxe(ultimoPost.imaxe)"
+        [alt]="'Imaxe de ' + ultimoPost.titulo"
+      >
+
+      <div class="contido-entrada-destacada">
+        <small>Sonexa Blog</small>
+
+        <h3>{{ ultimoPost.titulo }}</h3>
+
+        <p>
+          {{ ultimoPost.contido | slice:0:210 }}...
+        </p>
+
+        <a [routerLink]="['/blog', ultimoPost.id]" class="botón">
+          Ler máis
+        </a>
+      </div>
+    </article>
+
+    <p class="sen-contido" *ngIf="!ultimoPost && !cargandoBlog && !mensaxeBlog">
+      Aínda non hai entradas publicadas no blog.
+    </p>
+  </section>
+
+  <section class="seccion-inicio">
+    <div class="titulo-seccion">
+      <h2>Álbums populares</h2>
+      <span>Selección destacada</span>
+    </div>
+
+    <p class="estado-carga" *ngIf="cargandoAlbums">
+      Cargando álbums populares...
+    </p>
+
+    <p class="mensaxe-inicio" *ngIf="mensaxeAlbums">
+      {{ mensaxeAlbums }}
+    </p>
+
+    <div class="grella-albums" *ngIf="!cargandoAlbums && albumsPopulares.length > 0">
+      <a
+        class="tarxeta-album"
+        *ngFor="let album of albumsPopulares"
+        [routerLink]="['/album', album.id]"
+      >
+        <img
+          [src]="album.portada"
+          [alt]="'Portada de ' + album.titulo"
+        >
+
+        <div class="datos-album">
+          <h3>{{ album.titulo }}</h3>
+          <p>{{ album.artista }}</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="sen-contido" *ngIf="!cargandoAlbums && albumsPopulares.length === 0 && !mensaxeAlbums">
+      Non hai álbums dispoñibles neste momento.
+    </p>
+  </section>
+</section>

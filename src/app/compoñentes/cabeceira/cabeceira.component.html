@@ -1,0 +1,128 @@
+<header class="cabeceira">
+  <div class="cabeceira-superior contedor">
+    <a routerLink="/" class="logo-sonexa">
+      <img src="/media/logo_blanco.png" alt="Sonexa">
+    </a>
+
+    <div class="zona-buscador">
+      <form class="buscador" (ngSubmit)="buscarConEnter()">
+        <select
+          class="selector-busca"
+          name="tipoBusca"
+          [(ngModel)]="tipoBusca"
+          (change)="cambiarTipoBusca()"
+        >
+          <option value="album">Álbum</option>
+          <option value="artista">Artista</option>
+          <option value="perfil">Perfil</option>
+        </select>
+
+        <input
+          type="search"
+          name="busca"
+          [(ngModel)]="termoBusca"
+          (input)="escribirBusca()"
+          (focus)="escribirBusca()"
+          (blur)="ocultarConRetraso()"
+          [placeholder]="
+            tipoBusca === 'album'
+              ? 'Buscar por título de álbum...'
+              : tipoBusca === 'artista'
+                ? 'Buscar por artista...'
+                : 'Buscar perfiles...'
+          "
+          autocomplete="off"
+          aria-label="Buscar en Sonexa"
+        >
+
+        <button
+          type="button"
+          class="boton-pechar"
+          *ngIf="termoBusca.length > 0"
+          (mousedown)="pecharBusca()"
+          aria-label="Pechar busca"
+        >
+          ×
+        </button>
+      </form>
+
+      <section
+        class="panel-resultados"
+        *ngIf="amosarResultados && termoBusca.trim().length >= 2"
+      >
+        <p class="estado-busca" *ngIf="buscando">
+          Buscando resultados...
+        </p>
+
+        <ng-container *ngIf="tipoBusca !== 'perfil'">
+          <button
+            class="resultado-rapido"
+            *ngFor="let album of resultadosRapidos"
+            type="button"
+            (mousedown)="irAoAlbum(album.id)"
+          >
+            <img
+              [src]="album.portada"
+              [alt]="'Portada de ' + album.titulo"
+            >
+
+            <span class="datos-resultado">
+              <strong>{{ album.titulo }}</strong>
+              <small>{{ album.artista }}</small>
+            </span>
+          </button>
+
+          <button
+            class="ver-todos"
+            type="button"
+            *ngIf="resultadosRapidos.length > 0"
+            (mousedown)="buscarConEnter()"
+          >
+            Ver todos os resultados
+          </button>
+        </ng-container>
+
+        <ng-container *ngIf="tipoBusca === 'perfil'">
+          <button
+            class="resultado-rapido resultado-perfil"
+            *ngFor="let usuario of resultadosPerfis"
+            type="button"
+            (mousedown)="irAoPerfil(usuario.id)"
+          >
+            <div class="avatar-busca">
+              {{ usuario.nome_usuario?.charAt(0) || usuario.name.charAt(0) }}
+            </div>
+
+            <span class="datos-resultado">
+              <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
+              <small>Perfil · {{ usuario.rol }}</small>
+            </span>
+          </button>
+        </ng-container>
+
+        <p
+          class="estado-busca"
+          *ngIf="
+            !buscando &&
+            resultadosRapidos.length === 0 &&
+            resultadosPerfis.length === 0
+          "
+        >
+          Non se atoparon resultados.
+        </p>
+      </section>
+    </div>
+
+    <a routerLink="/iniciar-sesion" class="icona-usuario" aria-label="Iniciar sesión">
+      ◯
+    </a>
+  </div>
+
+  <nav class="navegacion">
+    <div class="contedor navegacion-contido">
+      <a routerLink="/">Páxina Principal</a>
+      <a routerLink="/blog">Blog</a>
+      <a routerLink="/perfil">Ver Perfil</a>
+    </div>
+  </nav>
+</header>

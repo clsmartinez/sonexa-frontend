@@ -1,0 +1,35 @@
+<section class="resultados-busca contedor">
+  <header class="cabeceira-resultados">
+    <h1>Resultados da busca</h1>
+
+    <p *ngIf="termo">
+      Busca por
+      <strong>{{ tipo === 'album' ? 'álbum' : 'artista' }}</strong>:
+      <strong>{{ termo }}</strong>
+    </p>
+  </header>
+
+  <p class="estado-resultados" *ngIf="cargando">
+    Cargando resultados...
+  </p>
+
+  <p class="estado-resultados" *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <div class="grella-resultados" *ngIf="!cargando && albums.length > 0">
+    <a
+      class="tarxeta-resultado"
+      *ngFor="let album of albums"
+      [routerLink]="['/album', album.id]"
+    >
+      <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
+
+      <div class="info-resultado">
+        <h2>{{ album.titulo }}</h2>
+        <p>{{ album.artista }}</p>
+        <span>{{ album.xenero }}</span>
+      </div>
+    </a>
+  </div>
+</section>

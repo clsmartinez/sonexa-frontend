@@ -1,0 +1,38 @@
+<section class="acceso contedor">
+  <h1>Inicia Sesión:</h1>
+
+  <form class="formulario-acceso" (ngSubmit)="iniciarSesion()">
+    <label>
+      Correo:
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+      >
+    </label>
+
+    <label>
+      Contraseña:
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      >
+    </label>
+
+    <p class="mensaxe-erro" *ngIf="mensaxeErro">
+      {{ mensaxeErro }}
+    </p>
+
+    <button class="botón" type="submit">
+      Iniciar Sesión
+    </button>
+  </form>
+
+  <div class="ligazon-formulario">
+    <span>¿Aún no tienes cuenta?</span>
+    <a routerLink="/rexistro" class="botón">Registrarse</a>
+  </div>
+</section>

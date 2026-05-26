@@ -1,0 +1,48 @@
+<section class="reviews-album contedor">
+  <p *ngIf="cargando">
+    Cargando reseñas...
+  </p>
+
+  <p *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <ng-container *ngIf="album && !cargando">
+    <header class="cabecera-reviews">
+      <a [routerLink]="['/album', album.id]" class="volver">
+        Volver ao álbum
+      </a>
+
+      <h1>Reseñas de {{ album.titulo }}</h1>
+      <p>{{ album.artista }}</p>
+    </header>
+
+    <section class="lista-reviews-completa">
+      <article class="tarxeta-review-completa" *ngFor="let review of reviews">
+        <div class="review-superior">
+          <p>
+            {{ review.user?.nome_usuario || review.user?.name || 'Usuario' }} dixo:
+          </p>
+
+          <span>
+            {{ obterEstrelas(review.puntuacion) }}
+          </span>
+        </div>
+
+        <strong>{{ review.titulo || 'Review sen título' }}</strong>
+
+        <small *ngIf="review.contido">
+          {{ review.contido }}
+        </small>
+
+        <small *ngIf="!review.contido">
+          Sen descrición.
+        </small>
+      </article>
+
+      <p *ngIf="reviews.length === 0">
+        Aínda non hai reseñas para este álbum.
+      </p>
+    </section>
+  </ng-container>
+</section>

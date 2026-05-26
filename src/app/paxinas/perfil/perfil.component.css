@@ -1,0 +1,190 @@
+.perfil {
+  min-height: 780px;
+}
+
+.perfil-cabeceira {
+  min-height: 210px;
+  text-align: center;
+  display: grid;
+  place-content: center;
+}
+
+.perfil-cabeceira h1 {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+.perfil-cabeceira p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  text-transform: capitalize;
+}
+
+.bloque-reseñas {
+  border-top: 1px solid var(--cor-bordo);
+  padding: 42px 96px 72px;
+}
+
+.bloque-reseñas h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 48px;
+}
+
+.grella-reseñas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px;
+}
+
+.reseña-usuario {
+  background-color: #ffffff;
+  color: #111111;
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.ligazon-album {
+  color: #111111;
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.ligazon-album:hover strong {
+  text-decoration: underline;
+}
+
+.ligazon-album img {
+  width: 74px;
+  height: 74px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ligazon-album p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.estrelas {
+  color: #111111;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.titulo-review {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+}
+
+.reseña-usuario small {
+  color: #444444;
+  line-height: 1.5;
+}
+
+.sen-reseñas {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+.boton-eliminar-review {
+  width: fit-content;
+  margin-top: 10px;
+  background-color: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-eliminar-review:hover {
+  background-color: #b00020;
+  color: #ffffff;
+}
+
+.mensaxe-perfil {
+  width: fit-content;
+  margin: 20px auto;
+  background-color: rgba(36, 75, 143, 0.95);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.boton-pechar-sesion {
+  width: fit-content;
+  margin: 18px auto 0;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-pechar-sesion:hover {
+  background-color: #ffffff;
+  color: var(--cor-principal);
+}
+
+.boton-editar-perfil {
+  width: fit-content;
+  margin: 14px auto 0;
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-editar-perfil:hover {
+  background-color: #ffffff;
+  color: var(--cor-principal);
+}
+
+.formulario-perfil {
+  width: min(100%, 420px);
+  margin: 22px auto 0;
+  background-color: #ffffff;
+  color: #111111;
+  padding: 20px;
+  border-radius: 12px;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+.formulario-perfil label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.formulario-perfil input,
+.formulario-perfil textarea {
+  width: 100%;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.formulario-perfil textarea {
+  min-height: 90px;
+  resize: vertical;
+}

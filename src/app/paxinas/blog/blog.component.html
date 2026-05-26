@@ -1,0 +1,137 @@
+<section class="blog contedor">
+  <h1>Blog de Sonexa</h1>
+
+  <p class="mensaxe-blog mensaxe-erro" *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <p class="mensaxe-blog mensaxe-correcta" *ngIf="mensaxeExito">
+    {{ mensaxeExito }}
+  </p>
+
+  <button
+    class="boton-admin-blog"
+    type="button"
+    *ngIf="authService.eAdmin()"
+    (click)="abrirCrear()"
+  >
+    {{ amosarFormulario ? 'Cancelar' : 'Crear entrada' }}
+  </button>
+
+  <form
+    class="formulario-blog"
+    *ngIf="amosarFormulario && authService.eAdmin()"
+    (ngSubmit)="gardarPost()"
+  >
+    <label>
+      Título:
+      <input
+        type="text"
+        name="titulo"
+        [(ngModel)]="titulo"
+        required
+      >
+    </label>
+
+    <label>
+      Texto:
+      <textarea
+        name="contido"
+        [(ngModel)]="contido"
+        required
+      ></textarea>
+    </label>
+
+    <label>
+      Imaxe:
+      <input
+        type="file"
+        accept="image/*"
+        (change)="seleccionarImaxe($event)"
+      >
+    </label>
+
+    <fieldset class="bloque-album-blog">
+      <legend>Álbum relacionado opcional</legend>
+
+      <label>
+        ID do álbum:
+        <input
+          type="text"
+          name="album_id"
+          [(ngModel)]="album_id"
+          placeholder="Ex: Bad%20Bunny---Un%20Verano%20Sin%20Ti"
+        >
+      </label>
+
+      <label>
+        Título do álbum:
+        <input
+          type="text"
+          name="album_titulo"
+          [(ngModel)]="album_titulo"
+        >
+      </label>
+
+      <label>
+        Artista:
+        <input
+          type="text"
+          name="album_artista"
+          [(ngModel)]="album_artista"
+        >
+      </label>
+    </fieldset>
+
+    <button class="botón" type="submit">
+      {{ postEditando ? 'Actualizar entrada' : 'Publicar entrada' }}
+    </button>
+  </form>
+
+  <article class="entrada-resumo" *ngFor="let post of posts">
+    <img
+      [src]="blogService.obterUrlImaxe(post.imaxe)"
+      [alt]="'Imaxe de ' + post.titulo"
+    >
+
+    <div>
+      <h2>{{ post.titulo }}</h2>
+
+      <p>
+        {{ post.contido | slice:0:180 }}...
+      </p>
+
+      <small *ngIf="post.album_titulo">
+        Relacionado con {{ post.album_titulo }} de {{ post.album_artista }}
+      </small>
+    </div>
+
+    <div class="accions-blog">
+      <a [routerLink]="['/blog', post.id]" class="botón">
+        Ler máis
+      </a>
+
+      <button
+        class="boton-editar-blog"
+        type="button"
+        *ngIf="authService.eAdmin()"
+        (click)="editarPost(post)"
+      >
+        Editar
+      </button>
+
+      <button
+        class="boton-eliminar-blog"
+        type="button"
+        *ngIf="authService.eAdmin()"
+        (click)="eliminarPost(post.id)"
+      >
+        Eliminar
+      </button>
+    </div>
+  </article>
+
+  <p class="sen-posts" *ngIf="posts.length === 0">
+    Aínda non hai entradas no blog.
+  </p>
+</section>

@@ -1,0 +1,191 @@
+.cabeceira {
+  background-color: var(--cor-principal);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  z-index: 50;
+}
+
+.cabeceira-superior {
+  height: 64px;
+  display: grid;
+  grid-template-columns: 140px 1fr 80px;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo-sonexa {
+  width: 110px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+
+.logo-sonexa img {
+  width: 100%;
+  height: auto;
+  max-height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
+.zona-buscador {
+  position: relative;
+  width: min(100%, 620px);
+  justify-self: center;
+}
+
+.buscador {
+  height: 34px;
+  background-color: #ffffff;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 3px solid transparent;
+}
+
+.buscador:focus-within {
+  border-color: #f28b8b;
+}
+
+.selector-busca {
+  height: 24px;
+  border: none;
+  border-right: 1px solid #cccccc;
+  background-color: transparent;
+  color: #222222;
+  font-weight: 700;
+  margin-right: 10px;
+  padding-right: 8px;
+  outline: none;
+}
+
+.buscador input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background-color: transparent;
+  color: #222222;
+}
+
+.boton-pechar {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: #777777;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 18px;
+  display: grid;
+  place-content: center;
+}
+
+.panel-resultados {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  right: 0;
+  max-height: 520px;
+  overflow-y: auto;
+  background-color: #eeeeef;
+  color: #222222;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  padding: 12px;
+  z-index: 100;
+}
+
+.resultado-rapido {
+  width: 100%;
+  min-height: 86px;
+  border: none;
+  border-bottom: 1px solid #cccccc;
+  background-color: transparent;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  padding: 12px;
+}
+
+.resultado-rapido:hover {
+  background-color: #244B8F;
+  color: #ffffff;
+  border-radius: 8px;
+}
+
+.resultado-rapido img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.datos-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.datos-resultado strong {
+  font-size: 18px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.datos-resultado small {
+  font-size: 14px;
+  color: #666666;
+}
+
+.resultado-rapido:hover small {
+  color: #ffffff;
+}
+
+.estado-busca {
+  margin: 0;
+  padding: 18px;
+  color: #555555;
+  font-weight: 600;
+}
+
+.ver-todos {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  background-color: #244B8F;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.icona-usuario {
+  justify-self: end;
+  text-decoration: none;
+  font-size: 34px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.navegacion {
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.navegacion-contido {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.navegacion a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}

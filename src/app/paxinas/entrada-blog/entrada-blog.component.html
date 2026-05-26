@@ -1,0 +1,39 @@
+<article class="entrada-completa contedor">
+  <p *ngIf="cargando">
+    Cargando entrada...
+  </p>
+
+  <p *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <ng-container *ngIf="post && !cargando">
+    <h1>{{ post.titulo }}</h1>
+
+    <img
+      [src]="blogService.obterUrlImaxe(post.imaxe)"
+      [alt]="'Imaxe de ' + post.titulo"
+      class="imaxe-destacada"
+    >
+
+    <p class="data-publicacion">
+      Publicado o {{ post.created_at | date:'dd/MM/yyyy' }}
+    </p>
+
+    <div class="album-relacionado" *ngIf="post.album_id">
+      <p>
+        Esta entrada fala de
+        <strong>{{ post.album_titulo }}</strong>
+        de {{ post.album_artista }}.
+      </p>
+
+      <a [routerLink]="['/album', post.album_id]" class="botón">
+        Ver ficha do álbum
+      </a>
+    </div>
+
+    <div class="corpo-entrada">
+      <p>{{ post.contido }}</p>
+    </div>
+  </ng-container>
+</article>

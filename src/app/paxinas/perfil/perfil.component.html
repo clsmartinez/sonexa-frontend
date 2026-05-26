@@ -1,0 +1,81 @@
+<section class="perfil contedor">
+  <section class="perfil-cabeceira">
+    <h1>{{ authService.obterUsuario()?.nome_usuario || authService.obterUsuario()?.name }}</h1>
+    <p>{{ authService.obterUsuario()?.rol }}</p>
+
+    <button class="boton-editar-perfil" type="button" (click)="abrirEdicionPerfil()">
+      Editar perfil
+    </button>
+
+    <form class="formulario-perfil" *ngIf="modoEditar" (ngSubmit)="gardarCambiosPerfil()">
+      <label>
+        Nome de usuario:
+        <input type="text" name="nomeUsuario" [(ngModel)]="novoNomeUsuario" required>
+      </label>
+
+      <label>
+        Bio:
+        <textarea name="bio" [(ngModel)]="novaBio"></textarea>
+      </label>
+
+      <button class="botón" type="submit">
+        Gardar cambios
+      </button>
+    </form>
+
+    <button class="boton-pechar-sesion" type="button" (click)="pecharSesion()">
+      Cerrar sesión
+    </button>
+  </section>
+
+  <p class="mensaxe-perfil" *ngIf="mensaxeExito">
+    {{ mensaxeExito }}
+  </p>
+
+  <p class="mensaxe-perfil" *ngIf="mensaxe">
+    {{ mensaxe }}
+  </p>
+
+  <section class="bloque-reseñas">
+    <h2>As miñas reseñas</h2>
+
+    <div class="grella-reseñas" *ngIf="reviews.length > 0">
+      <article class="reseña-usuario" *ngFor="let review of reviews">
+        <a class="ligazon-album" [routerLink]="['/album', review.album_id]">
+          <img *ngIf="review.album_portada" [src]="review.album_portada" [alt]="'Portada de ' + review.album_titulo">
+
+          <div>
+            <p>
+              En <strong>{{ review.album_titulo }}</strong>
+              de {{ review.album_artista }}
+            </p>
+
+            <span class="estrelas">
+              {{ obterEstrelas(review.puntuacion) }}
+            </span>
+          </div>
+        </a>
+
+        <strong class="titulo-review">
+          {{ review.titulo || 'Review sen título' }}
+        </strong>
+
+        <small *ngIf="review.contido">
+          {{ review.contido }}
+        </small>
+
+        <small *ngIf="!review.contido">
+          Sen descrición.
+        </small>
+
+        <button class="boton-eliminar-review" type="button" (click)="eliminarReview(review.id)">
+          Eliminar
+        </button>
+      </article>
+    </div>
+
+    <p class="sen-reseñas" *ngIf="reviews.length === 0">
+      Aínda non tes reseñas publicadas.
+    </p>
+  </section>
+</section>

@@ -1,0 +1,46 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { AuthService } from './auth.service';
+
+export interface UsuarioPerfil {
+  id: number;
+  name: string;
+  nome_usuario: string;
+  avatar?: string;
+  bio?: string;
+  rol: 'usuario' | 'admin';
+  reviews?: any[];
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UsuarioService {
+  private apiUrl = 'http://192.168.56.103:8000/api';
+
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {}
+
+  buscarUsuarios(termo: string) {
+    return this.http.get<UsuarioPerfil[]>(
+      `${this.apiUrl}/usuarios/buscar?termo=${encodeURIComponent(termo)}`
+    );
+  }
+
+  actualizarPerfil(datos: { nome_usuario: string; bio?: string }) {
+    return this.http.put<UsuarioPerfil>(
+      `${this.apiUrl}/perfil/usuario`,
+      datos,
+      { headers: this.cabecerasAuth() }
+    );
+  }
+
+  private cabecerasAuth(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: `Bearer ${this.authService.obterToken()}`
+    });
+  }
+}

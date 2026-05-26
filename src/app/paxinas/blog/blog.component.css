@@ -1,0 +1,156 @@
+.blog {
+  min-height: 760px;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.blog h1 {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 42px;
+}
+
+.boton-admin-blog {
+  display: block;
+  margin: 0 auto 34px;
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 800;
+}
+
+.formulario-blog {
+  width: min(100%, 760px);
+  margin: 0 auto 46px;
+  background-color: #ffffff;
+  color: #111111;
+  border-radius: 14px;
+  padding: 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.formulario-blog label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.formulario-blog input,
+.formulario-blog textarea {
+  width: 100%;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.formulario-blog textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.bloque-album-blog {
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.bloque-album-blog legend {
+  font-weight: 800;
+}
+
+.entrada-resumo {
+  min-height: 150px;
+  border-top: 1px solid var(--cor-bordo);
+  display: grid;
+  grid-template-columns: 140px 1fr 150px;
+  align-items: center;
+  gap: 44px;
+  padding: 36px 48px;
+}
+
+.entrada-resumo:last-of-type {
+  border-bottom: 1px solid var(--cor-bordo);
+}
+
+.entrada-resumo img {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.entrada-resumo h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.entrada-resumo p {
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.entrada-resumo small {
+  display: block;
+  color: var(--cor-texto-suave);
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.accions-blog {
+  display: grid;
+  gap: 10px;
+}
+
+.boton-editar-blog,
+.boton-eliminar-blog {
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-editar-blog {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.boton-eliminar-blog {
+  background-color: transparent;
+  color: #ffdddd;
+  border: 1px solid #ffdddd;
+}
+
+.mensaxe-blog {
+  width: fit-content;
+  max-width: min(90%, 720px);
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mensaxe-correcta {
+  background-color: rgba(36, 75, 143, 0.95);
+  color: #ffffff;
+}
+
+.mensaxe-erro {
+  background-color: #ffffff;
+  color: #b00020;
+  border: 1px solid #b00020;
+}
+
+.sen-posts {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-weight: 800;
+}

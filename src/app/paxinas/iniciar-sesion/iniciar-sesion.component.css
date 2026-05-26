@@ -1,0 +1,59 @@
+.acceso {
+  min-height: 760px;
+  padding-top: 140px;
+  text-align: center;
+}
+
+.acceso h1 {
+  font-size: 34px;
+  margin-bottom: 56px;
+}
+
+.formulario-acceso {
+  width: min(100%, 520px);
+  min-height: 190px;
+  margin: 0 auto;
+  border: 1px solid var(--cor-bordo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.formulario-acceso label {
+  width: 330px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  text-align: right;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.formulario-acceso input {
+  height: 24px;
+}
+
+.lembrar {
+  grid-template-columns: 1fr !important;
+  display: flex !important;
+  justify-content: center;
+  text-align: center !important;
+  gap: 8px !important;
+}
+
+.lembrar input {
+  height: auto;
+}
+
+.ligazon-formulario {
+  width: min(100%, 520px);
+  margin: 64px auto 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
