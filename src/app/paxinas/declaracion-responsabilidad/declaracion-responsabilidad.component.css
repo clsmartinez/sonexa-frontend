@@ -1,0 +1,13 @@
+.pagina-legal {
+  min-height: 760px;
+  padding-top: 70px;
+  padding-bottom: 90px;
+}
+
+.bloque-legal {
+  max-width: 900px;
+  margin: 0 auto 34px;
+  border: 1px solid var(--cor-bordo);
+  padding: 28px;
+  background-color: transparent;
+}

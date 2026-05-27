@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BlogPost, BlogService } from '../../servizos/blog.service';
 import { Album, Cancion, AlbumService } from '../../servizos/album.service';
@@ -10,7 +10,7 @@ import { Review, ReviewService } from '../../servizos/review.service';
 @Component({
   selector: 'app-ficha-album',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule,ReactiveFormsModule, RouterLink],
   templateUrl: './ficha-album.component.html',
   styleUrl: './ficha-album.component.css'
 })
@@ -29,34 +29,39 @@ export class FichaAlbumComponent implements OnInit {
 
   amosarFormularioReview = false;
 
-  novaReview = {
-    titulo: '',
-    contido: '',
-    puntuacion: 5
-  };
+formularioReview!: FormGroup;
 
+maxTituloReview = 80;
+maxContidoReview = 800;
 
   constructor(
-    private route: ActivatedRoute,
-    private albumService: AlbumService,
-    private reviewService: ReviewService,
-    private blogService: BlogService,
-    public authService: AuthService
-  ) { }
+  private route: ActivatedRoute,
+  private albumService: AlbumService,
+  private reviewService: ReviewService,
+  public authService: AuthService,
+  private blogService: BlogService,
+  private fb: FormBuilder
+) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
+  this.formularioReview = this.fb.group({
+    titulo: ['', [Validators.maxLength(this.maxTituloReview)]],
+    contido: ['', [Validators.maxLength(this.maxContidoReview)]],
+    puntuacion: [5, [Validators.required, Validators.min(1), Validators.max(5)]]
+  });
 
-      if (!id) {
-        this.mensaxe = 'Non se atopou o álbum.';
-        this.cargando = false;
-        return;
-      }
+  this.route.paramMap.subscribe(params => {
+    const id = params.get('id');
 
-      this.cargarAlbum(id);
-    });
-  }
+    if (!id) {
+      this.mensaxe = 'Non se atopou o álbum.';
+      this.cargando = false;
+      return;
+    }
+
+    this.cargarAlbum(id);
+  });
+}
 
   cargarAlbum(id: string): void {
     this.cargando = true;
@@ -70,6 +75,14 @@ export class FichaAlbumComponent implements OnInit {
     this.estrelaHoverRapida = 0;
     this.estrelaHover = 0;
     this.amosarFormularioReview = false;
+
+if (this.formularioReview) {
+  this.formularioReview.reset({
+    titulo: '',
+    contido: '',
+    puntuacion: 5
+  });
+}
 
     this.albumService.obterAlbumPorId(id).subscribe({
       next: detalle => {
@@ -169,51 +182,68 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   seleccionarPuntuacion(puntuacion: number): void {
-    this.novaReview.puntuacion = puntuacion;
-  }
+  this.formularioReview.patchValue({
+    puntuacion
+  });
+}
 
   gardarReview(): void {
-    if (!this.authService.estaLogueado()) {
-      this.mensaxe = 'Debes iniciar sesión para publicar unha reseña.';
-      this.mensaxeExito = '';
-      return;
-    }
-
-    if (!this.album) {
-      return;
-    }
-
-    const review: Review = {
-      album_id: this.album.id,
-      album_titulo: this.album.titulo,
-      album_artista: this.album.artista,
-      album_portada: this.album.portada,
-      titulo: this.novaReview.titulo.trim() || 'Review sen título',
-      contido: this.novaReview.contido.trim(),
-      puntuacion: Number(this.novaReview.puntuacion)
-    };
-
-    this.reviewService.crearReview(review).subscribe({
-      next: () => {
-        this.novaReview = {
-          titulo: '',
-          contido: '',
-          puntuacion: 5
-        };
-
-        this.estrelaHover = 0;
-        this.amosarFormularioReview = false;
-        this.mensaxe = '';
-        this.mensaxeExito = 'Reseña gardada correctamente.';
-        this.cargarReviews();
-      },
-      error: erro => {
-        console.error('Erro ao publicar reseña:', erro);
-        this.mensaxe = 'Non se puido publicar a reseña.';
-        this.mensaxeExito = '';
-      }
-    });
+  if (!this.authService.estaLogueado()) {
+    this.mensaxe = 'Debes iniciar sesión para escribir unha reseña.';
+    this.mensaxeExito = '';
+    return;
   }
+
+  if (!this.album) {
+    return;
+  }
+
+  if (this.formularioReview.invalid) {
+    this.formularioReview.markAllAsTouched();
+    this.mensaxe = 'Revisa a reseña. Hai campos con demasiados caracteres.';
+    this.mensaxeExito = '';
+    return;
+  }
+
+  const valores = this.formularioReview.value;
+
+  const review = {
+    album_id: this.album.id,
+    album_titulo: this.album.titulo,
+    album_artista: this.album.artista,
+    album_portada: this.album.portada,
+    titulo: valores.titulo?.trim() || 'Review sen título',
+    contido: valores.contido?.trim() || '',
+    puntuacion: valores.puntuacion
+  };
+
+  this.reviewService.crearReview(review).subscribe({
+    next: () => {
+      this.mensaxeExito = 'Reseña gardada correctamente.';
+      this.mensaxe = '';
+      this.amosarFormularioReview = false;
+
+      this.formularioReview.reset({
+        titulo: '',
+        contido: '',
+        puntuacion: 5
+      });
+
+      this.cargarReviews();
+    },
+    error: erro => {
+      console.error('Erro ao gardar review:', erro);
+
+      if (erro.status === 422) {
+        this.mensaxe = 'A reseña non cumpre os límites permitidos.';
+      } else {
+        this.mensaxe = 'Non se puido gardar a reseña.';
+      }
+
+      this.mensaxeExito = '';
+    }
+  });
+}
 
   reviewsVisibles(): Review[] {
     return this.reviews.slice(0, 3);
@@ -289,6 +319,17 @@ export class FichaAlbumComponent implements OnInit {
   });
 }
 
+campoReviewInvalido(campo: string): boolean {
+  const control = this.formularioReview.get(campo);
+  return !!control && control.invalid && control.touched;
+}
 
+caracteresTitulo(): number {
+  return this.formularioReview.get('titulo')?.value?.length || 0;
+}
+
+caracteresContido(): number {
+  return this.formularioReview.get('contido')?.value?.length || 0;
+}
 
 }

@@ -1,48 +1,108 @@
 <section class="perfil contedor">
-  <section class="perfil-cabeceira">
-    <h1>{{ authService.obterUsuario()?.nome_usuario || authService.obterUsuario()?.name }}</h1>
-    <p>{{ authService.obterUsuario()?.rol }}</p>
+  <section class="perfil-cabeceira" *ngIf="usuarioPerfil">
+    <h1>{{ usuarioPerfil.nome_usuario || usuarioPerfil.name }}</h1>
 
-    <button class="boton-editar-perfil" type="button" (click)="abrirEdicionPerfil()">
-      Editar perfil
+    <p class="rol-perfil">
+      {{ usuarioPerfil.rol }}
+    </p>
+
+    <p class="bio-perfil" *ngIf="usuarioPerfil.bio">
+      {{ usuarioPerfil.bio }}
+    </p>
+
+    <button
+      class="boton-admin-rol"
+      type="button"
+      *ngIf="podeCambiarRol()"
+      (click)="alternarRolUsuario()"
+    >
+      {{ usuarioPerfil.rol === 'admin' ? 'Quitar admin' : 'Hacer admin' }}
     </button>
 
-    <form class="formulario-perfil" *ngIf="modoEditar" (ngSubmit)="gardarCambiosPerfil()">
-      <label>
-        Nome de usuario:
-        <input type="text" name="nomeUsuario" [(ngModel)]="novoNomeUsuario" required>
-      </label>
+    <button
+      class="boton-editar-perfil"
+      type="button"
+      *ngIf="ePerfilPropio"
+      (click)="abrirEdicionPerfil()"
+    >
+      {{ modoEditar ? 'Cancelar edición' : 'Editar perfil' }}
+    </button>
 
-      <label>
-        Bio:
-        <textarea name="bio" [(ngModel)]="novaBio"></textarea>
-      </label>
-
-      <button class="botón" type="submit">
-        Gardar cambios
-      </button>
-    </form>
-
-    <button class="boton-pechar-sesion" type="button" (click)="pecharSesion()">
+    <button
+      class="boton-pechar-sesion"
+      type="button"
+      *ngIf="ePerfilPropio"
+      (click)="pecharSesion()"
+    >
       Cerrar sesión
+      <img src="/media/logout.png" alt="Cerrar Sesión">
     </button>
   </section>
 
-  <p class="mensaxe-perfil" *ngIf="mensaxeExito">
-    {{ mensaxeExito }}
-  </p>
-
-  <p class="mensaxe-perfil" *ngIf="mensaxe">
+  <p class="mensaxe-perfil mensaxe-erro" *ngIf="mensaxe">
     {{ mensaxe }}
   </p>
 
+  <p class="mensaxe-perfil mensaxe-correcta" *ngIf="mensaxeExito">
+    {{ mensaxeExito }}
+  </p>
+
+  <form
+    class="formulario-perfil"
+    *ngIf="modoEditar && ePerfilPropio"
+    [formGroup]="formularioPerfil"
+    (ngSubmit)="gardarCambiosPerfil()"
+  >
+    <label>
+      Nome de usuario:
+      <input
+        type="text"
+        formControlName="nome_usuario"
+        [attr.maxlength]="maxNomeUsuario"
+      >
+    </label>
+
+    <div class="contador-campo-perfil">
+      <small [class.erro-limite]="campoPerfilInvalido('nome_usuario')">
+        {{ caracteresPerfil('nome_usuario') }} / {{ maxNomeUsuario }}
+      </small>
+    </div>
+
+    <label>
+      Bio:
+      <textarea
+        formControlName="bio"
+        [attr.maxlength]="maxBio"
+      ></textarea>
+    </label>
+
+    <div class="contador-campo-perfil">
+      <small [class.erro-limite]="campoPerfilInvalido('bio')">
+        {{ caracteresPerfil('bio') }} / {{ maxBio }}
+      </small>
+    </div>
+
+    <button class="botón" type="submit">
+      Gardar cambios
+    </button>
+  </form>
+
   <section class="bloque-reseñas">
-    <h2>As miñas reseñas</h2>
+    <h2>
+      {{ ePerfilPropio ? 'As miñas reseñas' : 'Reseñas do usuario' }}
+    </h2>
 
     <div class="grella-reseñas" *ngIf="reviews.length > 0">
       <article class="reseña-usuario" *ngFor="let review of reviews">
-        <a class="ligazon-album" [routerLink]="['/album', review.album_id]">
-          <img *ngIf="review.album_portada" [src]="review.album_portada" [alt]="'Portada de ' + review.album_titulo">
+        <a
+          class="ligazon-album"
+          [routerLink]="['/album', review.album_id]"
+        >
+          <img
+            *ngIf="review.album_portada"
+            [src]="review.album_portada"
+            [alt]="'Portada de ' + review.album_titulo"
+          >
 
           <div>
             <p>
@@ -68,14 +128,20 @@
           Sen descrición.
         </small>
 
-        <button class="boton-eliminar-review" type="button" (click)="eliminarReview(review.id)">
+        <button
+          class="boton-eliminar-review"
+          type="button"
+          *ngIf="ePerfilPropio"
+          (click)="eliminarReview(review.id)"
+        >
+          <img src="/media/delete.png" alt="Eliminar Review">
           Eliminar
         </button>
       </article>
     </div>
 
     <p class="sen-reseñas" *ngIf="reviews.length === 0">
-      Aínda non tes reseñas publicadas.
+      {{ ePerfilPropio ? 'Aínda non tes reseñas publicadas.' : 'Este usuario aínda non ten reseñas publicadas.' }}
     </p>
   </section>
 </section>

@@ -90,7 +90,7 @@
             (mousedown)="irAoPerfil(usuario.id)"
           >
             <div class="avatar-busca">
-              {{ usuario.nome_usuario?.charAt(0) || usuario.name.charAt(0) }}
+              {{ usuario.nome_usuario.charAt(0) || usuario.name.charAt(0) }}
             </div>
 
             <span class="datos-resultado">
@@ -114,7 +114,9 @@
     </div>
 
     <a routerLink="/iniciar-sesion" class="icona-usuario" aria-label="Iniciar sesión">
-      ◯
+      <img src="/media/sesion_iniciada.png" alt="Icono de sesión iniciada" *ngIf="estaAutentificado()">
+      <img src="/media/sesion_no_iniciada.png" alt="Icono de sesión no iniciada" *ngIf="!estaAutentificado()">
+
     </a>
   </div>
 

@@ -5,18 +5,10 @@
     {{ mensaxeErro }}
   </p>
 
-  <form
-    class="formulario-login"
-    [formGroup]="formularioLogin"
-    (ngSubmit)="iniciarSesion()"
-  >
+  <form class="formulario-login" [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
     <label>
       Correo:
-      <input
-        type="email"
-        formControlName="email"
-        placeholder="correo@exemplo.com"
-      >
+      <input type="email" formControlName="email" placeholder="correo@exemplo.com">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('email')">
@@ -25,15 +17,17 @@
 
     <label>
       Contrasinal:
-      <input
-        type="password"
-        formControlName="password"
-      >
+      <input type="password" formControlName="password">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('password')">
       A contrasinal é obrigatoria.
     </small>
+
+    <label class="checkbox-sesion">
+      <input type="checkbox" formControlName="lembrarSesion">
+      Manter sesión iniciada
+    </label>
 
     <button class="botón" type="submit">
       Entrar

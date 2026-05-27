@@ -1,146 +1,36 @@
 .perfil {
-  min-height: 780px;
+  min-height: 760px;
+  padding-top: 70px;
+  padding-bottom: 90px;
 }
 
 .perfil-cabeceira {
-  min-height: 210px;
   text-align: center;
-  display: grid;
-  place-content: center;
+  margin-bottom: 54px;
 }
 
 .perfil-cabeceira h1 {
   font-size: 34px;
-  margin: 0 0 8px;
+  margin-bottom: 8px;
 }
 
-.perfil-cabeceira p {
-  margin: 0;
-  font-weight: 700;
+.rol-perfil {
   color: var(--cor-texto-suave);
-  text-transform: capitalize;
-}
-
-.bloque-reseñas {
-  border-top: 1px solid var(--cor-bordo);
-  padding: 42px 96px 72px;
-}
-
-.bloque-reseñas h2 {
-  text-align: center;
-  font-size: 28px;
-  margin-bottom: 48px;
-}
-
-.grella-reseñas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 34px;
-}
-
-.reseña-usuario {
-  background-color: #ffffff;
-  color: #111111;
-  border-radius: 12px;
-  padding: 18px;
-  display: grid;
-  gap: 12px;
-}
-
-.ligazon-album {
-  color: #111111;
-  text-decoration: none;
-  display: grid;
-  grid-template-columns: 74px 1fr;
-  gap: 14px;
-  align-items: center;
-}
-
-.ligazon-album:hover strong {
-  text-decoration: underline;
-}
-
-.ligazon-album img {
-  width: 74px;
-  height: 74px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.ligazon-album p {
-  margin: 0 0 8px;
   font-size: 14px;
-  line-height: 1.4;
+  font-weight: 800;
+  margin-bottom: 12px;
 }
 
-.estrelas {
-  color: #111111;
-  letter-spacing: 2px;
-  font-size: 15px;
-}
-
-.titulo-review {
-  display: block;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-}
-
-.reseña-usuario small {
-  color: #444444;
-  line-height: 1.5;
-}
-
-.sen-reseñas {
-  text-align: center;
+.bio-perfil {
+  max-width: 560px;
+  margin: 0 auto 18px;
   color: var(--cor-texto-suave);
-  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.boton-eliminar-review {
-  width: fit-content;
-  margin-top: 10px;
-  background-color: transparent;
-  color: #b00020;
-  border: 1px solid #b00020;
-  border-radius: 6px;
-  padding: 7px 12px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.boton-eliminar-review:hover {
-  background-color: #b00020;
-  color: #ffffff;
-}
-
-.mensaxe-perfil {
-  width: fit-content;
-  margin: 20px auto;
-  background-color: rgba(36, 75, 143, 0.95);
-  color: #ffffff;
-  padding: 12px 18px;
-  border-radius: 8px;
-  font-weight: 800;
-}
-
-.boton-pechar-sesion {
-  width: fit-content;
-  margin: 18px auto 0;
-  background-color: transparent;
-  color: #ffffff;
-  border: 1px solid #ffffff;
-  border-radius: 8px;
-  padding: 9px 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.boton-pechar-sesion:hover {
-  background-color: #ffffff;
-  color: var(--cor-principal);
-}
-
-.boton-editar-perfil {
+.boton-editar-perfil,
+.boton-admin-rol {
   width: fit-content;
   margin: 14px auto 0;
   background-color: var(--cor-principal);
@@ -152,14 +42,47 @@
   cursor: pointer;
 }
 
-.boton-editar-perfil:hover {
+.boton-editar-perfil:hover,
+.boton-admin-rol:hover {
   background-color: #ffffff;
   color: var(--cor-principal);
 }
 
+.boton-pechar-sesion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: fit-content;
+  margin: 18px 10px 0;
+  background-color: red;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-pechar-sesion img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.boton-pechar-sesion:hover {
+  background-color: #ffffff;
+  color: var(--cor-principal);
+}
+
+.boton-pechar-sesion:hover img {
+  filter: invert(1);
+}
+
 .formulario-perfil {
-  width: min(100%, 420px);
-  margin: 22px auto 0;
+  width: min(100%, 460px);
+  margin: 0 auto 48px;
   background-color: #ffffff;
   color: #111111;
   padding: 20px;
@@ -173,6 +96,7 @@
   display: grid;
   gap: 8px;
   font-weight: 800;
+  font-size: 14px;
 }
 
 .formulario-perfil input,
@@ -187,4 +111,177 @@
 .formulario-perfil textarea {
   min-height: 90px;
   resize: vertical;
+}
+
+.formulario-perfil input.ng-invalid.ng-touched,
+.formulario-perfil textarea.ng-invalid.ng-touched {
+  border-color: #b00020;
+  outline: 1px solid #b00020;
+}
+
+.contador-campo-perfil {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 2px;
+}
+
+.contador-campo-perfil small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #555555;
+}
+
+.contador-campo-perfil small.erro-limite {
+  color: #b00020;
+}
+
+.mensaxe-perfil {
+  width: fit-content;
+  max-width: min(90%, 720px);
+  margin: 20px auto;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.mensaxe-correcta {
+  background-color: rgba(36, 75, 143, 0.95);
+  color: #ffffff;
+}
+
+.mensaxe-erro {
+  background-color: #ffffff;
+  color: #b00020;
+  border: 1px solid #b00020;
+}
+
+.bloque-reseñas {
+  margin-top: 40px;
+}
+
+.bloque-reseñas h2 {
+  font-size: 28px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.grella-reseñas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.reseña-usuario {
+  background-color: #ffffff;
+  color: #111111;
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.ligazon-album {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 14px;
+  align-items: center;
+  color: #111111;
+  text-decoration: none;
+}
+
+.ligazon-album:hover strong {
+  text-decoration: underline;
+}
+
+.ligazon-album img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.ligazon-album p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.estrelas {
+  color: #111111;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.titulo-review {
+  display: block;
+  font-size: 16px;
+}
+
+.reseña-usuario small {
+  color: #333333;
+  line-height: 1.5;
+}
+
+.boton-eliminar-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: fit-content;
+  margin-top: 10px;
+  background-color: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton-eliminar-review img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.boton-eliminar-review:hover {
+  background-color: #b00020;
+  color: #ffffff;
+}
+
+.boton-eliminar-review:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.sen-reseñas {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-weight: 800;
+}
+
+@media (max-width: 850px) {
+  .grella-reseñas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .perfil-cabeceira h1 {
+    font-size: 28px;
+  }
+
+  .ligazon-album {
+    grid-template-columns: 1fr;
+  }
+
+  .ligazon-album img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
 }

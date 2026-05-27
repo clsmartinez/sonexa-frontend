@@ -154,3 +154,27 @@
   color: var(--cor-texto-suave);
   font-weight: 800;
 }
+
+.contador-campo-blog {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+  margin-bottom: 2px;
+}
+
+.contador-campo-blog small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #555555;
+}
+
+.contador-campo-blog small.erro-limite {
+  color: #b00020;
+}
+
+.formulario-blog input.ng-invalid.ng-touched,
+.formulario-blog textarea.ng-invalid.ng-touched {
+  border-color: #b00020;
+  outline: 1px solid #b00020;
+}

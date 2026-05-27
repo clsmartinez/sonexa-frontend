@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
 import { UsuarioService, UsuarioPerfil } from '../../servizos/usuario.service';
 import { Album, AlbumService, TipoBusca } from '../../servizos/album.service';
+import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-cabeceira',
@@ -27,6 +28,7 @@ export class CabeceiraComponent {
   constructor(
     private router: Router,
     private albumService: AlbumService,
+    private AuthService: AuthService,
     private usuarioService: UsuarioService
   ) {
     this.buscaSubject
@@ -117,9 +119,17 @@ export class CabeceiraComponent {
   }
 
   irAoPerfil(id: number): void {
-  this.amosarResultados = false;
-  this.termoBusca = '';
-  this.resultadosPerfis = [];
-  this.router.navigate(['/perfil', id]);
-}
+    this.amosarResultados = false;
+    this.termoBusca = '';
+    this.resultadosPerfis = [];
+    this.router.navigate(['/perfil', id]);
+  }
+
+  estaAutentificado(): boolean {
+    if (this.AuthService.estaLogueado()) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }

@@ -33,28 +33,40 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/login`, datos);
   }
 
-  gardarSesion(resposta: any): void {
-    localStorage.setItem('token', resposta.token);
-    localStorage.setItem('usuario', JSON.stringify(resposta.user));
-  }
+ gardarSesion(resposta: any, lembrarSesion: boolean = false): void {
+  const storage = lembrarSesion ? localStorage : sessionStorage;
 
-  obterToken(): string | null {
-    return localStorage.getItem('token');
-  }
+  storage.setItem('token', resposta.token);
+  storage.setItem('usuario', JSON.stringify(resposta.user));
 
-  obterUsuario(): Usuario | null {
-    const usuario = localStorage.getItem('usuario');
-    return usuario ? JSON.parse(usuario) : null;
-  }
+  const outroStorage = lembrarSesion ? sessionStorage : localStorage;
+  outroStorage.removeItem('token');
+  outroStorage.removeItem('usuario');
+}
 
-  estaLogueado(): boolean {
-    return !!this.obterToken();
-  }
+obterToken(): string | null {
+  return localStorage.getItem('token') || sessionStorage.getItem('token');
+}
 
-  pecharSesion(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('usuario');
-  }
+obterUsuario(): any | null {
+  const usuario =
+    localStorage.getItem('usuario') ||
+    sessionStorage.getItem('usuario');
+
+  return usuario ? JSON.parse(usuario) : null;
+}
+
+estaLogueado(): boolean {
+  return !!this.obterToken();
+}
+
+pecharSesion(): void {
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+
+  sessionStorage.removeItem('token');
+  sessionStorage.removeItem('usuario');
+}
 
   eAdmin(): boolean {
   return this.obterUsuario()?.rol === 'admin';

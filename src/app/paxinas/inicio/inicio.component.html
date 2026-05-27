@@ -1,7 +1,7 @@
 <section class="inicio contedor">
   <section class="hero-inicio">
     <div class="texto-hero">
-      <h1>SONEXA</h1>
+      <img src="/media/logo_blanco.png" alt="Logo Sonexa" class="logo_principal">
 
       <p>
         Descubre álbums, consulta reseñas e comparte a túa opinión sobre a música que escoitas.
@@ -9,6 +9,10 @@
 
       <a routerLink="/blog" class="botón">
         Ir ao blog
+      </a>
+
+      <a href="https://ko-fi.com/sonexa" target="_blank" rel="noopener noreferrer" class="botón boton-apoia">
+        Apoia Sonexa
       </a>
     </div>
   </section>
@@ -28,10 +32,7 @@
     </p>
 
     <article class="entrada-destacada" *ngIf="ultimoPost && !cargandoBlog">
-      <img
-        [src]="blogService.obterUrlImaxe(ultimoPost.imaxe)"
-        [alt]="'Imaxe de ' + ultimoPost.titulo"
-      >
+      <img [src]="blogService.obterUrlImaxe(ultimoPost.imaxe)" [alt]="'Imaxe de ' + ultimoPost.titulo">
 
       <div class="contido-entrada-destacada">
         <small>Sonexa Blog</small>
@@ -68,15 +69,8 @@
     </p>
 
     <div class="grella-albums" *ngIf="!cargandoAlbums && albumsPopulares.length > 0">
-      <a
-        class="tarxeta-album"
-        *ngFor="let album of albumsPopulares"
-        [routerLink]="['/album', album.id]"
-      >
-        <img
-          [src]="album.portada"
-          [alt]="'Portada de ' + album.titulo"
-        >
+      <a class="tarxeta-album" *ngFor="let album of albumsPopulares" [routerLink]="['/album', album.id]">
+        <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
 
         <div class="datos-album">
           <h3>{{ album.titulo }}</h3>

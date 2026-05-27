@@ -96,3 +96,22 @@
   font-weight: 800;
   text-align: right;
 }
+
+.checkbox-sesion {
+  width: 410px;
+  display: flex !important;
+  grid-template-columns: none !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: left !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.checkbox-sesion input {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  accent-color: var(--cor-principal);
+}

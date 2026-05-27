@@ -43,4 +43,16 @@ export class UsuarioService {
       Authorization: `Bearer ${this.authService.obterToken()}`
     });
   }
+
+  cambiarRolUsuario(id: number, rol: 'usuario' | 'admin') {
+  return this.http.put<UsuarioPerfil>(
+    `${this.apiUrl}/usuarios/${id}/rol`,
+    { rol },
+    { headers: this.cabecerasAuth() }
+  );
+}
+
+obterPerfil(id: number) {
+  return this.http.get<UsuarioPerfil>(`${this.apiUrl}/usuarios/${id}`);
+}
 }

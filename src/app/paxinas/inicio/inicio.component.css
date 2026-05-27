@@ -18,11 +18,13 @@
   text-align: center;
 }
 
-.texto-hero h1 {
-  font-size: 56px;
-  letter-spacing: 10px;
-  margin-bottom: 24px;
-  font-family: 'Montserrat', sans-serif;
+.logo_principal {
+  display: block;
+  width: 400px;
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto 24px;
+  object-fit: contain;
 }
 
 .texto-hero p {
@@ -163,6 +165,36 @@
   border-radius: 8px;
 }
 
+.botón{
+ margin: 0 10px;
+}
+
+.boton-apoia {
+  animation: pulso-apoia 1.3s ease-in-out;
+  box-shadow: 0 0 0 0 rgba(36, 75, 143, 0.9);
+}
+
+.boton-apoia:hover {
+  animation: none;
+  transform: scale(1.08);
+}
+
+@keyframes pulso-apoia {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(36, 75, 143, 0.9);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 14px rgba(36, 75, 143, 0.25);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 22px rgba(36, 75, 143, 0);
+  }
+}
 @media (max-width: 950px) {
   .grella-albums {
     grid-template-columns: repeat(2, 1fr);
@@ -171,12 +203,20 @@
   .entrada-destacada {
     grid-template-columns: 1fr;
   }
+
+  .logo_principal {
+    width: 330px;
+  }
 }
 
 @media (max-width: 560px) {
-  .texto-hero h1 {
-    font-size: 38px;
-    letter-spacing: 6px;
+  .logo_principal {
+    width: 260px;
+    margin-bottom: 20px;
+  }
+
+  .hero-inicio {
+    min-height: 280px;
   }
 
   .grella-albums {

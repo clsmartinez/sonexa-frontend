@@ -21,26 +21,37 @@
   <form
     class="formulario-blog"
     *ngIf="amosarFormulario && authService.eAdmin()"
+    [formGroup]="formularioBlog"
     (ngSubmit)="gardarPost()"
   >
     <label>
       Título:
       <input
         type="text"
-        name="titulo"
-        [(ngModel)]="titulo"
-        required
+        formControlName="titulo"
+        [attr.maxlength]="maxTituloBlog"
       >
     </label>
+
+    <div class="contador-campo-blog">
+      <small [class.erro-limite]="campoBlogInvalido('titulo')">
+        {{ caracteresBlog('titulo') }} / {{ maxTituloBlog }}
+      </small>
+    </div>
 
     <label>
       Texto:
       <textarea
-        name="contido"
-        [(ngModel)]="contido"
-        required
+        formControlName="contido"
+        [attr.maxlength]="maxContidoBlog"
       ></textarea>
     </label>
+
+    <div class="contador-campo-blog">
+      <small [class.erro-limite]="campoBlogInvalido('contido')">
+        {{ caracteresBlog('contido') }} / {{ maxContidoBlog }}
+      </small>
+    </div>
 
     <label>
       Imaxe:
@@ -58,9 +69,8 @@
         ID do álbum:
         <input
           type="text"
-          name="album_id"
-          [(ngModel)]="album_id"
-          placeholder="Ex: Bad%20Bunny---Un%20Verano%20Sin%20Ti"
+          formControlName="album_id"
+          placeholder="Ex: Michael%20Jackson---Thriller"
         >
       </label>
 
@@ -68,8 +78,8 @@
         Título do álbum:
         <input
           type="text"
-          name="album_titulo"
-          [(ngModel)]="album_titulo"
+          formControlName="album_titulo"
+          [attr.maxlength]="maxAlbumTitulo"
         >
       </label>
 
@@ -77,8 +87,8 @@
         Artista:
         <input
           type="text"
-          name="album_artista"
-          [(ngModel)]="album_artista"
+          formControlName="album_artista"
+          [attr.maxlength]="maxAlbumArtista"
         >
       </label>
     </fieldset>

@@ -7,7 +7,7 @@ import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-iniciar-sesion',
-  standalone:true,
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './iniciar-sesion.component.html',
   styleUrl: './iniciar-sesion.component.css'
@@ -21,7 +21,7 @@ export class IniciarSesionComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     if (this.authService.estaLogueado()) {
@@ -31,7 +31,8 @@ export class IniciarSesionComponent implements OnInit {
 
     this.formularioLogin = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]]
+      password: ['', [Validators.required]],
+      lembrarSesion: [false]
     });
   }
 
@@ -44,9 +45,16 @@ export class IniciarSesionComponent implements OnInit {
       return;
     }
 
-    this.authService.login(this.formularioLogin.value).subscribe({
+    this.authService.login({
+      email: this.formularioLogin.value.email,
+      password: this.formularioLogin.value.password
+    }).subscribe({
       next: resposta => {
-        this.authService.gardarSesion(resposta);
+        this.authService.gardarSesion(
+          resposta,
+          this.formularioLogin.value.lembrarSesion
+        );
+
         this.router.navigate(['/perfil']);
       },
       error: erro => {

@@ -82,18 +82,26 @@
           Inicia sesión para poder escribir unha reseña.
         </small>
 
-        <form class="formulario-review" *ngIf="amosarFormularioReview" (ngSubmit)="gardarReview()">
+        <form class="formulario-review" *ngIf="amosarFormularioReview" [formGroup]="formularioReview"
+          (ngSubmit)="gardarReview()">
           <label>
             Título:
-            <input type="text" name="titulo" [(ngModel)]="novaReview.titulo" placeholder="Ex: Un disco imprescindible">
+            <input type="text" formControlName="titulo" placeholder="Ex: Un disco imprescindible"
+              [attr.maxlength]="maxTituloReview">
           </label>
+
+          <div class="contador-campo">
+            <small [class.erro-limite]="campoReviewInvalido('titulo')">
+              {{ caracteresTitulo() }} / {{ maxTituloReview }}
+            </small>
+          </div>
 
           <label>
             Puntuación:
             <div class="estrelas-formulario">
               <button type="button" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHover = estrela"
                 (mouseleave)="estrelaHover = 0" (click)="seleccionarPuntuacion(estrela)"
-                [class.activa]="estrela <= (estrelaHover || novaReview.puntuacion)">
+                [class.activa]="estrela <= (estrelaHover || formularioReview.get('puntuacion')?.value)">
                 ★
               </button>
             </div>
@@ -101,9 +109,15 @@
 
           <label>
             Descrición:
-            <textarea name="contido" [(ngModel)]="novaReview.contido"
-              placeholder="Escribe a túa opinión sobre o álbum..."></textarea>
+            <textarea formControlName="contido" placeholder="Escribe a túa opinión sobre o álbum..."
+              [attr.maxlength]="maxContidoReview"></textarea>
           </label>
+
+          <div class="contador-campo">
+            <small [class.erro-limite]="campoReviewInvalido('contido')">
+              {{ caracteresContido() }} / {{ maxContidoReview }}
+            </small>
+          </div>
 
           <button class="botón" type="submit">
             Gardar reseña

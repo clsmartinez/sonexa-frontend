@@ -258,7 +258,7 @@ export class AlbumService {
   }
 
 obterAlbumsPopulares(limite: number = 12): Observable<Album[]> {
-  const url = `${this.lastFmUrl}?method=tag.gettopalbums&tag=pop&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+  const url = `${this.lastFmUrl}?method=tag.gettopalbums&tag=rock&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
 
   return this.http.get<any>(url).pipe(
     map(resposta => {

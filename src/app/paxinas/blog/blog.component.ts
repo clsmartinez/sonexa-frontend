@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { BlogPost, BlogService } from '../../servizos/blog.service';
@@ -9,12 +9,14 @@ import { AuthService } from '../../servizos/auth.service';
 @Component({
   selector: 'app-blog',
   standalone:true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.css'
 })
 export class BlogComponent implements OnInit {
   posts: BlogPost[] = [];
+
+  formularioBlog!: FormGroup;
 
   mensaxe = '';
   mensaxeExito = '';
@@ -22,26 +24,40 @@ export class BlogComponent implements OnInit {
   amosarFormulario = false;
   postEditando?: BlogPost;
 
-  titulo = '';
-  contido = '';
-  album_id = '';
-  album_titulo = '';
-  album_artista = '';
   imaxe?: File;
 
+  maxTituloBlog = 120;
+  maxContidoBlog = 4000;
+  maxAlbumTitulo = 255;
+  maxAlbumArtista = 255;
+
   constructor(
+    private fb: FormBuilder,
     public blogService: BlogService,
     public authService: AuthService
   ) {}
 
   ngOnInit(): void {
+    this.formularioBlog = this.fb.group({
+      titulo: ['', [Validators.required, Validators.maxLength(this.maxTituloBlog)]],
+      contido: ['', [Validators.required, Validators.maxLength(this.maxContidoBlog)]],
+      album_id: [''],
+      album_titulo: ['', [Validators.maxLength(this.maxAlbumTitulo)]],
+      album_artista: ['', [Validators.maxLength(this.maxAlbumArtista)]]
+    });
+
     this.cargarPosts();
   }
 
   cargarPosts(): void {
     this.blogService.obterPosts().subscribe({
-      next: posts => this.posts = posts,
-      error: () => this.mensaxe = 'Non se puideron cargar as entradas.'
+      next: posts => {
+        this.posts = posts;
+      },
+      error: erro => {
+        console.error('Erro ao cargar posts:', erro);
+        this.mensaxe = 'Non se puideron cargar as entradas.';
+      }
     });
   }
 
@@ -52,33 +68,62 @@ export class BlogComponent implements OnInit {
 
   abrirCrear(): void {
     this.postEditando = undefined;
-    this.titulo = '';
-    this.contido = '';
-    this.album_id = '';
-    this.album_titulo = '';
-    this.album_artista = '';
     this.imaxe = undefined;
+    this.mensaxe = '';
+    this.mensaxeExito = '';
+
+    this.formularioBlog.reset({
+      titulo: '',
+      contido: '',
+      album_id: '',
+      album_titulo: '',
+      album_artista: ''
+    });
+
     this.amosarFormulario = !this.amosarFormulario;
   }
 
   editarPost(post: BlogPost): void {
     this.postEditando = post;
-    this.titulo = post.titulo;
-    this.contido = post.contido;
-    this.album_id = post.album_id || '';
-    this.album_titulo = post.album_titulo || '';
-    this.album_artista = post.album_artista || '';
+    this.imaxe = undefined;
+    this.mensaxe = '';
+    this.mensaxeExito = '';
+
+    this.formularioBlog.patchValue({
+      titulo: post.titulo,
+      contido: post.contido,
+      album_id: post.album_id || '',
+      album_titulo: post.album_titulo || '',
+      album_artista: post.album_artista || ''
+    });
+
     this.amosarFormulario = true;
   }
 
   gardarPost(): void {
+    this.mensaxe = '';
+    this.mensaxeExito = '';
+
+    if (!this.authService.eAdmin()) {
+      this.mensaxe = 'Non tes permisos para gardar entradas.';
+      return;
+    }
+
+    if (this.formularioBlog.invalid) {
+      this.formularioBlog.markAllAsTouched();
+      this.mensaxe = 'Revisa os campos do formulario.';
+      return;
+    }
+
+    const valores = this.formularioBlog.value;
+
     const formData = new FormData();
 
-    formData.append('titulo', this.titulo);
-    formData.append('contido', this.contido);
-    formData.append('album_id', this.normalizarAlbumId(this.album_id));
-    formData.append('album_titulo', this.album_titulo);
-    formData.append('album_artista', this.album_artista);
+    formData.append('titulo', valores.titulo.trim());
+    formData.append('contido', valores.contido.trim());
+    formData.append('album_id', this.normalizarAlbumId(valores.album_id || ''));
+    formData.append('album_titulo', valores.album_titulo?.trim() || '');
+    formData.append('album_artista', valores.album_artista?.trim() || '');
 
     if (this.imaxe) {
       formData.append('imaxe', this.imaxe);
@@ -90,18 +135,38 @@ export class BlogComponent implements OnInit {
 
     peticion.subscribe({
       next: () => {
-        this.mensaxe = '';
         this.mensaxeExito = this.postEditando
           ? 'Entrada actualizada correctamente.'
           : 'Entrada creada correctamente.';
 
         this.amosarFormulario = false;
+        this.postEditando = undefined;
+        this.imaxe = undefined;
+
+        this.formularioBlog.reset({
+          titulo: '',
+          contido: '',
+          album_id: '',
+          album_titulo: '',
+          album_artista: ''
+        });
+
         this.cargarPosts();
+
+        setTimeout(() => {
+          this.mensaxeExito = '';
+        }, 2500);
       },
       error: erro => {
         console.error('Erro blog:', erro);
-        this.mensaxe = 'Non se puido gardar a entrada. Comproba que es admin.';
-        this.mensaxeExito = '';
+
+        if (erro.status === 422) {
+          this.mensaxe = 'A entrada non cumpre os límites permitidos.';
+        } else if (erro.status === 403) {
+          this.mensaxe = 'Non tes permisos para facer esta acción.';
+        } else {
+          this.mensaxe = 'Non se puido gardar a entrada.';
+        }
       }
     });
   }
@@ -111,49 +176,61 @@ export class BlogComponent implements OnInit {
       next: () => {
         this.posts = this.posts.filter(post => post.id !== id);
         this.mensaxeExito = 'Entrada eliminada correctamente.';
+
+        setTimeout(() => {
+          this.mensaxeExito = '';
+        }, 2500);
       },
-      error: () => this.mensaxe = 'Non se puido eliminar a entrada.'
+      error: erro => {
+        console.error('Erro ao eliminar entrada:', erro);
+        this.mensaxe = 'Non se puido eliminar a entrada.';
+      }
     });
   }
 
   normalizarAlbumId(id: string): string {
-  if (!id || !id.trim()) {
-    return '';
-  }
-
-  let idNormalizado = id.trim();
-
-  // Se por erro pegaches a URL completa, quedámonos só coa parte posterior a /album/
-  if (idNormalizado.includes('/album/')) {
-    idNormalizado = idNormalizado.split('/album/')[1];
-  }
-
-  // Quitamos query params ou fragmentos se existen
-  idNormalizado = idNormalizado.split('?')[0].split('#')[0];
-
-  // Decodificamos varias veces ata que deixe de cambiar
-  // Ex: Michael%2520Jackson -> Michael%20Jackson -> Michael Jackson
-  let anterior = '';
-
-  while (anterior !== idNormalizado) {
-    anterior = idNormalizado;
-
-    try {
-      idNormalizado = decodeURIComponent(idNormalizado);
-    } catch {
-      break;
+    if (!id || !id.trim()) {
+      return '';
     }
+
+    let idNormalizado = id.trim();
+
+    if (idNormalizado.includes('/album/')) {
+      idNormalizado = idNormalizado.split('/album/')[1];
+    }
+
+    idNormalizado = idNormalizado.split('?')[0].split('#')[0];
+
+    let anterior = '';
+
+    while (anterior !== idNormalizado) {
+      anterior = idNormalizado;
+
+      try {
+        idNormalizado = decodeURIComponent(idNormalizado);
+      } catch {
+        break;
+      }
+    }
+
+    const partes = idNormalizado.split('---');
+
+    if (partes.length !== 2) {
+      return id.trim();
+    }
+
+    const artista = partes[0].trim();
+    const titulo = partes[1].trim();
+
+    return `${encodeURIComponent(artista)}---${encodeURIComponent(titulo)}`;
   }
 
-  const partes = idNormalizado.split('---');
-
-  if (partes.length !== 2) {
-    return id.trim();
+  campoBlogInvalido(campo: string): boolean {
+    const control = this.formularioBlog.get(campo);
+    return !!control && control.invalid && control.touched;
   }
 
-  const artista = partes[0].trim();
-  const titulo = partes[1].trim();
-
-  return `${encodeURIComponent(artista)}---${encodeURIComponent(titulo)}`;
-}
+  caracteresBlog(campo: string): number {
+    return this.formularioBlog.get(campo)?.value?.length || 0;
+  }
 }
