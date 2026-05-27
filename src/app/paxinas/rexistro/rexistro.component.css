@@ -101,3 +101,51 @@
   font-weight: 800;
   text-align: right;
 }
+
+@media (max-width: 768px) {
+  .rexistro {
+    min-height: 760px;
+    padding: 70px 16px 60px;
+  }
+
+  .rexistro h1 {
+    font-size: 28px;
+    margin-bottom: 34px;
+  }
+
+  .formulario-rexistro {
+    width: 100%;
+    min-height: auto;
+    padding: 34px 18px;
+    gap: 16px;
+  }
+
+  .formulario-rexistro label {
+    width: 100%;
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 7px;
+  }
+
+  .formulario-rexistro input {
+    width: 100%;
+    height: 34px;
+  }
+
+  .erro-campo {
+    width: 100%;
+    text-align: left;
+    margin-top: -8px;
+  }
+
+  .ligazon-formulario {
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .mensaxe-rexistro {
+    max-width: 100%;
+  }
+}

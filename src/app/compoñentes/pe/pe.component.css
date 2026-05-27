@@ -51,3 +51,68 @@
   line-height: 1.7;
   color: #ffffff;
 }
+
+@media (max-width: 768px) {
+  .pe {
+    padding: 36px 18px;
+  }
+
+  .pe .contedor,
+  .pe-contido,
+  .footer-contido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .logo-pe,
+  .logo-sonexa.logo-pe {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .logo-pe img,
+  .logo-sonexa.logo-pe img {
+    width: 150px;
+    max-width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .ligazons-legais {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .ligazons-legais a {
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .datos-pe,
+  .info-pe,
+  .direccion-pe {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+  }
+
+  .datos-pe p,
+  .info-pe p,
+  .direccion-pe p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}

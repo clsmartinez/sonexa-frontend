@@ -178,3 +178,85 @@
   border-color: #b00020;
   outline: 1px solid #b00020;
 }
+
+@media (max-width: 900px) {
+  .blog {
+    padding: 48px 16px 70px;
+  }
+
+  .blog h1 {
+    font-size: 30px;
+    margin-bottom: 34px;
+  }
+
+  .formulario-blog {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .entrada-resumo {
+    grid-template-columns: 110px 1fr;
+    gap: 22px;
+    padding: 28px 18px;
+  }
+
+  .entrada-resumo img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .accions-blog {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .blog h1 {
+    font-size: 26px;
+  }
+
+  .boton-admin-blog {
+    width: 100%;
+  }
+
+  .entrada-resumo {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .entrada-resumo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .entrada-resumo h2 {
+    font-size: 17px;
+  }
+
+  .entrada-resumo p {
+    font-size: 13px;
+  }
+
+  .accions-blog {
+    flex-direction: column;
+  }
+
+  .accions-blog .botón,
+  .boton-editar-blog,
+  .boton-eliminar-blog {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bloque-album-blog {
+    padding: 14px;
+  }
+
+  .contador-campo-blog {
+    justify-content: flex-start;
+  }
+}

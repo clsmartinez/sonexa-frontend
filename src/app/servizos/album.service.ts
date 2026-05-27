@@ -172,7 +172,7 @@ export class AlbumService {
               id,
               titulo,
               artista,
-              portada: 'assets/img/album-defecto.jpg',
+              portada: '/media/album-defecto.png',
               data: 'Non dispoñible',
               xenero: 'Música',
               enlace: '',
@@ -223,12 +223,12 @@ export class AlbumService {
 
   private obterImaxeLastFm(imaxes?: { '#text': string; size: string }[]): string {
     if (!imaxes || imaxes.length === 0) {
-      return 'assets/img/album-defecto.jpg';
+      return '/media/album-defecto.png';
     }
 
     const imaxeGrande = [...imaxes].reverse().find(imaxe => imaxe['#text']);
 
-    return imaxeGrande?.['#text'] || 'assets/img/album-defecto.jpg';
+    return imaxeGrande?.['#text'] || '/media/album-defecto.png';
   }
 
   private obterXenero(tags?: { name: string }[] | { name: string }): string {

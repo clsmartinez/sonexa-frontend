@@ -1,43 +1,44 @@
-.entrada-completa {
-  min-height: 760px;
-  padding-top: 48px;
-  padding-bottom: 72px;
-}
+@media (max-width: 768px) {
+  .entrada-completa {
+    max-width: 100%;
+    padding: 46px 16px 70px;
+  }
 
-.entrada-completa h1 {
-  text-align: center;
-  font-size: 34px;
-  margin-bottom: 32px;
-}
+  .entrada-completa h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    text-align: center;
+  }
 
-.imaxe-destacada {
-  width: min(100%, 640px);
-  height: 290px;
-  object-fit: cover;
-  display: block;
-  margin: 0 auto 56px;
-}
+  .data-publicacion {
+    max-width: 100%;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
 
-.data-publicacion {
-  font-weight: 800;
-  font-size: 13px;
-  margin-left: 96px;
-  margin-bottom: 40px;
-}
+  .imaxe-destacada {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    margin-bottom: 34px;
+  }
 
-.corpo-entrada {
-  max-width: 100%;
-  margin-left: 96px;
-  text-align: justify;
-}
+  .album-relacionado {
+    max-width: 100%;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
 
-.corpo-entrada p {
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
+  .corpo-entrada {
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: left;
+  }
 
-.album-relacionado{
-  margin-bottom: 100px;
-  text-align:end;
+  .corpo-entrada p {
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: justify ;
+  }
 }

@@ -30,15 +30,17 @@
           </div>
         </div>
 
-        <p class="media">
-          Nota media:
-          <strong>{{ obterNotaMedia() }}</strong>
-        </p>
+        <div class="datos-resumo">
+          <div class="item-dato">
+            <strong>Nota media:</strong>
+            <span>{{ obterNotaMedia() }} </span>
+          </div>
 
-        <p class="media" *ngIf="cancions.length > 1">
-          Número de cancións:
-          <strong>{{ album.numeroCancions }}</strong>
-        </p>
+          <div class="item-dato">
+            <strong>Número de cancións:</strong>
+            <span>{{ album.numeroCancions }}</span>
+          </div>
+        </div>
 
         <div class="botons-escoita" *ngIf="album.enlace">
           <a [href]="album.enlace" target="_blank" class="boton-escoita">
