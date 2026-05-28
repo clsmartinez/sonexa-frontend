@@ -4,6 +4,8 @@
   padding-bottom: 90px;
 }
 
+/* ESTADOS Y MENSAJES */
+
 .estado-carga {
   text-align: center;
   font-weight: 800;
@@ -31,18 +33,19 @@
   border: 1px solid #b00020;
 }
 
-/* PARTE SUPERIOR */
+/* BLOQUE SUPERIOR */
 
 .resumo-album {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 64px;
+  grid-template-columns: 1fr 300px;
+  gap: 88px;
   align-items: center;
-  margin-bottom: 80px;
+  margin-bottom: 64px;
 }
 
 .datos-album {
   min-width: 0;
+  padding-left: 22px;
 }
 
 .xenero {
@@ -53,57 +56,60 @@
 }
 
 .datos-album h1 {
-  font-size: 44px;
+  font-size: 38px;
   line-height: 1.1;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
+  font-style: italic;
 }
 
 .datos-album h2 {
-  color: var(--cor-texto-suave);
-  font-size: 24px;
-  line-height: 1.25;
-  margin-bottom: 24px;
+  color: var(--cor-texto);
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 28px;
 }
 
 .portada-album {
-  width: 360px;
-  height: 360px;
+  width: 300px;
+  height: 300px;
   object-fit: cover;
   display: block;
 }
 
-/* PUNTUACIÓN */
+/* PUNTUACIÓN RÁPIDA */
 
 .caixa-puntuacion {
-  width: fit-content;
-  min-height: 56px;
-  background-color: var(--cor-caixa);
-  color: var(--cor-caixa-texto);
+  width: 380px;
+  min-height: 54px;
+  background-color: #ffffff;
+  color: #111111;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 10px 24px;
-  margin: 28px 0;
-  border-radius: 8px;
+  gap: 34px;
+  padding: 10px 22px;
+  margin: 30px 0;
+  border-radius: 3px;
 }
 
 .caixa-puntuacion span {
+  font-size: 13px;
   font-weight: 800;
 }
 
 .estrelas-clickables,
 .estrelas-formulario {
   display: flex;
-  gap: 4px;
+  gap: 5px;
 }
 
 .estrelas-clickables button {
   border: none;
   background: transparent;
   color: #111111;
-  font-size: 30px;
+  font-size: 23px;
+  line-height: 1;
   cursor: pointer;
-  opacity: 0.25;
+  opacity: 0.35;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
@@ -113,47 +119,52 @@
   transform: scale(1.08);
 }
 
-/* NUEVO BLOQUE DE NOTA MEDIA Y Nº CANCIONES */
+/* NOTA MEDIA / Nº CANCIÓNS */
 
 .datos-resumo {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 24px 0;
+  gap: 14px;
+  margin: 28px 0 0;
 }
 
 .item-dato {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .item-dato strong {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .item-dato span {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
 }
 
-/* BOTONES */
+/* BOTONES DE ESCUCHA */
 
 .botons-escoita {
   display: flex;
-  gap: 14px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 28px;
 }
 
 .boton-escoita {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: fit-content;
+  min-width: 130px;
+  min-height: 36px;
   background-color: #ffffff;
   color: #111111;
   text-decoration: none;
-  border-radius: 8px;
-  padding: 10px 18px;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -177,44 +188,55 @@
   opacity: 0.85;
 }
 
-/* DETALLE */
+/* DETALLE INFERIOR */
 
 .detalle-album {
   display: grid;
   grid-template-columns: 1fr 420px;
-  gap: 54px;
+  gap: 72px;
   align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  padding-top: 38px;
 }
+
+/* LISTA DE CANCIÓNS */
 
 .lista-cancions,
 .reseñas {
-  border: 1px solid var(--cor-bordo);
-  padding: 28px;
-  border-radius: 8px;
+  border: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .lista-cancions h2,
 .reseñas h2 {
   font-size: 28px;
   line-height: 1.15;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
 .lista-cancions ol {
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   padding-left: 24px;
+  text-align: left;
 }
 
 .lista-cancions li {
-  font-size: 15px;
-  line-height: 1.55;
-  margin-bottom: 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 8px;
+  font-weight: 800;
 }
 
 .sen-cancions,
 .sen-reseñas {
   color: var(--cor-texto-suave);
   font-weight: 800;
+  text-align: center;
 }
 
 /* RESEÑAS */
@@ -237,7 +259,7 @@
   background-color: var(--cor-principal);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 10px 18px;
   font-weight: 800;
   cursor: pointer;
@@ -248,7 +270,7 @@
   background-color: #ffffff;
   color: #111111;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 8px;
   display: grid;
   gap: 16px;
   margin-bottom: 24px;
@@ -285,7 +307,7 @@
   border: none;
   background: transparent;
   color: #111111;
-  font-size: 32px;
+  font-size: 28px;
   cursor: pointer;
   opacity: 0.25;
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -323,8 +345,8 @@
 .tarxeta-reseña {
   background-color: #ffffff;
   color: #111111;
-  border-radius: 10px;
-  padding: 18px;
+  border-radius: 2px;
+  padding: 18px 22px;
   display: grid;
   gap: 10px;
 }
@@ -361,7 +383,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   width: fit-content;
   margin-top: 10px;
   background-color: transparent;
@@ -391,32 +412,13 @@
 .ver-todas-reseñas {
   display: block;
   width: fit-content;
-  margin: 12px auto 0;
+  margin: 18px auto 0;
   background-color: #ffffff;
   color: #111111;
   text-decoration: none;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 800;
-}
-
-.lista-cancions h2 {
-  text-align: center;
-}
-
-.lista-cancions ol {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding-left: 24px;
-  text-align: left;
-}
-
-.lista-cancions li {
-  text-align: left;
-  font-size: 15px;
-  line-height: 1.55;
-  margin-bottom: 10px;
 }
 
 /* RESPONSIVE */
@@ -435,6 +437,7 @@
 
   .datos-album {
     order: 2;
+    padding-left: 0;
   }
 
   .portada-album {
@@ -451,12 +454,15 @@
   }
 
   .datos-album h2 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .caixa-puntuacion {
+    width: 100%;
+    max-width: 360px;
     margin-left: auto;
     margin-right: auto;
+    justify-content: center;
   }
 
   .datos-resumo {
@@ -495,7 +501,8 @@
 
   .detalle-album {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 44px;
+    padding-top: 34px;
   }
 
   .lista-cancions,
@@ -503,7 +510,6 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    padding: 22px 18px;
   }
 
   .lista-cancions h2,
@@ -514,7 +520,9 @@
   }
 
   .lista-cancions ol {
-    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
     padding-left: 22px;
     text-align: left;
   }
@@ -549,11 +557,11 @@
   }
 
   .datos-album h1 {
-    font-size: 25px;
+    font-size: 26px;
   }
 
   .datos-album h2 {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .xenero {
@@ -561,11 +569,10 @@
   }
 
   .caixa-puntuacion {
-    width: 100%;
-    max-width: 300px;
+    max-width: 310px;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    gap: 8px;
+    padding: 14px;
   }
 
   .estrelas-clickables button,
@@ -589,11 +596,6 @@
 
   .item-dato span {
     font-size: 22px;
-  }
-
-  .lista-cancions,
-  .reseñas {
-    padding: 20px 16px;
   }
 
   .lista-cancions h2,
@@ -627,5 +629,16 @@
 
   .contador-campo {
     justify-content: flex-start;
+  }
+
+  .botons-escoita {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .boton-escoita {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
   }
 }

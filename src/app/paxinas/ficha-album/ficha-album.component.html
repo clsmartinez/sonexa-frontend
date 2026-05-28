@@ -42,11 +42,34 @@
           </div>
         </div>
 
-        <div class="botons-escoita" *ngIf="album.enlace">
-          <a [href]="album.enlace" target="_blank" class="boton-escoita">
-            Ver álbum
-          </a>
-        </div>
+        <div class="botons-escoita" *ngIf="album">
+  <a
+    class="boton-escoita"
+    [href]="obterLigazonYoutube()"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    YouTube
+  </a>
+
+  <a
+    class="boton-escoita"
+    [href]="obterLigazonSpotify()"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Spotify
+  </a>
+
+  <a
+    class="boton-escoita"
+    [href]="obterLigazonAppleMusic()"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Apple Music
+  </a>
+</div>
 
         <a class="etiqueta-blog-album" *ngIf="postsBlogAlbum.length > 0" [routerLink]="['/blog', postsBlogAlbum[0].id]">
           Descubre máis en Sonexa Blog

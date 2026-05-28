@@ -1,0 +1,37 @@
+<section class="ficha-artista contedor">
+  <p class="estado-carga" *ngIf="cargando">
+    Cargando artista...
+  </p>
+
+  <p class="mensaxe-artista" *ngIf="mensaxe && !cargando">
+    {{ mensaxe }}
+  </p>
+
+  <ng-container *ngIf="!cargando && !mensaxe">
+    <section class="cabecera-artista">
+      <p>Artista</p>
+      <h1>{{ nomeArtista }}</h1>
+      <span>Álbums destacados segundo Last.fm</span>
+    </section>
+
+    <section class="bloque-albums-artista">
+      <h2>Álbums do artista</h2>
+
+      <div class="grella-albums-artista">
+        <a
+          class="tarxeta-album-artista"
+          *ngFor="let album of albums"
+          [routerLink]="['/album', album.id]"
+        >
+          <img
+            [src]="album.portada"
+            [alt]="'Portada de ' + album.titulo"
+          >
+
+          <h3>{{ album.titulo }}</h3>
+          <p>{{ album.artista }}</p>
+        </a>
+      </div>
+    </section>
+  </ng-container>
+</section>

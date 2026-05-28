@@ -332,4 +332,24 @@ caracteresContido(): number {
   return this.formularioReview.get('contido')?.value?.length || 0;
 }
 
+obterBuscaTexto(): string {
+  if (!this.album) {
+    return '';
+  }
+
+  return `${this.album.artista} ${this.album.titulo}`;
+}
+
+obterLigazonYoutube(): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(this.obterBuscaTexto())}`;
+}
+
+obterLigazonSpotify(): string {
+  return `https://open.spotify.com/search/${encodeURIComponent(this.obterBuscaTexto())}`;
+}
+
+obterLigazonAppleMusic(): string {
+  return `https://music.apple.com/search?term=${encodeURIComponent(this.obterBuscaTexto())}`;
+}
+
 }

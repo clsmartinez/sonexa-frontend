@@ -1,14 +1,35 @@
-.pagina-legal {
+.aviso-legal {
   min-height: 760px;
+  max-width: 900px;
   padding-top: 70px;
   padding-bottom: 90px;
 }
 
-.bloque-legal {
-  max-width: 900px;
-  margin: 0 auto 34px;
-  border: 1px solid var(--cor-bordo);
-  padding: 28px;
-  background-color: transparent;
+
+.aviso-legal p{
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 22px;
+  text-align: justify;
+  color: var(--cor-texto);
 }
 
+
+
+@media (max-width: 768px) {
+  .aviso-legal{
+    padding: 46px 16px 70px;
+  }
+
+  .aviso-legal h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+
+  .aviso-legal p{
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+  }
+}

@@ -1,0 +1,140 @@
+.ficha-artista {
+  min-height: 760px;
+  padding-top: 64px;
+  padding-bottom: 90px;
+}
+
+.estado-carga,
+.mensaxe-artista {
+  text-align: center;
+  font-weight: 800;
+}
+
+.cabecera-artista {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.cabecera-artista p {
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.cabecera-artista h1 {
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.cabecera-artista span {
+  color: var(--cor-texto-suave);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bloque-albums-artista h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 46px;
+}
+
+.grella-albums-artista {
+  display: grid;
+  grid-template-columns: repeat(4, 170px);
+  justify-content: space-between;
+  gap: 46px 34px;
+}
+
+.tarxeta-album-artista {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tarxeta-album-artista img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.tarxeta-album-artista h3 {
+  width: 170px;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 0 0 5px;
+}
+
+.tarxeta-album-artista p {
+  width: 170px;
+  color: var(--cor-texto-suave);
+  font-size: 13px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.tarxeta-album-artista:hover {
+  opacity: 0.82;
+}
+
+@media (max-width: 900px) {
+  .ficha-artista {
+    padding: 50px 16px 70px;
+  }
+
+  .cabecera-artista {
+    margin-bottom: 54px;
+  }
+
+  .cabecera-artista h1 {
+    font-size: 36px;
+  }
+
+  .bloque-albums-artista h2 {
+    font-size: 28px;
+    margin-bottom: 36px;
+  }
+
+  .grella-albums-artista {
+    grid-template-columns: repeat(3, 150px);
+    justify-content: center;
+    gap: 38px 34px;
+  }
+
+  .tarxeta-album-artista img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .tarxeta-album-artista h3,
+  .tarxeta-album-artista p {
+    width: 150px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cabecera-artista h1 {
+    font-size: 30px;
+  }
+
+  .cabecera-artista span {
+    font-size: 14px;
+  }
+
+  .grella-albums-artista {
+    grid-template-columns: repeat(2, 140px);
+    gap: 34px 24px;
+  }
+
+  .tarxeta-album-artista img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .tarxeta-album-artista h3,
+  .tarxeta-album-artista p {
+    width: 140px;
+  }
+}

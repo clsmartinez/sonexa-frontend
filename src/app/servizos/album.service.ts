@@ -272,4 +272,22 @@ obterAlbumsPopulares(limite: number = 12): Observable<Album[]> {
     })
   );
 }
+
+obterAlbumsArtista(nomeArtista: string, limite: number = 24): Observable<Album[]> {
+  const url = `${this.lastFmUrl}?method=artist.gettopalbums&artist=${encodeURIComponent(nomeArtista)}&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+
+  return this.http.get<any>(url).pipe(
+    map(resposta => {
+      const albums = resposta.topalbums?.album || [];
+
+      return albums
+        .map((album: any) => this.mapearDesdeLastFm(album))
+        .filter((album: Album) => album.titulo && album.artista);
+    }),
+    catchError(erro => {
+      console.error('Erro ao obter álbums do artista:', erro);
+      return of([]);
+    })
+  );
+}
 }
