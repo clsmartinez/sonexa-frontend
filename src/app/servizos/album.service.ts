@@ -16,6 +16,11 @@ export interface Album {
   mbid?: string;
 }
 
+export interface Artista {
+  nome: string;
+  imaxe: string;
+}
+
 export interface Cancion {
   titulo: string;
   duracion?: number;
@@ -286,6 +291,39 @@ obterAlbumsArtista(nomeArtista: string, limite: number = 24): Observable<Album[]
     }),
     catchError(erro => {
       console.error('Erro ao obter álbums do artista:', erro);
+      return of([]);
+    })
+  );
+}
+
+buscarArtistas(termo: string, limite: number = 24): Observable<Artista[]> {
+  const url = `${this.lastFmUrl}?method=artist.search&artist=${encodeURIComponent(termo)}&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+
+  return this.http.get<any>(url).pipe(
+    map(resposta => {
+      const artistas = resposta.results?.artistmatches?.artist || [];
+
+      return artistas
+        .map((artista: any) => {
+          const imaxes = artista.image || [];
+
+          const imaxeLastFm =
+            imaxes.find((img: any) => img.size === 'extralarge')?.['#text'] ||
+            imaxes.find((img: any) => img.size === 'large')?.['#text'] ||
+            imaxes.find((img: any) => img.size === 'medium')?.['#text'] ||
+            '';
+
+          return {
+            nome: artista.name,
+            imaxe: imaxeLastFm && imaxeLastFm.trim() !== ''
+              ? imaxeLastFm
+              : '/media/album-defecto.png'
+          };
+        })
+        .filter((artista: Artista) => artista.nome);
+    }),
+    catchError(erro => {
+      console.error('Erro ao buscar artistas:', erro);
       return of([]);
     })
   );

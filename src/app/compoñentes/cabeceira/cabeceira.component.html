@@ -5,113 +5,86 @@
     </a>
 
     <div class="zona-buscador">
-      <form class="buscador" (ngSubmit)="buscarConEnter()">
-        <select
-          class="selector-busca"
-          name="tipoBusca"
-          [(ngModel)]="tipoBusca"
-          (change)="cambiarTipoBusca()"
-        >
+      <form class="buscador" (ngSubmit)="irAResultados()">
+        <select class="selector-busca" name="tipoBusca" [(ngModel)]="tipoBusca" (change)="buscar()">
           <option value="album">Álbum</option>
           <option value="artista">Artista</option>
           <option value="perfil">Perfil</option>
         </select>
 
-        <input
-          type="search"
-          name="busca"
-          [(ngModel)]="termoBusca"
-          (input)="escribirBusca()"
-          (focus)="escribirBusca()"
-          (blur)="ocultarConRetraso()"
-          [placeholder]="
-            tipoBusca === 'album'
-              ? 'Buscar por título de álbum...'
-              : tipoBusca === 'artista'
-                ? 'Buscar por artista...'
-                : 'Buscar perfiles...'
-          "
-          autocomplete="off"
-          aria-label="Buscar en Sonexa"
-        >
+        <input type="text" name="termoBusca" [(ngModel)]="termoBusca" (input)="buscar()"
+          placeholder="Buscar en Sonexa..." autocomplete="off">
 
-        <button
-          type="button"
-          class="boton-pechar"
-          *ngIf="termoBusca.length > 0"
-          (mousedown)="pecharBusca()"
-          aria-label="Pechar busca"
-        >
+        <button class="boton-pechar" type="button" *ngIf="termoBusca" (click)="limparBusca()" aria-label="Limpar busca">
           ×
         </button>
       </form>
 
-      <section
-        class="panel-resultados"
-        *ngIf="amosarResultados && termoBusca.trim().length >= 2"
-      >
+      <div class="panel-resultados" *ngIf="amosarResultados">
         <p class="estado-busca" *ngIf="buscando">
-          Buscando resultados...
+          Buscando...
         </p>
 
-        <ng-container *ngIf="tipoBusca !== 'perfil'">
-          <button
-            class="resultado-rapido"
-            *ngFor="let album of resultadosRapidos"
-            type="button"
-            (mousedown)="irAoAlbum(album.id)"
-          >
-            <img
-              [src]="album.portada"
-              [alt]="'Portada de ' + album.titulo"
-            >
+        <!-- RESULTADOS ÁLBUM -->
+        <ng-container *ngIf="tipoBusca === 'album' && !buscando">
+          <button class="resultado-rapido" type="button" *ngFor="let album of resultadosAlbums"
+            (click)="irAoAlbum(album)">
+            <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
 
-            <span class="datos-resultado">
+            <div class="datos-resultado">
               <strong>{{ album.titulo }}</strong>
               <small>{{ album.artista }}</small>
-            </span>
+            </div>
           </button>
 
-          <button
-            class="ver-todos"
-            type="button"
-            *ngIf="resultadosRapidos.length > 0"
-            (mousedown)="buscarConEnter()"
-          >
-            Ver todos os resultados
-          </button>
+          <p class="sen-resultados" *ngIf="resultadosAlbums.length === 0">
+            Non se atoparon álbums.
+          </p>
         </ng-container>
 
-        <ng-container *ngIf="tipoBusca === 'perfil'">
-          <button
-            class="resultado-rapido resultado-perfil"
-            *ngFor="let usuario of resultadosPerfis"
-            type="button"
-            (mousedown)="irAoPerfil(usuario.id)"
-          >
+        <!-- RESULTADOS ARTISTA -->
+        <ng-container *ngIf="tipoBusca === 'artista' && !buscando">
+          <button class="resultado-rapido" type="button" *ngFor="let album of resultadosArtistas"
+            (click)="irAoArtista(album.artista)">
+            <img [src]="album.portada" [alt]="'Imaxe relacionada con ' + album.artista">
+
+            <div class="datos-resultado">
+              <strong>{{ album.artista }}</strong>
+              <small>Ver ficha de artista</small>
+            </div>
+          </button>
+
+          <p class="sen-resultados" *ngIf="resultadosArtistas.length === 0">
+            Non se atoparon artistas.
+          </p>
+        </ng-container>
+
+        <!-- RESULTADOS PERFIL -->
+        <ng-container *ngIf="tipoBusca === 'perfil' && !buscando">
+          <button class="resultado-rapido" type="button" *ngFor="let usuario of resultadosUsuarios"
+            (click)="irAoPerfil(usuario.id)">
             <div class="avatar-busca">
-              {{ usuario.nome_usuario.charAt(0) || usuario.name.charAt(0) }}
+              {{ (usuario.nome_usuario || usuario.name || 'U').charAt(0) }}
             </div>
 
-            <span class="datos-resultado">
+            <div class="datos-resultado">
               <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
-              <small>Perfil · {{ usuario.rol }}</small>
-            </span>
+              <small>{{ usuario.name }}</small>
+            </div>
           </button>
+
+          <p class="sen-resultados" *ngIf="resultadosUsuarios.length === 0">
+            Non se atoparon perfís.
+          </p>
         </ng-container>
 
-        <p
-          class="estado-busca"
-          *ngIf="
-            !buscando &&
-            resultadosRapidos.length === 0 &&
-            resultadosPerfis.length === 0
-          "
-        >
-          Non se atoparon resultados.
-        </p>
-      </section>
+        <button class="ver-resultados" type="button" *ngIf="termoBusca.trim().length >= 2" (click)="irAResultados()">
+          Ver todos os resultados
+        </button>
+      </div>
     </div>
+
+
 
     <a routerLink="/iniciar-sesion" class="icona-usuario" aria-label="Iniciar sesión">
       <img src="/media/sesion_iniciada.png" alt="Icono de sesión iniciada" *ngIf="estaAutentificado()">
@@ -120,11 +93,12 @@
     </a>
   </div>
 
-  <nav class="navegacion">
-    <div class="contedor navegacion-contido">
-      <a routerLink="/">Páxina Principal</a>
+
+  <div class="cajaNavegacion">
+    <nav class="navegacion">
+      <a routerLink="/">Inicio</a>
       <a routerLink="/blog">Blog</a>
-      <a routerLink="/perfil">Ver Perfil</a>
-    </div>
-  </nav>
+      <a routerLink="/perfil">Perfil</a>
+    </nav>
+  </div>
 </header>

@@ -1,69 +1,178 @@
-.resultados-busca {
-  min-height: 760px;
-  padding-top: 56px;
-  padding-bottom: 80px;
-}
-
-.cabeceira-resultados {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.cabeceira-resultados h1 {
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.cabeceira-resultados p {
-  color: var(--cor-texto-suave);
-  font-size: 16px;
-}
-
-.estado-resultados {
-  text-align: center;
-  font-weight: 700;
-  color: var(--cor-texto-suave);
-}
-
 .grella-resultados {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 36px;
+  grid-template-columns: repeat(4, 170px);
+  justify-content: space-between;
+  gap: 46px 34px;
 }
 
 .tarxeta-resultado {
-  color: var(--cor-texto);
+  width: 170px;
+  color: #ffffff;
   text-decoration: none;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.tarxeta-resultado:hover {
-  transform: translateY(-4px);
-  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .tarxeta-resultado img {
-  width: 100%;
-  aspect-ratio: 1;
+  width: 170px;
+  height: 170px;
   object-fit: cover;
-  margin-bottom: 16px;
+  display: block;
+  margin-bottom: 14px;
 }
 
-.info-resultado h2 {
-  font-size: 17px;
-  margin: 0 0 6px;
+.tarxeta-resultado h3 {
+  width: 170px;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 0 0 5px;
 }
 
-.info-resultado p {
-  margin: 0 0 8px;
+.tarxeta-resultado p {
+  width: 170px;
   color: var(--cor-texto-suave);
-  font-weight: 600;
-}
-
-.info-resultado span {
   font-size: 13px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Tarjeta de artista: que NO se vea como botón gigante */
+.tarxeta-artista {
+  width: 170px;
+  border: none;
+  background-color: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.tarxeta-artista:hover,
+.tarxeta-resultado:hover {
+  opacity: 0.82;
+}
+
+/* Perfiles */
+.grella-perfis {
+  grid-template-columns: repeat(4, 170px);
+}
+
+.tarxeta-perfil {
+  text-align: center;
+}
+
+.avatar-perfil {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background-color: #244B8F;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tarxeta-perfil h3,
+.tarxeta-perfil p {
+  width: 170px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .grella-resultados,
+  .grella-perfis {
+    grid-template-columns: repeat(3, 150px);
+    justify-content: center;
+    gap: 38px 34px;
+  }
+
+  .tarxeta-resultado,
+  .tarxeta-artista {
+    width: 150px;
+  }
+
+  .tarxeta-resultado img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .tarxeta-resultado h3,
+  .tarxeta-resultado p,
+  .tarxeta-perfil h3,
+  .tarxeta-perfil p {
+    width: 150px;
+  }
+}
+
+@media (max-width: 560px) {
+  .grella-resultados,
+  .grella-perfis {
+    grid-template-columns: repeat(2, 140px);
+    gap: 34px 24px;
+  }
+
+  .tarxeta-resultado,
+  .tarxeta-artista {
+    width: 140px;
+  }
+
+  .tarxeta-resultado img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .tarxeta-resultado h3,
+  .tarxeta-resultado p,
+  .tarxeta-perfil h3,
+  .tarxeta-perfil p {
+    width: 140px;
+  }
+
+  .avatar-perfil {
+    width: 82px;
+    height: 82px;
+    font-size: 28px;
+  }
+
+  .tarxeta-resultado img,
+.tarxeta-artista img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+  background-color: #1a1a1a;
+}
+
+.tarxeta-artista {
+  width: 170px;
+  min-height: auto;
+  border: none;
+  background-color: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.tarxeta-artista h3 {
+  width: 170px;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 0 0 5px;
+}
+
+.tarxeta-artista p {
+  width: 170px;
   color: var(--cor-texto-suave);
+  font-size: 13px;
+  line-height: 1.2;
+  margin: 0;
+}
 }

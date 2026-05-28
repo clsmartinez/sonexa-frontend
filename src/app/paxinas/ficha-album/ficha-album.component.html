@@ -16,7 +16,9 @@
 
 
         <h1>{{ album.titulo }}</h1>
-        <h2>{{ album.artista }}</h2>
+        <a [routerLink]="['/artista', album.artista]">
+          {{ album.artista }}
+        </a>
 
         <div class="caixa-puntuacion">
           <span>Puntúa:</span>
@@ -43,33 +45,18 @@
         </div>
 
         <div class="botons-escoita" *ngIf="album">
-  <a
-    class="boton-escoita"
-    [href]="obterLigazonYoutube()"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    YouTube
-  </a>
+          <a class="boton-escoita" [href]="obterLigazonYoutube()" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
 
-  <a
-    class="boton-escoita"
-    [href]="obterLigazonSpotify()"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Spotify
-  </a>
+          <a class="boton-escoita" [href]="obterLigazonSpotify()" target="_blank" rel="noopener noreferrer">
+            Spotify
+          </a>
 
-  <a
-    class="boton-escoita"
-    [href]="obterLigazonAppleMusic()"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Apple Music
-  </a>
-</div>
+          <a class="boton-escoita" [href]="obterLigazonAppleMusic()" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+        </div>
 
         <a class="etiqueta-blog-album" *ngIf="postsBlogAlbum.length > 0" [routerLink]="['/blog', postsBlogAlbum[0].id]">
           Descubre máis en Sonexa Blog
