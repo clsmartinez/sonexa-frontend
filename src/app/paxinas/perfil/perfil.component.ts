@@ -255,4 +255,18 @@ export class PerfilComponent implements OnInit {
   obterEstrelas(puntuacion: number): string {
     return '★'.repeat(puntuacion) + '☆'.repeat(5 - puntuacion);
   }
+
+  podeEliminarReview(review: Review): boolean {
+  const usuario = this.authService.obterUsuario();
+
+  if (!usuario) {
+    return false;
+  }
+
+  return (
+    review.user_id === usuario.id ||
+    review.user?.id === usuario.id ||
+    this.authService.eAdmin()
+  );
+}
 }

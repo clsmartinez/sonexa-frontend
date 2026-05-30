@@ -160,7 +160,7 @@
               Sen descrición.
             </small>
 
-            <button class="boton-eliminar-review" type="button" *ngIf="eMinaReview(review)"
+            <button class="boton-eliminar-review" type="button" *ngIf="podeEliminarReview(review)"
               (click)="eliminarReview(review.id)">
               Eliminar
             </button>

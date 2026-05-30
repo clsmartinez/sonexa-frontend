@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, of, catchError } from 'rxjs';
+import { Observable, map, of, catchError, forkJoin, switchMap } from 'rxjs';
 
 export type TipoBusca = 'album' | 'artista' | 'perfil';
 
@@ -66,6 +66,12 @@ interface LastFmArtistTopAlbums {
   };
 }
 
+export interface ArtistaResultado {
+  nome: string;
+  imaxe: string;
+  albumDestacado?: Album;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -110,30 +116,57 @@ export class AlbumService {
   }
 
   buscarAlbumsPorArtista(termo: string, limite: number = 12): Observable<Album[]> {
-    const artista = termo.trim();
+  const artista = termo.trim();
 
-    if (artista.length < 2) {
-      return of([]);
-    }
-
-    return this.http
-      .get<LastFmArtistTopAlbums>(this.lastFmUrl, {
-        params: {
-          method: 'artist.gettopalbums',
-          artist: artista,
-          api_key: this.lastFmApiKey,
-          format: 'json',
-          limit: String(limite)
-        }
-      })
-      .pipe(
-        map(resposta => resposta?.topalbums?.album || []),
-        map((albums: LastFmAlbumSearch[]) =>
-          albums.map(album => this.mapearDesdeLastFm(album))
-        ),
-        catchError(() => of([]))
-      );
+  if (artista.length < 2) {
+    return of([]);
   }
+
+  return this.http
+    .get<any>(this.lastFmUrl, {
+      params: {
+        method: 'artist.search',
+        artist: artista,
+        api_key: this.lastFmApiKey,
+        format: 'json',
+        limit: '6'
+      }
+    })
+    .pipe(
+      map(resposta => resposta?.results?.artistmatches?.artist || []),
+      map((artistas: any[]) => artistas.slice(0, 5)),
+      switchMap((artistas: any[]) => {
+        if (artistas.length === 0) {
+          return of([]);
+        }
+
+        const peticions = artistas.map(artistaAtopado =>
+          this.http.get<LastFmArtistTopAlbums>(this.lastFmUrl, {
+            params: {
+              method: 'artist.gettopalbums',
+              artist: artistaAtopado.name,
+              api_key: this.lastFmApiKey,
+              format: 'json',
+              limit: '4'
+            }
+          }).pipe(
+            map(resposta => resposta?.topalbums?.album || []),
+            map((albums: LastFmAlbumSearch[] | LastFmAlbumSearch) => {
+              const listaAlbums = Array.isArray(albums) ? albums : [albums];
+
+              return listaAlbums.map(album => this.mapearDesdeLastFm(album));
+            }),
+            catchError(() => of([]))
+          )
+        );
+
+        return forkJoin(peticions).pipe(
+          map(resultados => resultados.flat().slice(0, limite))
+        );
+      }),
+      catchError(() => of([]))
+    );
+}
 
   obterAlbumPorId(id: string): Observable<DetalleAlbum> {
     const { artista, titulo } = this.obterPartesIdAlbum(id);
@@ -296,36 +329,65 @@ obterAlbumsArtista(nomeArtista: string, limite: number = 24): Observable<Album[]
   );
 }
 
-buscarArtistas(termo: string, limite: number = 24): Observable<Artista[]> {
-  const url = `${this.lastFmUrl}?method=artist.search&artist=${encodeURIComponent(termo)}&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+buscarArtistas(termo: string, limite: number = 12): Observable<ArtistaResultado[]> {
+  const termoLimpo = termo.trim();
 
-  return this.http.get<any>(url).pipe(
-    map(resposta => {
-      const artistas = resposta.results?.artistmatches?.artist || [];
+  if (termoLimpo.length < 2) {
+    return of([]);
+  }
 
-      return artistas
-        .map((artista: any) => {
-          const imaxes = artista.image || [];
-
-          const imaxeLastFm =
-            imaxes.find((img: any) => img.size === 'extralarge')?.['#text'] ||
-            imaxes.find((img: any) => img.size === 'large')?.['#text'] ||
-            imaxes.find((img: any) => img.size === 'medium')?.['#text'] ||
-            '';
-
-          return {
-            nome: artista.name,
-            imaxe: imaxeLastFm && imaxeLastFm.trim() !== ''
-              ? imaxeLastFm
-              : '/media/album-defecto.png'
-          };
-        })
-        .filter((artista: Artista) => artista.nome);
-    }),
-    catchError(erro => {
-      console.error('Erro ao buscar artistas:', erro);
-      return of([]);
+  return this.http
+    .get<any>(this.lastFmUrl, {
+      params: {
+        method: 'artist.search',
+        artist: termoLimpo,
+        api_key: this.lastFmApiKey,
+        format: 'json',
+        limit: String(limite)
+      }
     })
-  );
+    .pipe(
+      map(resposta => resposta?.results?.artistmatches?.artist || []),
+      switchMap((artistas: any[]) => {
+        if (artistas.length === 0) {
+          return of([]);
+        }
+
+        const peticions = artistas.map(artista =>
+          this.http.get<LastFmArtistTopAlbums>(this.lastFmUrl, {
+            params: {
+              method: 'artist.gettopalbums',
+              artist: artista.name,
+              api_key: this.lastFmApiKey,
+              format: 'json',
+              limit: '1'
+            }
+          }).pipe(
+            map(resposta => {
+              const albums = resposta?.topalbums?.album || [];
+              const primeiroAlbum = Array.isArray(albums) ? albums[0] : albums;
+
+              const albumDestacado = primeiroAlbum
+                ? this.mapearDesdeLastFm(primeiroAlbum)
+                : undefined;
+
+              return {
+                nome: artista.name,
+                imaxe: albumDestacado?.portada || '/media/imgs/album-defecto.jpg',
+                albumDestacado
+              };
+            }),
+            catchError(() => of({
+              nome: artista.name,
+              imaxe: '/media/imgs/album-defecto.jpg',
+              albumDestacado: undefined
+            }))
+          )
+        );
+
+        return forkJoin(peticions);
+      }),
+      catchError(() => of([]))
+    );
 }
 }

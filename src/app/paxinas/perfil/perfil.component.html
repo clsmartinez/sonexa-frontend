@@ -131,7 +131,7 @@
         <button
           class="boton-eliminar-review"
           type="button"
-          *ngIf="ePerfilPropio"
+          *ngIf="podeEliminarReview(review)"
           (click)="eliminarReview(review.id)"
         >
           <img src="/media/delete.png" alt="Eliminar Review">

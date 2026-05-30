@@ -269,15 +269,19 @@ if (this.formularioReview) {
   }
 
 
-  eMinaReview(review: Review): boolean {
-    const usuario = this.authService.obterUsuario();
+  podeEliminarReview(review: Review): boolean {
+  const usuario = this.authService.obterUsuario();
 
-    if (!usuario) {
-      return false;
-    }
-
-    return review.user_id === usuario.id || review.user?.id === usuario.id;
+  if (!usuario) {
+    return false;
   }
+
+  return (
+    review.user_id === usuario.id ||
+    review.user?.id === usuario.id ||
+    this.authService.eAdmin()
+  );
+}
 
   eliminarReview(id?: number): void {
     if (!id) {

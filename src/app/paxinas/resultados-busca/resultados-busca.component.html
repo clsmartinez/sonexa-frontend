@@ -1,75 +1,56 @@
 <section class="resultados-busca contedor">
-  <header class="cabecera-resultados">
-    <h1>{{ obterTituloPagina() }}</h1>
-    <p>{{ obterSubtituloPagina() }}</p>
-  </header>
+  <h1>{{ obterTitulo() }}</h1>
+
+  <p class="intro-resultados">
+    {{ obterTextoIntro() }}
+  </p>
 
   <p class="estado-carga" *ngIf="cargando">
     Cargando resultados...
   </p>
 
-  <p class="mensaxe-resultados" *ngIf="mensaxe && !cargando">
+  <p class="mensaxe-resultados" *ngIf="mensaxe">
     {{ mensaxe }}
   </p>
 
-  <!-- RESULTADOS DE ÁLBUMES -->
-  <div
-    class="grella-resultados"
-    *ngIf="tipoBusca === 'album' && !cargando && resultadosAlbums.length > 0"
-  >
-    <a
-      class="tarxeta-resultado"
-      *ngFor="let album of resultadosAlbums"
-      [routerLink]="['/album', album.id]"
-    >
-      <img
-        [src]="album.portada"
-        [alt]="'Portada de ' + album.titulo"
-      >
+  <!-- RESULTADOS POR ÁLBUM -->
+  <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'album' && albums.length > 0">
+    <a class="tarxeta-resultado" *ngFor="let album of albums" [routerLink]="['/album', album.id]">
+      <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
 
-      <h3>{{ album.titulo }}</h3>
+      <h2>{{ album.titulo }}</h2>
       <p>{{ album.artista }}</p>
     </a>
-  </div>
+  </section>
 
-  <!-- RESULTADOS DE ARTISTAS -->
- <div
-  class="grella-resultados"
-  *ngIf="tipoBusca === 'artista' && !cargando && resultadosArtistas.length > 0"
->
-  <button
-    class="tarxeta-resultado tarxeta-artista"
-    type="button"
-    *ngFor="let artista of resultadosArtistas"
-    (click)="irAoArtista(artista.nome)"
-  >
-    <img
-      [src]="artista.imaxe"
-      [alt]="'Imaxe de ' + artista.nome"
-      onerror="this.src='/media/artista-defecto.png'"
-    >
+  <!-- RESULTADOS POR ARTISTA -->
+  <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'artista' && artistas.length > 0">
+    <a class="tarxeta-resultado" *ngFor="let artista of artistas" [routerLink]="['/artista', artista.nome]">
+      <img [src]="artista.imaxe" [alt]="'Imaxe de ' + artista.nome">
 
-    <h3>{{ artista.nome }}</h3>
-    <p>Ver ficha de artista</p>
-  </button>
-</div>
+      <h2>{{ artista.nome }}</h2>
 
-  <!-- RESULTADOS DE PERFÍS -->
-  <div
-    class="grella-resultados grella-perfis"
-    *ngIf="tipoBusca === 'perfil' && !cargando && resultadosUsuarios.length > 0"
-  >
-    <a
-      class="tarxeta-resultado tarxeta-perfil"
-      *ngFor="let usuario of resultadosUsuarios"
-      [routerLink]="['/perfil', usuario.id]"
-    >
+      <p>
+        Ver perfil do artista
+      </p>
+
+
+    </a>
+  </section>
+
+  <!-- RESULTADOS POR PERFIL -->
+  <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'perfil' && perfis.length > 0">
+    <a class="tarxeta-resultado tarxeta-perfil" *ngFor="let usuario of perfis" [routerLink]="['/perfil', usuario.id]">
       <div class="avatar-perfil">
-        {{ (usuario.nome_usuario || usuario.name || 'U').charAt(0) }}
+        {{ usuario.nome_usuario.charAt(0) || usuario.name.charAt(0) }}
       </div>
 
-      <h3>{{ usuario.nome_usuario || usuario.name }}</h3>
-      <p>{{ usuario.name }}</p>
+      <h2>{{ usuario.nome_usuario || usuario.name }}</h2>
+      <p>{{ usuario.rol }}</p>
     </a>
-  </div>
+  </section>
+
+  <p class="sen-resultados" *ngIf="!cargando && !mensaxe && !haiResultados()">
+    Non se atoparon resultados.
+  </p>
 </section>

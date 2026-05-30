@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Album, AlbumService } from '../../servizos/album.service';
 import { Review, ReviewService } from '../../servizos/review.service';
+import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-reviews-album',
@@ -18,11 +19,12 @@ export class ReviewsAlbumComponent implements OnInit {
   cargando = true;
   mensaxe = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private albumService: AlbumService,
-    private reviewService: ReviewService
-  ) {}
+constructor(
+  private route: ActivatedRoute,
+  private albumService: AlbumService,
+  private reviewService: ReviewService,
+  public authService: AuthService
+) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -66,4 +68,33 @@ export class ReviewsAlbumComponent implements OnInit {
     const valor = Number(puntuacion) || 0;
     return '★'.repeat(valor) + '☆'.repeat(5 - valor);
   }
+
+  podeEliminarReview(review: Review): boolean {
+  const usuario = this.authService.obterUsuario();
+
+  if (!usuario) {
+    return false;
+  }
+
+  return (
+    review.user_id === usuario.id ||
+    review.user?.id === usuario.id ||
+    this.authService.eAdmin()
+  );
+}
+
+eliminarReview(id?: number): void {
+  if (!id) {
+    return;
+  }
+
+  this.reviewService.eliminarReview(id).subscribe({
+    next: () => {
+      this.reviews = this.reviews.filter(review => review.id !== id);
+    },
+    error: erro => {
+      console.error('Erro ao eliminar review:', erro);
+    }
+  });
+}
 }

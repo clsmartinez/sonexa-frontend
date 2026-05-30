@@ -1,178 +1,106 @@
+.resultados-busca {
+  min-height: 760px;
+  padding-top: 42px;
+  padding-bottom: 90px;
+}
+
+.resultados-busca h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.intro-resultados {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 38px;
+  color: var(--cor-texto);
+}
+
 .grella-resultados {
   display: grid;
-  grid-template-columns: repeat(4, 170px);
-  justify-content: space-between;
-  gap: 46px 34px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 46px 60px;
 }
 
 .tarxeta-resultado {
-  width: 170px;
   color: #ffffff;
   text-decoration: none;
+  display: block;
 }
 
 .tarxeta-resultado img {
-  width: 170px;
-  height: 170px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
   margin-bottom: 14px;
+  background-color: #111111;
 }
 
-.tarxeta-resultado h3 {
-  width: 170px;
-  font-size: 14px;
+.tarxeta-resultado h2 {
+  font-size: 15px;
   line-height: 1.2;
+  font-weight: 800;
   margin: 0 0 5px;
 }
 
 .tarxeta-resultado p {
-  width: 170px;
-  color: var(--cor-texto-suave);
   font-size: 13px;
-  line-height: 1.2;
+  line-height: 1.25;
+  color: var(--cor-texto);
+  font-weight: 600;
   margin: 0;
 }
 
-/* Tarjeta de artista: que NO se vea como botón gigante */
-.tarxeta-artista {
-  width: 170px;
-  border: none;
-  background-color: transparent;
-  color: #ffffff;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  padding: 0;
-}
-
-.tarxeta-artista:hover,
-.tarxeta-resultado:hover {
-  opacity: 0.82;
-}
-
-/* Perfiles */
-.grella-perfis {
-  grid-template-columns: repeat(4, 170px);
-}
-
-.tarxeta-perfil {
-  text-align: center;
+.tarxeta-resultado:hover h2 {
+  color: var(--cor-principal);
 }
 
 .avatar-perfil {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background-color: #244B8F;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--cor-principal);
   color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
+  display: grid;
+  place-content: center;
+  font-size: 58px;
   font-weight: 900;
-  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
-.tarxeta-perfil h3,
-.tarxeta-perfil p {
-  width: 170px;
+.estado-carga,
+.mensaxe-resultados,
+.sen-resultados {
   text-align: center;
+  font-weight: 800;
+  color: var(--cor-texto);
 }
 
-/* RESPONSIVE */
+.mensaxe-resultados {
+  width: fit-content;
+  max-width: min(90%, 720px);
+  margin: 0 auto 24px;
+  background-color: #ffffff;
+  color: #b00020;
+  border: 1px solid #b00020;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
 
-@media (max-width: 900px) {
-  .grella-resultados,
-  .grella-perfis {
-    grid-template-columns: repeat(3, 150px);
-    justify-content: center;
-    gap: 38px 34px;
-  }
-
-  .tarxeta-resultado,
-  .tarxeta-artista {
-    width: 150px;
-  }
-
-  .tarxeta-resultado img {
-    width: 150px;
-    height: 150px;
-  }
-
-  .tarxeta-resultado h3,
-  .tarxeta-resultado p,
-  .tarxeta-perfil h3,
-  .tarxeta-perfil p {
-    width: 150px;
+@media (max-width: 950px) {
+  .grella-resultados {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
   }
 }
 
 @media (max-width: 560px) {
-  .grella-resultados,
-  .grella-perfis {
-    grid-template-columns: repeat(2, 140px);
-    gap: 34px 24px;
+  .resultados-busca h1 {
+    font-size: 24px;
   }
 
-  .tarxeta-resultado,
-  .tarxeta-artista {
-    width: 140px;
+  .grella-resultados {
+    grid-template-columns: 1fr;
   }
-
-  .tarxeta-resultado img {
-    width: 140px;
-    height: 140px;
-  }
-
-  .tarxeta-resultado h3,
-  .tarxeta-resultado p,
-  .tarxeta-perfil h3,
-  .tarxeta-perfil p {
-    width: 140px;
-  }
-
-  .avatar-perfil {
-    width: 82px;
-    height: 82px;
-    font-size: 28px;
-  }
-
-  .tarxeta-resultado img,
-.tarxeta-artista img {
-  width: 170px;
-  height: 170px;
-  object-fit: cover;
-  display: block;
-  margin-bottom: 14px;
-  background-color: #1a1a1a;
-}
-
-.tarxeta-artista {
-  width: 170px;
-  min-height: auto;
-  border: none;
-  background-color: transparent;
-  color: #ffffff;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  padding: 0;
-}
-
-.tarxeta-artista h3 {
-  width: 170px;
-  font-size: 14px;
-  line-height: 1.2;
-  margin: 0 0 5px;
-}
-
-.tarxeta-artista p {
-  width: 170px;
-  color: var(--cor-texto-suave);
-  font-size: 13px;
-  line-height: 1.2;
-  margin: 0;
-}
 }

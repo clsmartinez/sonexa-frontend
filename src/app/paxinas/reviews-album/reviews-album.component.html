@@ -38,6 +38,11 @@
         <small *ngIf="!review.contido">
           Sen descrición.
         </small>
+
+        <button class="boton-eliminar-review" type="button" *ngIf="podeEliminarReview(review)"
+          (click)="eliminarReview(review.id)">
+          Eliminar
+        </button>
       </article>
 
       <p *ngIf="reviews.length === 0">
