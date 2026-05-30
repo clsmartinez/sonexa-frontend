@@ -1,141 +1,116 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
 
-import { Album, AlbumService } from '../../servizos/album.service';
-import { AuthService } from '../../servizos/auth.service';
+import { Album, AlbumService, TipoBusca } from '../../servizos/album.service';
 import { UsuarioPerfil, UsuarioService } from '../../servizos/usuario.service';
-
-type TipoBusca = 'album' | 'artista' | 'perfil';
 
 @Component({
   selector: 'app-cabeceira',
-  standalone:true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './cabeceira.component.html',
   styleUrl: './cabeceira.component.css'
 })
-export class CabeceiraComponent {
+export class CabeceiraComponent implements OnInit {
   termoBusca = '';
   tipoBusca: TipoBusca = 'album';
 
-  resultadosAlbums: Album[] = [];
-  resultadosArtistas: Album[] = [];
-  resultadosUsuarios: UsuarioPerfil[] = [];
+  resultadosRapidos: Album[] = [];
+  resultadosPerfis: UsuarioPerfil[] = [];
 
-  amosarResultados = false;
   buscando = false;
+  amosarResultados = false;
+
+  private buscaSubject = new Subject<string>();
 
   constructor(
-    public authService: AuthService,
+    private router: Router,
     private albumService: AlbumService,
-    private usuarioService: UsuarioService,
-    private router: Router
+    private usuarioService: UsuarioService
   ) {}
 
-  buscar(): void {
+  ngOnInit(): void {
+    this.buscaSubject
+      .pipe(
+        debounceTime(350),
+        distinctUntilChanged(),
+        switchMap(termo => {
+          const termoLimpo = termo.trim();
+
+          this.resultadosRapidos = [];
+          this.resultadosPerfis = [];
+
+          if (termoLimpo.length < 2) {
+            this.buscando = false;
+            return of([]);
+          }
+
+          this.buscando = true;
+
+          if (this.tipoBusca === 'perfil') {
+            return this.usuarioService.buscarUsuarios(termoLimpo);
+          }
+
+          return this.albumService.buscarAlbums(termoLimpo, this.tipoBusca, 6);
+        })
+      )
+      .subscribe({
+        next: resultados => {
+          if (this.tipoBusca === 'perfil') {
+            this.resultadosPerfis = resultados as UsuarioPerfil[];
+            this.resultadosRapidos = [];
+          } else {
+            this.resultadosRapidos = resultados as Album[];
+            this.resultadosPerfis = [];
+          }
+
+          this.buscando = false;
+          this.amosarResultados = this.termoBusca.trim().length >= 2;
+        },
+        error: erro => {
+          console.error('Erro na busca:', erro);
+          this.resultadosRapidos = [];
+          this.resultadosPerfis = [];
+          this.buscando = false;
+        }
+      });
+  }
+
+  escribirBusca(): void {
     const termo = this.termoBusca.trim();
 
-    this.resultadosAlbums = [];
-    this.resultadosArtistas = [];
-    this.resultadosUsuarios = [];
-    this.amosarResultados = false;
+    this.amosarResultados = termo.length >= 2;
 
     if (termo.length < 2) {
+      this.resultadosRapidos = [];
+      this.resultadosPerfis = [];
       this.buscando = false;
       return;
     }
 
-    this.buscando = true;
+    this.buscaSubject.next(this.termoBusca);
+  }
 
-    if (this.tipoBusca === 'perfil') {
-      this.usuarioService.buscarUsuarios(termo).subscribe({
-        next: usuarios => {
-          this.resultadosUsuarios = usuarios.slice(0, 5);
-          this.amosarResultados = true;
-          this.buscando = false;
-        },
-        error: erro => {
-          console.error('Erro ao buscar usuarios:', erro);
-          this.resultadosUsuarios = [];
-          this.amosarResultados = true;
-          this.buscando = false;
-        }
-      });
+  cambiarTipoBusca(): void {
+    this.resultadosRapidos = [];
+    this.resultadosPerfis = [];
 
-      return;
+    if (this.termoBusca.trim().length >= 2) {
+      this.escribirBusca();
     }
-
-    if (this.tipoBusca === 'artista') {
-      this.albumService.buscarAlbums(termo, 'artista', 6).subscribe({
-        next: albums => {
-          this.resultadosArtistas = this.filtrarArtistasRepetidos(albums);
-          this.amosarResultados = true;
-          this.buscando = false;
-        },
-        error: erro => {
-          console.error('Erro ao buscar artistas:', erro);
-          this.resultadosArtistas = [];
-          this.amosarResultados = true;
-          this.buscando = false;
-        }
-      });
-
-      return;
-    }
-
-    this.albumService.buscarAlbums(termo, 'album', 6).subscribe({
-      next: albums => {
-        this.resultadosAlbums = albums;
-        this.amosarResultados = true;
-        this.buscando = false;
-      },
-      error: erro => {
-        console.error('Erro ao buscar álbums:', erro);
-        this.resultadosAlbums = [];
-        this.amosarResultados = true;
-        this.buscando = false;
-      }
-    });
   }
 
-  filtrarArtistasRepetidos(albums: Album[]): Album[] {
-    const artistasVistos = new Set<string>();
-
-    return albums.filter(album => {
-      const artistaNormalizado = album.artista.trim().toLowerCase();
-
-      if (!artistaNormalizado || artistasVistos.has(artistaNormalizado)) {
-        return false;
-      }
-
-      artistasVistos.add(artistaNormalizado);
-      return true;
-    });
-  }
-
-  irAoAlbum(album: Album): void {
-    this.router.navigate(['/album', album.id]);
-    this.limparBusca();
-  }
-
-  irAoArtista(nomeArtista: string): void {
-    this.router.navigate(['/artista', nomeArtista]);
-    this.limparBusca();
-  }
-
-  irAoPerfil(id: number): void {
-    this.router.navigate(['/perfil', id]);
-    this.limparBusca();
-  }
-
-  irAResultados(): void {
+  buscarConEnter(): void {
     const termo = this.termoBusca.trim();
 
     if (termo.length < 2) {
       return;
     }
+
+    this.amosarResultados = false;
 
     this.router.navigate(['/buscar'], {
       queryParams: {
@@ -143,32 +118,50 @@ export class CabeceiraComponent {
         tipo: this.tipoBusca
       }
     });
-
-    this.limparBusca();
   }
 
-  limparBusca(): void {
+  irAoAlbum(id: string): void {
+    this.amosarResultados = false;
     this.termoBusca = '';
-    this.resultadosAlbums = [];
-    this.resultadosArtistas = [];
-    this.resultadosUsuarios = [];
+    this.resultadosRapidos = [];
+    this.resultadosPerfis = [];
+
+    this.router.navigate(['/album', id]);
+  }
+
+  irAoPerfil(id: number): void {
+    this.amosarResultados = false;
+    this.termoBusca = '';
+    this.resultadosRapidos = [];
+    this.resultadosPerfis = [];
+
+    this.router.navigate(['/perfil', id]);
+  }
+
+  pecharBusca(): void {
+    this.termoBusca = '';
+    this.resultadosRapidos = [];
+    this.resultadosPerfis = [];
     this.amosarResultados = false;
     this.buscando = false;
   }
 
-  obterUsuarioActual(): any {
-    return this.authService.obterUsuario();
+  ocultarConRetraso(): void {
+    setTimeout(() => {
+      this.amosarResultados = false;
+    }, 180);
   }
 
-  obterLigazonPerfil(): string {
-    return this.authService.estaLogueado() ? '/perfil' : '/iniciar-sesion';
+  obterAvatarUsuario(avatar?: string): string {
+    return this.usuarioService.obterUrlAvatar(avatar);
   }
 
-  estaAutentificado():boolean{
-    if(this.authService.estaLogueado()){
-      return true;
-    }else{
-      return false;
-    }
+  tenAvatarUsuario(avatar?: string): boolean {
+    return this.obterAvatarUsuario(avatar).length > 0;
+  }
+
+  obterInicialUsuario(usuario: UsuarioPerfil): string {
+    const nome = usuario.nome_usuario || usuario.name || 'U';
+    return nome.charAt(0).toUpperCase();
   }
 }

@@ -376,6 +376,25 @@
     height: 52px;
   }
 
+  .avatar-busca {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--cor-principal);
+  color: #ffffff;
+  display: grid;
+  place-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.imaxe-avatar-busca {
+  object-fit: cover;
+  display: block;
+}
+
   .datos-resultado strong {
     font-size: 13px;
   }

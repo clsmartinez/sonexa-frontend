@@ -1,94 +1,53 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 import { Review, ReviewService } from '../../servizos/review.service';
 import { AuthService } from '../../servizos/auth.service';
-import { UsuarioPerfil, UsuarioService } from '../../servizos/usuario.service';
+import { UsuarioService } from '../../servizos/usuario.service';
 
 @Component({
   selector: 'app-perfil',
-  standalone:true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  standalone: true,
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.css'
 })
 export class PerfilComponent implements OnInit {
-  usuarioPerfil?: UsuarioPerfil;
   reviews: Review[] = [];
-
-  formularioPerfil!: FormGroup;
 
   mensaxe = '';
   mensaxeExito = '';
 
   modoEditar = false;
-  ePerfilPropio = true;
 
-  maxNomeUsuario = 40;
-  maxBio = 500;
+  novoNomeUsuario = '';
+  novaBio = '';
+  novoAvatar?: File;
+  previsualizacionAvatar = '';
+
+  private storageUrl = 'http://192.168.56.103:8000/storage';
 
   constructor(
     private reviewService: ReviewService,
     public authService: AuthService,
-    private router: Router,
-    private route: ActivatedRoute,
     private usuarioService: UsuarioService,
-    private fb: FormBuilder
+    private router: Router
   ) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const idPerfil = params.get('id');
+    if (!this.authService.estaLogueado()) {
+      this.router.navigate(['/rexistro']);
+      return;
+    }
 
-      if (idPerfil) {
-        this.ePerfilPropio = false;
-        this.modoEditar = false;
-        this.cargarPerfilPublico(Number(idPerfil));
-        return;
-      }
+    const usuario = this.authService.obterUsuario();
 
-      if (!this.authService.estaLogueado()) {
-        this.router.navigate(['/rexistro']);
-        return;
-      }
+    this.novoNomeUsuario = usuario?.nome_usuario || '';
+    this.novaBio = usuario?.bio || '';
 
-      this.ePerfilPropio = true;
-
-      const usuario = this.authService.obterUsuario();
-
-      this.usuarioPerfil = usuario as UsuarioPerfil;
-
-      this.formularioPerfil = this.fb.group({
-        nome_usuario: [
-          usuario?.nome_usuario || '',
-          [Validators.required, Validators.maxLength(this.maxNomeUsuario)]
-        ],
-        bio: [
-          usuario?.bio || '',
-          [Validators.maxLength(this.maxBio)]
-        ]
-      });
-
-      this.cargarMiñasReviews();
-    });
-  }
-
-  cargarPerfilPublico(id: number): void {
-    this.usuarioService.obterPerfil(id).subscribe({
-      next: usuario => {
-        this.usuarioPerfil = usuario;
-        this.reviews = usuario.reviews || [];
-        this.mensaxe = '';
-      },
-      error: erro => {
-        console.error('Erro ao cargar perfil:', erro);
-        this.usuarioPerfil = undefined;
-        this.reviews = [];
-        this.mensaxe = 'Non se puido cargar este perfil.';
-      }
-    });
+    this.cargarMiñasReviews();
   }
 
   cargarMiñasReviews(): void {
@@ -100,53 +59,68 @@ export class PerfilComponent implements OnInit {
         console.error('Erro ao cargar reviews do perfil:', erro);
         this.reviews = [];
         this.mensaxe = 'Non se puideron cargar as túas reseñas.';
-        this.mensaxeExito = '';
       }
     });
   }
 
   abrirEdicionPerfil(): void {
-    if (!this.ePerfilPropio) {
+    const usuario = this.authService.obterUsuario();
+
+    this.novoNomeUsuario = usuario?.nome_usuario || '';
+    this.novaBio = usuario?.bio || '';
+    this.novoAvatar = undefined;
+    this.previsualizacionAvatar = '';
+
+    this.modoEditar = !this.modoEditar;
+    this.mensaxe = '';
+    this.mensaxeExito = '';
+  }
+
+  seleccionarAvatar(evento: Event): void {
+    const input = evento.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+
+    if (!arquivo) {
       return;
     }
 
-    const usuario = this.authService.obterUsuario();
+    this.novoAvatar = arquivo;
 
-    this.formularioPerfil.patchValue({
-      nome_usuario: usuario?.nome_usuario || '',
-      bio: usuario?.bio || ''
-    });
+    const lector = new FileReader();
 
-    this.mensaxe = '';
-    this.mensaxeExito = '';
-    this.modoEditar = !this.modoEditar;
+    lector.onload = () => {
+      this.previsualizacionAvatar = lector.result as string;
+    };
+
+    lector.readAsDataURL(arquivo);
   }
 
   gardarCambiosPerfil(): void {
     this.mensaxe = '';
     this.mensaxeExito = '';
 
-    if (!this.ePerfilPropio) {
+    if (!this.novoNomeUsuario.trim()) {
+      this.mensaxe = 'O nome de usuario non pode quedar baleiro.';
       return;
     }
 
-    if (this.formularioPerfil.invalid) {
-      this.formularioPerfil.markAllAsTouched();
-      this.mensaxe = 'Revisa os campos do perfil.';
-      return;
+    const formData = new FormData();
+
+    formData.append('nome_usuario', this.novoNomeUsuario.trim());
+    formData.append('bio', this.novaBio || '');
+
+    if (this.novoAvatar) {
+      formData.append('avatar', this.novoAvatar);
     }
 
-    const valores = this.formularioPerfil.value;
-
-    this.usuarioService.actualizarPerfil({
-      nome_usuario: valores.nome_usuario.trim(),
-      bio: valores.bio?.trim() || ''
-    }).subscribe({
+    this.usuarioService.actualizarPerfil(formData).subscribe({
       next: usuarioActualizado => {
         localStorage.setItem('usuario', JSON.stringify(usuarioActualizado));
 
-        this.usuarioPerfil = usuarioActualizado;
         this.modoEditar = false;
+        this.novoAvatar = undefined;
+        this.previsualizacionAvatar = '';
+
         this.mensaxeExito = 'Perfil actualizado correctamente.';
 
         setTimeout(() => {
@@ -155,20 +129,13 @@ export class PerfilComponent implements OnInit {
       },
       error: erro => {
         console.error('Erro ao actualizar perfil:', erro);
-
-        if (erro.status === 422) {
-          this.mensaxe = 'O perfil non cumpre os límites permitidos.';
-        } else {
-          this.mensaxe = 'Non se puido actualizar o perfil.';
-        }
-
-        this.mensaxeExito = '';
+        this.mensaxe = 'Non se puido actualizar o perfil.';
       }
     });
   }
 
   eliminarReview(id?: number): void {
-    if (!id || !this.ePerfilPropio) {
+    if (!id) {
       return;
     }
 
@@ -176,7 +143,6 @@ export class PerfilComponent implements OnInit {
       next: () => {
         this.reviews = this.reviews.filter(review => review.id !== id);
         this.mensaxeExito = 'Reseña eliminada correctamente.';
-        this.mensaxe = '';
 
         setTimeout(() => {
           this.mensaxeExito = '';
@@ -185,7 +151,6 @@ export class PerfilComponent implements OnInit {
       error: erro => {
         console.error('Erro ao eliminar review:', erro);
         this.mensaxe = 'Non se puido eliminar a reseña.';
-        this.mensaxeExito = '';
       }
     });
   }
@@ -195,78 +160,35 @@ export class PerfilComponent implements OnInit {
     this.router.navigate(['/iniciar-sesion']);
   }
 
-  podeCambiarRol(): boolean {
-    const usuarioActual = this.authService.obterUsuario();
-
-    if (!usuarioActual || !this.usuarioPerfil) {
-      return false;
-    }
-
-    return (
-      usuarioActual.rol === 'admin' &&
-      usuarioActual.id !== this.usuarioPerfil.id
-    );
-  }
-
-  alternarRolUsuario(): void {
-    if (!this.usuarioPerfil) {
-      return;
-    }
-
-    const novoRol = this.usuarioPerfil.rol === 'admin' ? 'usuario' : 'admin';
-
-    this.usuarioService.cambiarRolUsuario(this.usuarioPerfil.id, novoRol).subscribe({
-      next: usuarioActualizado => {
-        this.usuarioPerfil = usuarioActualizado;
-
-        this.mensaxeExito = novoRol === 'admin'
-          ? 'Usuario convertido en administrador.'
-          : 'Permisos de administrador retirados.';
-
-        this.mensaxe = '';
-
-        setTimeout(() => {
-          this.mensaxeExito = '';
-        }, 2500);
-      },
-      error: erro => {
-        console.error('Erro ao cambiar rol:', erro);
-
-        if (erro.status === 403) {
-          this.mensaxe = 'Non tes permisos para cambiar este rol.';
-        } else {
-          this.mensaxe = 'Non se puido cambiar o rol do usuario.';
-        }
-
-        this.mensaxeExito = '';
-      }
-    });
-  }
-
-  campoPerfilInvalido(campo: string): boolean {
-    const control = this.formularioPerfil?.get(campo);
-    return !!control && control.invalid && control.touched;
-  }
-
-  caracteresPerfil(campo: string): number {
-    return this.formularioPerfil?.get(campo)?.value?.length || 0;
-  }
-
   obterEstrelas(puntuacion: number): string {
     return '★'.repeat(puntuacion) + '☆'.repeat(5 - puntuacion);
   }
 
-  podeEliminarReview(review: Review): boolean {
-  const usuario = this.authService.obterUsuario();
+  obterNomePerfil(): string {
+    const usuario = this.authService.obterUsuario();
 
-  if (!usuario) {
-    return false;
+    return usuario?.nome_usuario || usuario?.name || 'Perfil';
   }
 
-  return (
-    review.user_id === usuario.id ||
-    review.user?.id === usuario.id ||
-    this.authService.eAdmin()
-  );
-}
+  obterInicialPerfil(): string {
+    return this.obterNomePerfil().charAt(0).toUpperCase();
+  }
+
+  obterAvatarPerfil(): string {
+    const usuario = this.authService.obterUsuario();
+
+    if (!usuario?.avatar) {
+      return '';
+    }
+
+    if (usuario.avatar.startsWith('http')) {
+      return usuario.avatar;
+    }
+
+    return `${this.storageUrl}/${usuario.avatar}`;
+  }
+
+  tenAvatar(): boolean {
+    return !!this.obterAvatarPerfil();
+  }
 }
