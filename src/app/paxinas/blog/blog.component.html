@@ -1,5 +1,5 @@
 <section class="blog contedor">
-  <h1>Blog de Sonexa</h1>
+  <h1>Sonexa Blog</h1>
 
   <p class="mensaxe-blog mensaxe-erro" *ngIf="mensaxe">
     {{ mensaxe }}
@@ -9,28 +9,15 @@
     {{ mensaxeExito }}
   </p>
 
-  <button
-    class="boton-admin-blog"
-    type="button"
-    *ngIf="authService.eAdmin()"
-    (click)="abrirCrear()"
-  >
+  <button class="boton-admin-blog" type="button" *ngIf="authService.eAdmin()" (click)="abrirCrear()">
     {{ amosarFormulario ? 'Cancelar' : 'Crear entrada' }}
   </button>
 
-  <form
-    class="formulario-blog"
-    *ngIf="amosarFormulario && authService.eAdmin()"
-    [formGroup]="formularioBlog"
-    (ngSubmit)="gardarPost()"
-  >
+  <form class="formulario-blog" *ngIf="amosarFormulario && authService.eAdmin()" [formGroup]="formularioBlog"
+    (ngSubmit)="gardarPost()">
     <label>
       Título:
-      <input
-        type="text"
-        formControlName="titulo"
-        [attr.maxlength]="maxTituloBlog"
-      >
+      <input type="text" formControlName="titulo" [attr.maxlength]="maxTituloBlog">
     </label>
 
     <div class="contador-campo-blog">
@@ -41,10 +28,7 @@
 
     <label>
       Texto:
-      <textarea
-        formControlName="contido"
-        [attr.maxlength]="maxContidoBlog"
-      ></textarea>
+      <textarea formControlName="contido" [attr.maxlength]="maxContidoBlog"></textarea>
     </label>
 
     <div class="contador-campo-blog">
@@ -55,11 +39,7 @@
 
     <label>
       Imaxe:
-      <input
-        type="file"
-        accept="image/*"
-        (change)="seleccionarImaxe($event)"
-      >
+      <input type="file" accept="image/*" (change)="seleccionarImaxe($event)">
     </label>
 
     <fieldset class="bloque-album-blog">
@@ -67,29 +47,17 @@
 
       <label>
         ID do álbum:
-        <input
-          type="text"
-          formControlName="album_id"
-          placeholder="Ex: Michael%20Jackson---Thriller"
-        >
+        <input type="text" formControlName="album_id" placeholder="Ex: Michael%20Jackson---Thriller">
       </label>
 
       <label>
         Título do álbum:
-        <input
-          type="text"
-          formControlName="album_titulo"
-          [attr.maxlength]="maxAlbumTitulo"
-        >
+        <input type="text" formControlName="album_titulo" [attr.maxlength]="maxAlbumTitulo">
       </label>
 
       <label>
         Artista:
-        <input
-          type="text"
-          formControlName="album_artista"
-          [attr.maxlength]="maxAlbumArtista"
-        >
+        <input type="text" formControlName="album_artista" [attr.maxlength]="maxAlbumArtista">
       </label>
     </fieldset>
 
@@ -98,11 +66,8 @@
     </button>
   </form>
 
-  <article class="entrada-resumo" *ngFor="let post of posts">
-    <img
-      [src]="blogService.obterUrlImaxe(post.imaxe)"
-      [alt]="'Imaxe de ' + post.titulo"
-    >
+  <article class="entrada-resumo" *ngFor="let post of obterPostsPaxinados()">
+    <img [src]="blogService.obterUrlImaxe(post.imaxe)" [alt]="'Imaxe de ' + post.titulo">
 
     <div>
       <h2>{{ post.titulo }}</h2>
@@ -121,25 +86,22 @@
         Ler máis
       </a>
 
-      <button
-        class="boton-editar-blog"
-        type="button"
-        *ngIf="authService.eAdmin()"
-        (click)="editarPost(post)"
-      >
+      <button class="boton-editar-blog" type="button" *ngIf="authService.eAdmin()" (click)="editarPost(post)">
         Editar
       </button>
 
-      <button
-        class="boton-eliminar-blog"
-        type="button"
-        *ngIf="authService.eAdmin()"
-        (click)="eliminarPost(post.id)"
-      >
+      <button class="boton-eliminar-blog" type="button" *ngIf="authService.eAdmin()" (click)="eliminarPost(post.id)">
         Eliminar
       </button>
     </div>
   </article>
+
+  <nav class="paxinacion-blog" *ngIf="posts.length > postsPorPagina" aria-label="Paxinación do blog">
+    <button type="button" *ngFor="let paxina of obterPaxinas(); let ultima = last"
+      [class.activa]="paxina === paginaActual" (click)="cambiarPaxina(paxina)">
+      {{ paxina }}
+    </button>
+  </nav>
 
   <p class="sen-posts" *ngIf="posts.length === 0">
     Aínda non hai entradas no blog.

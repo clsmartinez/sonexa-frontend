@@ -20,7 +20,7 @@ export interface Review {
   providedIn: 'root'
 })
 export class ReviewService {
-  private apiUrl = 'http://192.168.56.103:8000/api';
+  private apiUrl = 'http://localhost:8000/api';
 
   constructor(
     private http: HttpClient,

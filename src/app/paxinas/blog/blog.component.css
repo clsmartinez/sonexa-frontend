@@ -179,6 +179,38 @@
   outline: 1px solid #b00020;
 }
 
+.paxinacion-blog {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin-top: 44px;
+}
+
+.paxinacion-blog button {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  border-right: 1px solid #ffffff;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.paxinacion-blog button:last-child {
+  border-right: none;
+}
+
+.paxinacion-blog button:hover {
+  color: var(--cor-principal);
+}
+
+.paxinacion-blog button.activa {
+  color: var(--cor-principal);
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .blog {
     padding: 48px 16px 70px;
@@ -258,5 +290,33 @@
 
   .contador-campo-blog {
     justify-content: flex-start;
+  }
+
+  .paxinacion-blog {
+    margin-top: 34px;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .paxinacion-blog button {
+    border-right: none;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .paxinacion-blog button.activa {
+    background-color: #ffffff;
+    color: #111111;
+    text-decoration: none;
+  }
+
+  .paxinacion-blog button:hover {
+    background-color: #ffffff;
+    color: #111111;
   }
 }

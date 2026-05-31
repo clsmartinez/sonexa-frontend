@@ -180,11 +180,12 @@
 .bloque-reseñas h2 {
   font-size: 30px;
   margin-bottom: 32px;
+  text-align: center;
 }
 
 .grella-reseñas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 26px;
 }
 

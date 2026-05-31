@@ -21,6 +21,8 @@ export class BlogComponent implements OnInit {
   mensaxe = '';
   mensaxeExito = '';
 
+  paginaActual = 1;
+postsPorPagina = 5;
   amosarFormulario = false;
   postEditando?: BlogPost;
 
@@ -50,16 +52,14 @@ export class BlogComponent implements OnInit {
   }
 
   cargarPosts(): void {
-    this.blogService.obterPosts().subscribe({
-      next: posts => {
-        this.posts = posts;
-      },
-      error: erro => {
-        console.error('Erro ao cargar posts:', erro);
-        this.mensaxe = 'Non se puideron cargar as entradas.';
-      }
-    });
-  }
+  this.blogService.obterPosts().subscribe({
+    next: posts => {
+      this.posts = posts;
+      this.paginaActual = 1;
+    },
+    error: () => this.mensaxe = 'Non se puideron cargar as entradas.'
+  });
+}
 
   seleccionarImaxe(evento: Event): void {
     const input = evento.target as HTMLInputElement;
@@ -233,4 +233,26 @@ export class BlogComponent implements OnInit {
   caracteresBlog(campo: string): number {
     return this.formularioBlog.get(campo)?.value?.length || 0;
   }
+
+  obterPostsPaxinados(): BlogPost[] {
+  const inicio = (this.paginaActual - 1) * this.postsPorPagina;
+  const fin = inicio + this.postsPorPagina;
+
+  return this.posts.slice(inicio, fin);
+}
+
+obterTotalPaxinas(): number {
+  return Math.ceil(this.posts.length / this.postsPorPagina);
+}
+
+obterPaxinas(): number[] {
+  const total = this.obterTotalPaxinas();
+
+  return Array.from({ length: total }, (_, index) => index + 1);
+}
+
+cambiarPaxina(paxina: number): void {
+  this.paginaActual = paxina;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 }
