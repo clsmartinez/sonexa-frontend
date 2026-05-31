@@ -1,3 +1,25 @@
+.corpo-entrada{
+  text-align: justify;
+  margin: 100px 0px;
+}
+
+.album-relacionado{
+  text-align:end ;
+}
+
+.imaxe-destacada {
+  display: block;
+  margin: 24px auto;
+  max-width: 700px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.entrada-completa h1{
+  margin-top: 50px;
+  text-align: center;
+}
+
 @media (max-width: 768px) {
   .entrada-completa {
     max-width: 100%;

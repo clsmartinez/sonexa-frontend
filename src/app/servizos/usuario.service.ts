@@ -26,19 +26,19 @@ export class UsuarioService {
   constructor(
     private http: HttpClient,
     private authService: AuthService
-  ) {}
-  
-obterUrlAvatar(avatar?: string): string {
-  if (!avatar) {
-    return '';
-  }
+  ) { }
 
-  if (avatar.startsWith('http')) {
-    return avatar;
-  }
+  obterUrlAvatar(avatar?: string): string {
+    if (!avatar) {
+      return '';
+    }
 
-  return `${this.storageUrl}/${avatar}`;
-}
+    if (avatar.startsWith('http')) {
+      return avatar;
+    }
+
+    return `${this.storageUrl}/${avatar}`;
+  }
   buscarUsuarios(termo: string) {
     return this.http.get<UsuarioPerfil[]>(
       `${this.apiUrl}/usuarios/buscar?termo=${encodeURIComponent(termo)}`
@@ -46,12 +46,12 @@ obterUrlAvatar(avatar?: string): string {
   }
 
   actualizarPerfil(datos: FormData) {
-  return this.http.post<UsuarioPerfil>(
-    `${this.apiUrl}/perfil/usuario`,
-    datos,
-    { headers: this.cabecerasAuth() }
-  );
-}
+    return this.http.post<UsuarioPerfil>(
+      `${this.apiUrl}/perfil/usuario`,
+      datos,
+      { headers: this.cabecerasAuth() }
+    );
+  }
 
   private cabecerasAuth(): HttpHeaders {
     return new HttpHeaders({
@@ -60,14 +60,18 @@ obterUrlAvatar(avatar?: string): string {
   }
 
   cambiarRolUsuario(id: number, rol: 'usuario' | 'admin') {
-  return this.http.put<UsuarioPerfil>(
-    `${this.apiUrl}/usuarios/${id}/rol`,
-    { rol },
-    { headers: this.cabecerasAuth() }
-  );
-}
+    return this.http.put<UsuarioPerfil>(
+      `${this.apiUrl}/usuarios/${id}/rol`,
+      { rol },
+      { headers: this.cabecerasAuth() }
+    );
+  }
 
-obterPerfil(id: number) {
-  return this.http.get<UsuarioPerfil>(`${this.apiUrl}/usuarios/${id}`);
-}
+  obterPerfil(id: number) {
+    return this.http.get<UsuarioPerfil>(`${this.apiUrl}/usuarios/${id}`);
+  }
+
+  obterPerfilPublico(id: number) {
+    return this.http.get<UsuarioPerfil>(`${this.apiUrl}/usuarios/${id}`);
+  }
 }

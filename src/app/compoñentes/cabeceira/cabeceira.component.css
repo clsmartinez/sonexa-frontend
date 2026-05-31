@@ -236,13 +236,17 @@
 
 .navegacion {
   min-height: 48px;
+  background-color: #244B8F;
+  border-top: 1px solid black;
+  border-bottom: none;
+}
+
+.navegacion-contido {
+  min-height: 48px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 54px;
-  background-color: #244B8F;
-  border-top: none;
-  border-bottom: none;
 }
 
 .navegacion a {
@@ -254,10 +258,6 @@
 
 .navegacion a:hover {
   opacity: 0.75;
-}
-
-.cajaNavegacion{
-  border-top: 1px solid black;
 }
 /* RESPONSIVE */
 

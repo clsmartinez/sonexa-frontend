@@ -1,7 +1,7 @@
 <header class="cabeceira">
   <div class="cabeceira-superior contedor">
     <a routerLink="/" class="logo-sonexa">
-      <img src="/media/imgs/logo-sonexa.png" alt="Sonexa">
+      <img src="/media/logo_blanco.png" alt="Sonexa">
     </a>
 
     <div class="zona-buscador">
@@ -47,84 +47,104 @@
       </form>
 
       <section
-        class="panel-resultados"
-        *ngIf="amosarResultados && termoBusca.trim().length >= 2"
+  class="panel-resultados"
+  *ngIf="amosarResultados && termoBusca.trim().length >= 2"
+>
+  <p class="estado-busca" *ngIf="buscando">
+    Buscando resultados...
+  </p>
+
+  <!-- BUSCA POR ÁLBUM -->
+  <ng-container *ngIf="tipoBusca === 'album'">
+    <button
+      class="resultado-rapido"
+      *ngFor="let album of resultadosRapidos"
+      type="button"
+      (mousedown)="irAoAlbum(album.id)"
+    >
+      <img
+        [src]="album.portada"
+        [alt]="'Portada de ' + album.titulo"
       >
-        <p class="estado-busca" *ngIf="buscando">
-          Buscando resultados...
-        </p>
 
-        <ng-container *ngIf="tipoBusca !== 'perfil'">
-          <button
-            class="resultado-rapido"
-            *ngFor="let album of resultadosRapidos"
-            type="button"
-            (mousedown)="irAoAlbum(album.id)"
-          >
-            <img
-              [src]="album.portada"
-              [alt]="'Portada de ' + album.titulo"
-            >
+      <span class="datos-resultado">
+        <strong>{{ album.titulo }}</strong>
+        <small>{{ album.artista }}</small>
+      </span>
+    </button>
+  </ng-container>
 
-            <span class="datos-resultado">
-              <strong>{{ album.titulo }}</strong>
-              <small>{{ album.artista }}</small>
-            </span>
-          </button>
+  <!-- BUSCA POR ARTISTA -->
+  <ng-container *ngIf="tipoBusca === 'artista'">
+    <button
+      class="resultado-rapido"
+      *ngFor="let artista of resultadosArtistas"
+      type="button"
+      (mousedown)="irAoArtista(artista.nome)"
+    >
+      <img
+        [src]="artista.imaxe"
+        [alt]="'Imaxe de ' + artista.nome"
+      >
 
-          <button
-            class="ver-todos"
-            type="button"
-            *ngIf="resultadosRapidos.length > 0"
-            (mousedown)="buscarConEnter()"
-          >
-            Ver todos os resultados
-          </button>
-        </ng-container>
+      <span class="datos-resultado">
+        <strong>{{ artista.nome }}</strong>
+        <small>Ver perfil do artista</small>
+      </span>
+    </button>
+  </ng-container>
 
-        <ng-container *ngIf="tipoBusca === 'perfil'">
-          <button
-            class="resultado-rapido resultado-perfil"
-            *ngFor="let usuario of resultadosPerfis"
-            type="button"
-            (mousedown)="irAoPerfil(usuario.id)"
-          >
-            <img
-              class="avatar-busca imaxe-avatar-busca"
-              *ngIf="tenAvatarUsuario(usuario.avatar)"
-              [src]="obterAvatarUsuario(usuario.avatar)"
-              [alt]="'Avatar de ' + (usuario.nome_usuario || usuario.name)"
-            >
+  <!-- BUSCA POR PERFIL -->
+  <ng-container *ngIf="tipoBusca === 'perfil'">
+    <button
+      class="resultado-rapido resultado-perfil"
+      *ngFor="let usuario of resultadosPerfis"
+      type="button"
+      (mousedown)="irAoPerfil(usuario.id)"
+    >
+      <img
+        class="avatar-busca imaxe-avatar-busca"
+        *ngIf="tenAvatarUsuario(usuario.avatar)"
+        [src]="obterAvatarUsuario(usuario.avatar)"
+        [alt]="'Avatar de ' + (usuario.nome_usuario || usuario.name)"
+      >
 
-            <div
-              class="avatar-busca"
-              *ngIf="!tenAvatarUsuario(usuario.avatar)"
-            >
-              {{ obterInicialUsuario(usuario) }}
-            </div>
+      <div
+        class="avatar-busca"
+        *ngIf="!tenAvatarUsuario(usuario.avatar)"
+      >
+        {{ obterInicialUsuario(usuario) }}
+      </div>
 
-            <span class="datos-resultado">
-              <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
-              <small>Perfil · {{ usuario.rol }}</small>
-            </span>
-          </button>
-        </ng-container>
+      <span class="datos-resultado">
+        <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
+        <small>Perfil · {{ usuario.rol }}</small>
+      </span>
+    </button>
+  </ng-container>
 
-        <p
-          class="estado-busca"
-          *ngIf="
-            !buscando &&
-            resultadosRapidos.length === 0 &&
-            resultadosPerfis.length === 0
-          "
-        >
-          Non se atoparon resultados.
-        </p>
-      </section>
+  <button
+    class="ver-todos"
+    type="button"
+    *ngIf="
+      tipoBusca === 'album' && resultadosRapidos.length > 0 ||
+      tipoBusca === 'artista' && resultadosArtistas.length > 0 ||
+      tipoBusca === 'perfil' && resultadosPerfis.length > 0
+    "
+    (mousedown)="buscarConEnter()"
+  >
+    Ver todos os resultados
+  </button>
+
+  <p class="estado-busca" *ngIf="nonHaiResultados()">
+    Non se atoparon resultados.
+  </p>
+</section>
     </div>
 
     <a routerLink="/iniciar-sesion" class="icona-usuario" aria-label="Iniciar sesión">
-      ◯
+      <img src="/media/sesion_iniciada.png" alt="Icono de sesión iniciada" *ngIf="estaAutentificado()">
+      <img src="/media/sesion_no_iniciada.png" alt="Icono de sesión no iniciada" *ngIf="!estaAutentificado()">
     </a>
   </div>
 

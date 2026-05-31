@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { Review, ReviewService } from '../../servizos/review.service';
@@ -21,7 +21,8 @@ export class PerfilComponent implements OnInit {
   mensaxeExito = '';
 
   modoEditar = false;
-
+perfilPublico?: any;
+ePerfilPublico = false;
   novoNomeUsuario = '';
   novaBio = '';
   novoAvatar?: File;
@@ -33,10 +34,22 @@ export class PerfilComponent implements OnInit {
     private reviewService: ReviewService,
     public authService: AuthService,
     private usuarioService: UsuarioService,
-    private router: Router
+    private router: Router,
+    private route:ActivatedRoute
   ) {}
 
-  ngOnInit(): void {
+ ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    const idPerfil = params.get('id');
+
+    if (idPerfil) {
+      this.ePerfilPublico = true;
+      this.cargarPerfilPublico(Number(idPerfil));
+      return;
+    }
+
+    this.ePerfilPublico = false;
+
     if (!this.authService.estaLogueado()) {
       this.router.navigate(['/rexistro']);
       return;
@@ -48,7 +61,8 @@ export class PerfilComponent implements OnInit {
     this.novaBio = usuario?.bio || '';
 
     this.cargarMiñasReviews();
-  }
+  });
+}
 
   cargarMiñasReviews(): void {
     this.reviewService.obterMiñasReviews().subscribe({
@@ -165,30 +179,47 @@ export class PerfilComponent implements OnInit {
   }
 
   obterNomePerfil(): string {
-    const usuario = this.authService.obterUsuario();
+  const usuario = this.ePerfilPublico
+    ? this.perfilPublico
+    : this.authService.obterUsuario();
 
-    return usuario?.nome_usuario || usuario?.name || 'Perfil';
+  return usuario?.nome_usuario || usuario?.name || 'Perfil';
+}
+
+obterInicialPerfil(): string {
+  return this.obterNomePerfil().charAt(0).toUpperCase();
+}
+
+obterAvatarPerfil(): string {
+  const usuario = this.ePerfilPublico
+    ? this.perfilPublico
+    : this.authService.obterUsuario();
+
+  if (!usuario?.avatar) {
+    return '';
   }
 
-  obterInicialPerfil(): string {
-    return this.obterNomePerfil().charAt(0).toUpperCase();
+  if (usuario.avatar.startsWith('http')) {
+    return usuario.avatar;
   }
 
-  obterAvatarPerfil(): string {
-    const usuario = this.authService.obterUsuario();
+  return `${this.storageUrl}/${usuario.avatar}`;
+}
 
-    if (!usuario?.avatar) {
-      return '';
+tenAvatar(): boolean {
+  return !!this.obterAvatarPerfil();
+}
+
+  cargarPerfilPublico(id: number): void {
+  this.usuarioService.obterPerfilPublico(id).subscribe({
+    next: usuario => {
+      this.perfilPublico = usuario;
+      this.reviews = usuario.reviews || [];
+    },
+    error: erro => {
+      console.error('Erro ao cargar perfil público:', erro);
+      this.mensaxe = 'Non se puido cargar o perfil.';
     }
-
-    if (usuario.avatar.startsWith('http')) {
-      return usuario.avatar;
-    }
-
-    return `${this.storageUrl}/${usuario.avatar}`;
-  }
-
-  tenAvatar(): boolean {
-    return !!this.obterAvatarPerfil();
-  }
+  });
+}
 }

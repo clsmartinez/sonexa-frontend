@@ -4,8 +4,19 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
 
-import { Album, AlbumService, TipoBusca } from '../../servizos/album.service';
-import { UsuarioPerfil, UsuarioService } from '../../servizos/usuario.service';
+import {
+  Album,
+  AlbumService,
+  ArtistaResultado,
+  TipoBusca
+} from '../../servizos/album.service';
+
+import {
+  UsuarioPerfil,
+  UsuarioService
+} from '../../servizos/usuario.service';
+
+import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-cabeceira',
@@ -19,6 +30,7 @@ export class CabeceiraComponent implements OnInit {
   tipoBusca: TipoBusca = 'album';
 
   resultadosRapidos: Album[] = [];
+  resultadosArtistas: ArtistaResultado[] = [];
   resultadosPerfis: UsuarioPerfil[] = [];
 
   buscando = false;
@@ -29,7 +41,8 @@ export class CabeceiraComponent implements OnInit {
   constructor(
     private router: Router,
     private albumService: AlbumService,
-    private usuarioService: UsuarioService
+    private usuarioService: UsuarioService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -40,8 +53,7 @@ export class CabeceiraComponent implements OnInit {
         switchMap(termo => {
           const termoLimpo = termo.trim();
 
-          this.resultadosRapidos = [];
-          this.resultadosPerfis = [];
+          this.limparResultados();
 
           if (termoLimpo.length < 2) {
             this.buscando = false;
@@ -54,17 +66,21 @@ export class CabeceiraComponent implements OnInit {
             return this.usuarioService.buscarUsuarios(termoLimpo);
           }
 
-          return this.albumService.buscarAlbums(termoLimpo, this.tipoBusca, 6);
+          if (this.tipoBusca === 'artista') {
+            return this.albumService.buscarArtistas(termoLimpo, 6);
+          }
+
+          return this.albumService.buscarAlbums(termoLimpo, 'album', 6);
         })
       )
       .subscribe({
         next: resultados => {
           if (this.tipoBusca === 'perfil') {
             this.resultadosPerfis = resultados as UsuarioPerfil[];
-            this.resultadosRapidos = [];
+          } else if (this.tipoBusca === 'artista') {
+            this.resultadosArtistas = resultados as ArtistaResultado[];
           } else {
             this.resultadosRapidos = resultados as Album[];
-            this.resultadosPerfis = [];
           }
 
           this.buscando = false;
@@ -72,8 +88,7 @@ export class CabeceiraComponent implements OnInit {
         },
         error: erro => {
           console.error('Erro na busca:', erro);
-          this.resultadosRapidos = [];
-          this.resultadosPerfis = [];
+          this.limparResultados();
           this.buscando = false;
         }
       });
@@ -85,8 +100,7 @@ export class CabeceiraComponent implements OnInit {
     this.amosarResultados = termo.length >= 2;
 
     if (termo.length < 2) {
-      this.resultadosRapidos = [];
-      this.resultadosPerfis = [];
+      this.limparResultados();
       this.buscando = false;
       return;
     }
@@ -95,8 +109,7 @@ export class CabeceiraComponent implements OnInit {
   }
 
   cambiarTipoBusca(): void {
-    this.resultadosRapidos = [];
-    this.resultadosPerfis = [];
+    this.limparResultados();
 
     if (this.termoBusca.trim().length >= 2) {
       this.escribirBusca();
@@ -121,27 +134,23 @@ export class CabeceiraComponent implements OnInit {
   }
 
   irAoAlbum(id: string): void {
-    this.amosarResultados = false;
-    this.termoBusca = '';
-    this.resultadosRapidos = [];
-    this.resultadosPerfis = [];
-
+    this.pecharBusca();
     this.router.navigate(['/album', id]);
   }
 
-  irAoPerfil(id: number): void {
-    this.amosarResultados = false;
-    this.termoBusca = '';
-    this.resultadosRapidos = [];
-    this.resultadosPerfis = [];
+  irAoArtista(nome: string): void {
+    this.pecharBusca();
+    this.router.navigate(['/artista', nome]);
+  }
 
+  irAoPerfil(id: number): void {
+    this.pecharBusca();
     this.router.navigate(['/perfil', id]);
   }
 
   pecharBusca(): void {
     this.termoBusca = '';
-    this.resultadosRapidos = [];
-    this.resultadosPerfis = [];
+    this.limparResultados();
     this.amosarResultados = false;
     this.buscando = false;
   }
@@ -150,6 +159,12 @@ export class CabeceiraComponent implements OnInit {
     setTimeout(() => {
       this.amosarResultados = false;
     }, 180);
+  }
+
+  limparResultados(): void {
+    this.resultadosRapidos = [];
+    this.resultadosArtistas = [];
+    this.resultadosPerfis = [];
   }
 
   obterAvatarUsuario(avatar?: string): string {
@@ -163,5 +178,18 @@ export class CabeceiraComponent implements OnInit {
   obterInicialUsuario(usuario: UsuarioPerfil): string {
     const nome = usuario.nome_usuario || usuario.name || 'U';
     return nome.charAt(0).toUpperCase();
+  }
+
+  estaAutentificado(): boolean {
+    return this.authService.estaLogueado();
+  }
+
+  nonHaiResultados(): boolean {
+    return (
+      !this.buscando &&
+      this.resultadosRapidos.length === 0 &&
+      this.resultadosArtistas.length === 0 &&
+      this.resultadosPerfis.length === 0
+    );
   }
 }

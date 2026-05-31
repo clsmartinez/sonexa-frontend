@@ -21,27 +21,27 @@
       {{ authService.obterUsuario()?.bio }}
     </p>
 
-    <div class="accions-perfil">
-      <button
-        class="boton-editar-perfil"
-        type="button"
-        (click)="abrirEdicionPerfil()"
-      >
-        {{ modoEditar ? 'Cancelar edición' : 'Editar perfil' }}
-      </button>
+    <div class="accions-perfil" *ngIf="!ePerfilPublico">
+  <button
+    class="boton-editar-perfil"
+    type="button"
+    (click)="abrirEdicionPerfil()"
+  >
+    {{ modoEditar ? 'Cancelar edición' : 'Editar perfil' }}
+  </button>
 
-      <button
-        class="boton-pechar-sesion"
-        type="button"
-        (click)="pecharSesion()"
-      >
-        Cerrar sesión
-      </button>
-    </div>
+  <button
+    class="boton-pechar-sesion"
+    type="button"
+    (click)="pecharSesion()"
+  >
+    Cerrar sesión
+  </button>
+</div>
 
     <form
       class="formulario-perfil"
-      *ngIf="modoEditar"
+       *ngIf="modoEditar && !ePerfilPublico"
       (ngSubmit)="gardarCambiosPerfil()"
     >
       <label>
@@ -94,7 +94,9 @@
   </p>
 
   <section class="bloque-reseñas">
-    <h2>As miñas reseñas</h2>
+    <h2>
+  {{ ePerfilPublico ? 'Reseñas deste usuario' : 'As miñas reseñas' }}
+</h2>
 
     <div class="grella-reseñas" *ngIf="reviews.length > 0">
       <article class="reseña-usuario" *ngFor="let review of reviews">
@@ -135,6 +137,7 @@
         <button
           class="boton-eliminar-review"
           type="button"
+          *ngIf="!ePerfilPublico || authService.eAdmin()"
           (click)="eliminarReview(review.id)"
         >
           Eliminar
