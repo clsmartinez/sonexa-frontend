@@ -16,7 +16,7 @@ export interface Usuario {
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = 'http://192.168.56.103:8000/api';
 
   constructor(private http: HttpClient) { }
 

@@ -12,6 +12,7 @@ import { ReviewsAlbumComponent } from './paxinas/reviews-album/reviews-album.com
 import { AvisoLegalComponent } from './paxinas/aviso-legal/aviso-legal.component';
 import { DeclaracionResponsabilidadComponent } from './paxinas/declaracion-responsabilidad/declaracion-responsabilidad.component';
 import { FichaArtistaComponent } from './paxinas/ficha-artista/ficha-artista.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: InicioComponent },
@@ -20,7 +21,7 @@ export const routes: Routes = [
   { path: 'album/:id', component: FichaAlbumComponent },
   { path: 'artista/:nome', component: FichaArtistaComponent },
   { path: 'album/:id/reviews', component: ReviewsAlbumComponent },
-  { path: 'perfil', component: PerfilComponent },
+  { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
   { path: 'iniciar-sesion', component: IniciarSesionComponent },
   { path: 'rexistro', component: RexistroComponent },
   { path: 'buscar', component: ResultadosBuscaComponent },

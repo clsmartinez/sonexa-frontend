@@ -17,9 +17,9 @@ export interface UsuarioPerfil {
   providedIn: 'root'
 })
 export class UsuarioService {
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = 'http://192.168.56.103:8000/api';
 
-  private storageUrl = 'http://localhost:8000/storage';
+  private storageUrl = 'http://192.168.56.103:8000/storage';
 
 
 

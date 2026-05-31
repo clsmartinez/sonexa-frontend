@@ -48,12 +48,6 @@
   padding-left: 22px;
 }
 
-.xenero {
-  color: var(--cor-texto-suave);
-  font-size: 14px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
 
 .datos-album h1 {
   font-size: 38px;
@@ -62,11 +56,12 @@
   font-style: italic;
 }
 
-.datos-album h2 {
+.textoArtista {
   color: var(--cor-texto);
   font-size: 28px;
   line-height: 1.2;
   margin-bottom: 28px;
+  text-decoration: none;
 }
 
 .portada-album {

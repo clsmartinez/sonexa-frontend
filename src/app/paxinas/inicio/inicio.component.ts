@@ -33,7 +33,7 @@ export class InicioComponent implements OnInit {
   }
 
   cargarAlbumsPopulares(): void {
-    this.albumService.obterAlbumsPopulares(8).subscribe({
+    this.albumService.obterAlbumsPopulares(4).subscribe({
       next: albums => {
         this.albumsPopulares = albums;
         this.cargandoAlbums = false;

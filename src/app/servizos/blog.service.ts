@@ -20,8 +20,8 @@ export interface BlogPost {
   providedIn: 'root'
 })
 export class BlogService {
-  private apiUrl = 'http://localhost:8000/api';
-  private storageUrl = 'http://localhost:8000/storage';
+  private apiUrl = 'http://192.168.56.103:8000/api';
+  private storageUrl = 'http://192.168.56.103:8000/storage';
 
   constructor(
     private http: HttpClient,
