@@ -2,19 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
+import { BlogPost } from '../interfaces/blog-post';
 
-export interface BlogPost {
-  id: number;
-  user_id: number;
-  titulo: string;
-  contido: string;
-  imaxe?: string;
-  album_id?: string;
-  album_titulo?: string;
-  album_artista?: string;
-  created_at: string;
-  user?: any;
-}
 
 @Injectable({
   providedIn: 'root'

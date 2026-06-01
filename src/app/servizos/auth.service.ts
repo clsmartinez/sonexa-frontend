@@ -2,15 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-export interface Usuario {
-  id: number;
-  name: string;
-  nome_usuario: string;
-  email: string;
-  rol: 'usuario' | 'admin';
-  bio?: string;
-  avatar?: string;
-}
+import { Usuario } from '../interfaces/usuario';
+
+
 
 @Injectable({
   providedIn: 'root'

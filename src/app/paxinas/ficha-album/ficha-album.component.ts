@@ -8,12 +8,14 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { BlogPost } from '../../interfaces/blog-post';
 
-import { BlogPost, BlogService } from '../../servizos/blog.service';
+import { BlogService } from '../../servizos/blog.service';
 import { Album, Cancion } from '../../interfaces/album';
 import { AuthService } from '../../servizos/auth.service';
-import { Review, ReviewService } from '../../servizos/review.service';
+import {ReviewService } from '../../servizos/review.service';
 import { AlbumService } from '../../servizos/album.service';
+import { Review } from '../../interfaces/review';
 
 @Component({
   selector: 'app-ficha-album',

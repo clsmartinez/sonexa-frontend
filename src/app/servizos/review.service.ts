@@ -3,18 +3,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { AuthService } from './auth.service';
 import { environment } from '../../environments/environment';
-export interface Review {
-  id?: number;
-  user_id?: number;
-  album_id: string;
-  album_titulo: string;
-  album_artista: string;
-  album_portada?: string;
-  titulo?: string;
-  contido?: string;
-  puntuacion: number;
-  user?: any;
-}
+import { Review } from '../interfaces/review';
+
 
 @Injectable({
   providedIn: 'root'

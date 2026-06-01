@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-
-import { BlogPost, BlogService } from '../../servizos/blog.service';
+import { BlogPost } from '../../interfaces/blog-post';
+import { BlogService } from '../../servizos/blog.service';
 
 @Component({
   selector: 'app-entrada-blog',

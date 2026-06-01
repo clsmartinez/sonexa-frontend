@@ -3,8 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { Album } from '../../interfaces/album';
-import { BlogPost, BlogService } from '../../servizos/blog.service';
+import { BlogService } from '../../servizos/blog.service';
 import { AlbumService } from '../../servizos/album.service';
+import { BlogPost } from '../../interfaces/blog-post';
+
 
 @Component({
   selector: 'app-inicio',

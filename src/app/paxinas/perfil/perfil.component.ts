@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { Review, ReviewService } from '../../servizos/review.service';
+import { ReviewService } from '../../servizos/review.service';
 import { AuthService } from '../../servizos/auth.service';
 import { UsuarioService } from '../../servizos/usuario.service';
+import { Review } from '../../interfaces/review';
 
 @Component({
   selector: 'app-perfil',

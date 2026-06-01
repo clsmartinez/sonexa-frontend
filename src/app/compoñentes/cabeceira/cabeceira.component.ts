@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
+import { UsuarioPerfil } from '../../interfaces/usuario';
 
 import {
   Album,
@@ -11,7 +12,6 @@ import {
 } from '../../interfaces/album';
 
 import {
-  UsuarioPerfil,
   UsuarioService
 } from '../../servizos/usuario.service';
 

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { UsuarioPerfil } from '../../interfaces/usuario';
 
 import {
   Album,
@@ -9,7 +10,6 @@ import {
 } from '../../interfaces/album';
 
 import {
-  UsuarioPerfil,
   UsuarioService
 } from '../../servizos/usuario.service';
 import { AlbumService } from '../../servizos/album.service';
@@ -36,7 +36,7 @@ export class ResultadosBuscaComponent implements OnInit {
     private route: ActivatedRoute,
     private albumService: AlbumService,
     private usuarioService: UsuarioService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe(params => {

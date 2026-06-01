@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { BlogPost, BlogService } from '../../servizos/blog.service';
+import { BlogService } from '../../servizos/blog.service';
 import { AuthService } from '../../servizos/auth.service';
+import { BlogPost } from '../../interfaces/blog-post';
 
 @Component({
   selector: 'app-blog',
