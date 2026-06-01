@@ -1,36 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, of, catchError, forkJoin, switchMap } from 'rxjs';
-
-export type TipoBusca = 'album' | 'artista' | 'perfil';
-
-export interface Album {
-  id: string;
-  titulo: string;
-  artista: string;
-  portada: string;
-  data: string;
-  xenero: string;
-  enlace: string;
-  numeroCancions: number;
-  mbid?: string;
-}
-
-export interface Artista {
-  nome: string;
-  imaxe: string;
-}
-
-export interface Cancion {
-  titulo: string;
-  duracion?: number;
-  numero: number;
-}
-
-export interface DetalleAlbum {
-  album: Album;
-  cancions: Cancion[];
-}
+import {
+  Album,
+  Cancion,
+  DetalleAlbum,
+  ArtistaResultado,
+  TipoBusca
+} from '../interfaces/album';
 
 interface LastFmAlbumSearch {
   name: string;
@@ -66,11 +43,6 @@ interface LastFmArtistTopAlbums {
   };
 }
 
-export interface ArtistaResultado {
-  nome: string;
-  imaxe: string;
-  albumDestacado?: Album;
-}
 
 @Injectable({
   providedIn: 'root'

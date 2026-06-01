@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-
+import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
 export interface BlogPost {
@@ -20,8 +20,8 @@ export interface BlogPost {
   providedIn: 'root'
 })
 export class BlogService {
-  private apiUrl = 'http://192.168.56.103:8000/api';
-  private storageUrl = 'http://192.168.56.103:8000/storage';
+  private apiUrl = environment.apiUrl;
+  private storageUrl = environment.storageUrl;
 
   constructor(
     private http: HttpClient,

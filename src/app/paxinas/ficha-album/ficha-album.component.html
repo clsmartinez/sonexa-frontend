@@ -1,7 +1,10 @@
-<section class="ficha-album contedor">
-  <p class="estado-carga" *ngIf="cargando">
-    Cargando álbum...
+<section class="ficha-album contedor" *ngIf="cargandoFicha">
+  <p class="mensaxe-cargando">
+    Cargando ficha do álbum...
   </p>
+</section>
+
+<section class="ficha-album contedor" *ngIf="!cargandoFicha">
 
   <p class="mensaxe-album" *ngIf="mensaxe">
     {{ mensaxe }}
@@ -10,8 +13,8 @@
   <p class="mensaxe-album" *ngIf="mensaxeExito">
     {{ mensaxeExito }}
   </p>
-  <ng-container *ngIf="album && !cargando">
-    <section class="resumo-album">
+  <ng-container *ngIf="album && !cargandoFicha">
+    <section class="resumo-album" >
       <div class="datos-album">
 
 

@@ -116,3 +116,9 @@
     line-height: 1.45;
   }
 }
+
+@media print{
+  footer{
+    display: none !important;
+  }
+}

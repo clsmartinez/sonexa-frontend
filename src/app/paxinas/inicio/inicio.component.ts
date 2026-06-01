@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-import { Album, AlbumService } from '../../servizos/album.service';
+import { Album } from '../../interfaces/album';
 import { BlogPost, BlogService } from '../../servizos/blog.service';
+import { AlbumService } from '../../servizos/album.service';
 
 @Component({
   selector: 'app-inicio',

@@ -2,27 +2,27 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-
+import { firstValueFrom } from 'rxjs';
 import { BlogPost, BlogService } from '../../servizos/blog.service';
 import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-blog',
-  standalone:true,
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.css'
 })
 export class BlogComponent implements OnInit {
   posts: BlogPost[] = [];
-
+  cargandoBlog = true;
   formularioBlog!: FormGroup;
 
   mensaxe = '';
   mensaxeExito = '';
 
   paginaActual = 1;
-postsPorPagina = 5;
+  postsPorPagina = 5;
   amosarFormulario = false;
   postEditando?: BlogPost;
 
@@ -37,7 +37,7 @@ postsPorPagina = 5;
     private fb: FormBuilder,
     public blogService: BlogService,
     public authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.formularioBlog = this.fb.group({
@@ -48,18 +48,28 @@ postsPorPagina = 5;
       album_artista: ['', [Validators.maxLength(this.maxAlbumArtista)]]
     });
 
-    this.cargarPosts();
+    this.cargarBlog();
   }
 
-  cargarPosts(): void {
-  this.blogService.obterPosts().subscribe({
-    next: posts => {
-      this.posts = posts;
+  async cargarBlog(): Promise<void> {
+    this.cargandoBlog = true;
+    this.mensaxe = '';
+
+    try {
+      this.posts = await firstValueFrom(
+        this.blogService.obterPosts()
+      );
+
       this.paginaActual = 1;
-    },
-    error: () => this.mensaxe = 'Non se puideron cargar as entradas.'
-  });
-}
+    } catch (erro) {
+      console.error('Erro ao cargar o blog:', erro);
+      this.posts = [];
+      this.mensaxe = 'Non se puideron cargar as entradas do blog.';
+    } finally {
+      this.cargandoBlog = false;
+    }
+  }
+
 
   seleccionarImaxe(evento: Event): void {
     const input = evento.target as HTMLInputElement;
@@ -151,7 +161,7 @@ postsPorPagina = 5;
           album_artista: ''
         });
 
-        this.cargarPosts();
+        this.cargarBlog();
 
         setTimeout(() => {
           this.mensaxeExito = '';
@@ -235,24 +245,24 @@ postsPorPagina = 5;
   }
 
   obterPostsPaxinados(): BlogPost[] {
-  const inicio = (this.paginaActual - 1) * this.postsPorPagina;
-  const fin = inicio + this.postsPorPagina;
+    const inicio = (this.paginaActual - 1) * this.postsPorPagina;
+    const fin = inicio + this.postsPorPagina;
 
-  return this.posts.slice(inicio, fin);
-}
+    return this.posts.slice(inicio, fin);
+  }
 
-obterTotalPaxinas(): number {
-  return Math.ceil(this.posts.length / this.postsPorPagina);
-}
+  obterTotalPaxinas(): number {
+    return Math.ceil(this.posts.length / this.postsPorPagina);
+  }
 
-obterPaxinas(): number[] {
-  const total = this.obterTotalPaxinas();
+  obterPaxinas(): number[] {
+    const total = this.obterTotalPaxinas();
 
-  return Array.from({ length: total }, (_, index) => index + 1);
-}
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
 
-cambiarPaxina(paxina: number): void {
-  this.paginaActual = paxina;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  cambiarPaxina(paxina: number): void {
+    this.paginaActual = paxina;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

@@ -415,7 +415,13 @@
   border-radius: 6px;
   font-weight: 800;
 }
-
+.mensaxe-cargando {
+  text-align: center;
+  margin-top: 120px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
@@ -635,5 +641,134 @@
     width: 100%;
     max-width: 260px;
     text-align: center;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .ficha-album {
+    padding: 0;
+    margin: 0;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .contedor {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .resumo-album {
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    gap: 28px;
+    align-items: start;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+  }
+
+  .datos-album h1 {
+    color: #000000;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .datos-album h2 {
+    color: #000000;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .xenero,
+  .media,
+  .sen-cancions,
+  .sen-reseñas {
+    color: #000000;
+  }
+
+  .portada-album {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 1px solid #000000;
+  }
+
+  .detalle-album {
+    display: block;
+  }
+
+  .lista-cancions,
+  .reseñas {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+
+  .lista-cancions h2,
+  .reseñas h2 {
+    color: #000000;
+    font-size: 20px;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .lista-cancions ol {
+    padding-left: 22px;
+  }
+
+  .lista-cancions li {
+    color: #000000;
+    margin-bottom: 6px;
+  }
+
+  .tarxeta-reseña {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 0;
+    padding: 14px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+
+  .review-superior,
+  .review-superior p,
+  .tarxeta-reseña strong,
+  .tarxeta-reseña small,
+  .estrelas-review {
+    color: #000000;
+  }
+
+  .caixa-puntuacion,
+  .botons-escoita,
+  .boton-escoita,
+  .boton-review,
+  .formulario-review,
+  .aviso-login,
+  .boton-eliminar-review,
+  .ver-todas-reseñas,
+  .etiqueta-blog-album,
+  .mensaxe-album,
+  .mensaxe-ficha,
+  .mensaxe-exito {
+    display: none !important;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  @page {
+    margin: 18mm;
   }
 }

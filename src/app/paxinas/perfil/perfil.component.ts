@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-
+import { firstValueFrom } from 'rxjs';
 import { Review, ReviewService } from '../../servizos/review.service';
 import { AuthService } from '../../servizos/auth.service';
 import { UsuarioService } from '../../servizos/usuario.service';
@@ -27,8 +27,8 @@ export class PerfilComponent implements OnInit {
   novaBio = '';
   novoAvatar?: File;
   previsualizacionAvatar = '';
+  cargandoPerfil = true;
 
-  private storageUrl = 'http://192.168.56.103:8000/storage';
 
   constructor(
     private reviewService: ReviewService,
@@ -39,44 +39,50 @@ export class PerfilComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const idPerfil = params.get('id');
+  this.route.paramMap.subscribe(async params => {
+    const idPerfil = params.get('id');
 
-      if (idPerfil) {
-        this.ePerfilPublico = true;
-        this.cargarPerfilPublico(Number(idPerfil));
-        return;
-      }
+    this.cargandoPerfil = true;
 
-      this.ePerfilPublico = false;
+    if (idPerfil) {
+      this.ePerfilPublico = true;
+      await this.cargarPerfilPublico(Number(idPerfil));
+      return;
+    }
 
-      if (!this.authService.estaLogueado()) {
-        this.router.navigate(['/rexistro']);
-        return;
-      }
+    this.ePerfilPublico = false;
 
-      const usuario = this.authService.obterUsuario();
+    if (!this.authService.estaLogueado()) {
+      this.router.navigate(['/rexistro']);
+      return;
+    }
 
-      this.novoNomeUsuario = usuario?.nome_usuario || '';
-      this.novaBio = usuario?.bio || '';
+    await this.cargarPerfilPrivado();
+  });
+}
 
-      this.cargarMiñasReviews();
-    });
+
+async cargarPerfilPrivado(): Promise<void> {
+  this.cargandoPerfil = true;
+  this.mensaxe = '';
+
+  try {
+    const usuario = this.authService.obterUsuario();
+
+    this.novoNomeUsuario = usuario?.nome_usuario || '';
+    this.novaBio = usuario?.bio || '';
+
+    this.reviews = await firstValueFrom(
+      this.reviewService.obterMiñasReviews()
+    );
+  } catch (erro) {
+    console.error('Erro ao cargar o perfil:', erro);
+    this.reviews = [];
+    this.mensaxe = 'Non se puido cargar o perfil.';
+  } finally {
+    this.cargandoPerfil = false;
   }
-
-  cargarMiñasReviews(): void {
-    this.reviewService.obterMiñasReviews().subscribe({
-      next: reviews => {
-        this.reviews = reviews;
-      },
-      error: erro => {
-        console.error('Erro ao cargar reviews do perfil:', erro);
-        this.reviews = [];
-        this.mensaxe = 'Non se puideron cargar as túas reseñas.';
-      }
-    });
-  }
-
+}
   abrirEdicionPerfil(): void {
     const usuario = this.authService.obterUsuario();
 
@@ -195,31 +201,30 @@ export class PerfilComponent implements OnInit {
       ? this.perfilPublico
       : this.authService.obterUsuario();
 
-    if (!usuario?.avatar) {
-      return '';
-    }
-
-    if (usuario.avatar.startsWith('http')) {
-      return usuario.avatar;
-    }
-
-    return `${this.storageUrl}/${usuario.avatar}`;
+    return this.usuarioService.obterUrlAvatar(usuario?.avatar);
   }
 
   tenAvatar(): boolean {
     return !!this.obterAvatarPerfil();
   }
 
-  cargarPerfilPublico(id: number): void {
-    this.usuarioService.obterPerfilPublico(id).subscribe({
-      next: usuario => {
-        this.perfilPublico = usuario;
-        this.reviews = usuario.reviews || [];
-      },
-      error: erro => {
-        console.error('Erro ao cargar perfil público:', erro);
-        this.mensaxe = 'Non se puido cargar o perfil.';
-      }
-    });
+  async cargarPerfilPublico(id: number): Promise<void> {
+  this.cargandoPerfil = true;
+  this.mensaxe = '';
+
+  try {
+    const usuario = await firstValueFrom(
+      this.usuarioService.obterPerfilPublico(id)
+    );
+
+    this.perfilPublico = usuario;
+    this.reviews = usuario.reviews || [];
+  } catch (erro) {
+    console.error('Erro ao cargar perfil público:', erro);
+    this.mensaxe = 'Non se puido cargar o perfil.';
+    this.reviews = [];
+  } finally {
+    this.cargandoPerfil = false;
   }
+}
 }

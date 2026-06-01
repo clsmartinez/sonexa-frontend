@@ -443,3 +443,11 @@
     max-height: 320px;
   }
 }
+
+@media print{
+  header{
+    display: none !important;
+  }
+
+
+}

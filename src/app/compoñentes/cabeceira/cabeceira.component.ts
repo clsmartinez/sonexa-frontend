@@ -6,10 +6,9 @@ import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs
 
 import {
   Album,
-  AlbumService,
   ArtistaResultado,
   TipoBusca
-} from '../../servizos/album.service';
+} from '../../interfaces/album';
 
 import {
   UsuarioPerfil,
@@ -17,6 +16,7 @@ import {
 } from '../../servizos/usuario.service';
 
 import { AuthService } from '../../servizos/auth.service';
+import { AlbumService } from '../../servizos/album.service';
 
 @Component({
   selector: 'app-cabeceira',
@@ -43,7 +43,7 @@ export class CabeceiraComponent implements OnInit {
     private albumService: AlbumService,
     private usuarioService: UsuarioService,
     private authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.buscaSubject

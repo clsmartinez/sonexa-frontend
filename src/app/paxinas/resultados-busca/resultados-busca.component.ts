@@ -4,15 +4,15 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import {
   Album,
-  AlbumService,
   ArtistaResultado,
   TipoBusca
-} from '../../servizos/album.service';
+} from '../../interfaces/album';
 
 import {
   UsuarioPerfil,
   UsuarioService
 } from '../../servizos/usuario.service';
+import { AlbumService } from '../../servizos/album.service';
 
 @Component({
   selector: 'app-resultados-busca',

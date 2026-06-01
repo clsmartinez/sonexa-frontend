@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { Album, AlbumService } from '../../servizos/album.service';
+import { Album } from '../../interfaces/album';
 import { Review, ReviewService } from '../../servizos/review.service';
 import { AuthService } from '../../servizos/auth.service';
+import { AlbumService } from '../../servizos/album.service';
 
 @Component({
   selector: 'app-reviews-album',

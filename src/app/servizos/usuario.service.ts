@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-
+import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
 export interface UsuarioPerfil {
@@ -17,9 +17,9 @@ export interface UsuarioPerfil {
   providedIn: 'root'
 })
 export class UsuarioService {
-  private apiUrl = 'http://192.168.56.103:8000/api';
+  private apiUrl = environment.apiUrl;
 
-  private storageUrl = 'http://192.168.56.103:8000/storage';
+  private storageUrl = environment.storageUrl;
 
 
 
@@ -27,6 +27,8 @@ export class UsuarioService {
     private http: HttpClient,
     private authService: AuthService
   ) { }
+
+
 
   obterUrlAvatar(avatar?: string): string {
     if (!avatar) {

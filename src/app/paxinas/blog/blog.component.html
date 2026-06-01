@@ -1,4 +1,10 @@
-<section class="blog contedor">
+<section class="blog contedor" *ngIf="cargandoBlog">
+  <p class="mensaxe-cargando">
+    Cargando entradas do blog...
+  </p>
+</section>
+
+<section class="blog contedor"  *ngIf="!cargandoBlog">
   <h1>Sonexa Blog</h1>
 
   <p class="mensaxe-blog mensaxe-erro" *ngIf="mensaxe">

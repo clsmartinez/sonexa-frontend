@@ -211,6 +211,14 @@
   text-decoration: underline;
 }
 
+.mensaxe-cargando {
+  text-align: center;
+  margin-top: 120px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
 @media (max-width: 900px) {
   .blog {
     padding: 48px 16px 70px;
