@@ -9,6 +9,8 @@
   margin-bottom: 48px;
 }
 
+/* formulario principal de inicio de sesión */
+
 .formulario-login {
   width: min(100%, 540px);
   min-height: 230px;
@@ -54,6 +56,8 @@
   padding: 7px 16px;
 }
 
+/* ligazón para ir ao rexistro */
+
 .ligazon-formulario {
   width: min(100%, 540px);
   margin: 56px auto 0;
@@ -69,6 +73,8 @@
   color: #111111;
   text-decoration: none;
 }
+
+/* mensaxe xeral cando falla o login */
 
 .mensaxe-login {
   width: fit-content;
@@ -87,6 +93,8 @@
   border: 1px solid #b00020;
 }
 
+/* avisos pequenos de cada campo */
+
 .erro-campo {
   width: 410px;
   margin-top: -10px;
@@ -97,6 +105,7 @@
   text-align: right;
 }
 
+/* esta regra pisa o grid xeral dos label para que o checkbox quede en liña */
 .checkbox-sesion {
   width: 410px;
   display: flex !important;
@@ -115,6 +124,8 @@
   padding: 0;
   accent-color: var(--cor-principal);
 }
+
+/* responsive */
 
 @media (max-width: 768px) {
   .iniciar-sesion {

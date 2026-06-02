@@ -5,7 +5,6 @@
 </section>
 
 <section class="ficha-album contedor" *ngIf="!cargandoFicha">
-
   <p class="mensaxe-album" *ngIf="mensaxe">
     {{ mensaxe }}
   </p>
@@ -13,12 +12,12 @@
   <p class="mensaxe-album" *ngIf="mensaxeExito">
     {{ mensaxeExito }}
   </p>
+
   <ng-container *ngIf="album && !cargandoFicha">
-    <section class="resumo-album" >
+    <section class="resumo-album">
       <div class="datos-album">
-
-
         <h1>{{ album.titulo }}</h1>
+
         <a class="textoArtista" [routerLink]="['/artista', album.artista]">
           {{ album.artista }}
         </a>
@@ -27,9 +26,9 @@
           <span>Puntúa:</span>
 
           <div class="estrelas-clickables">
-            <button type="button" class="boton-estrela" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHoverRapida = estrela"
-              (mouseleave)="estrelaHoverRapida = 0" (click)="puntuarRapido(estrela)"
-              [class.activa]="estrela <= (estrelaHoverRapida || puntuacionRapida)">
+            <button type="button" class="boton-estrela" *ngFor="let estrela of [1,2,3,4,5]"
+              (mouseenter)="estrelaHoverRapida = estrela" (mouseleave)="estrelaHoverRapida = 0"
+              (click)="puntuarRapido(estrela)" [class.activa]="estrela <= (estrelaHoverRapida || puntuacionRapida)">
               ★
             </button>
           </div>
@@ -38,7 +37,7 @@
         <div class="datos-resumo">
           <div class="item-dato">
             <strong>Nota media:</strong>
-            <span>{{ obterNotaMedia() }} </span>
+            <span>{{ obterNotaMedia() }}</span>
           </div>
 
           <div class="item-dato">

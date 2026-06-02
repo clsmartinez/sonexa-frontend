@@ -13,7 +13,6 @@
     {{ mensaxe }}
   </p>
 
-  <!-- RESULTADOS POR ÁLBUM -->
   <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'album' && albums.length > 0">
     <a class="tarxeta-resultado" *ngFor="let album of albums" [routerLink]="['/album', album.id]">
       <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
@@ -23,7 +22,6 @@
     </a>
   </section>
 
-  <!-- RESULTADOS POR ARTISTA -->
   <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'artista' && artistas.length > 0">
     <a class="tarxeta-resultado" *ngFor="let artista of artistas" [routerLink]="['/artista', artista.nome]">
       <img [src]="artista.imaxe" [alt]="'Imaxe de ' + artista.nome">
@@ -38,7 +36,7 @@
     </a>
   </section>
 
-  <!-- RESULTADOS POR PERFIL -->
+
   <section class="grella-resultados" *ngIf="!cargando && tipoBusca === 'perfil' && perfis.length > 0">
     <a class="tarxeta-resultado tarxeta-perfil" *ngFor="let usuario of perfis" [routerLink]="['/perfil', usuario.id]">
       <div class="avatar-perfil">

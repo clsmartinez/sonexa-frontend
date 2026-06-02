@@ -9,6 +9,8 @@
   margin-bottom: 48px;
 }
 
+/* formulario principal do rexistro */
+
 .formulario-rexistro {
   width: min(100%, 540px);
   min-height: 330px;
@@ -54,6 +56,8 @@
   padding: 7px 16px;
 }
 
+/* ligazón inferior para ir ao login */
+
 .ligazon-formulario {
   width: min(100%, 540px);
   margin: 56px auto 0;
@@ -69,6 +73,8 @@
   color: #111111;
   text-decoration: none;
 }
+
+/* mensaxes xerais do rexistro */
 
 .mensaxe-rexistro {
   width: fit-content;
@@ -92,6 +98,8 @@
   border: 1px solid #b00020;
 }
 
+/* mensaxes pequenas de erro de cada campo */
+
 .erro-campo {
   width: 410px;
   margin-top: -10px;
@@ -101,6 +109,8 @@
   font-weight: 800;
   text-align: right;
 }
+
+/* responsive */
 
 @media (max-width: 768px) {
   .rexistro {

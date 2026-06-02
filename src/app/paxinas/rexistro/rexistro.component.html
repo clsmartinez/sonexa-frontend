@@ -9,18 +9,10 @@
     {{ mensaxeExito }}
   </p>
 
-  <form
-    class="formulario-rexistro"
-    [formGroup]="formularioRexistro"
-    (ngSubmit)="rexistrarse()"
-  >
+  <form class="formulario-rexistro" [formGroup]="formularioRexistro" (ngSubmit)="rexistrarse()">
     <label>
       Nome completo:
-      <input
-        type="text"
-        formControlName="name"
-        placeholder="Ex: Carlos Martínez"
-      >
+      <input type="text" formControlName="name" placeholder="Ex: Carlos Martínez">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('name')">
@@ -29,11 +21,7 @@
 
     <label>
       Nome de usuario:
-      <input
-        type="text"
-        formControlName="nome_usuario"
-        placeholder="Ex: carlosmusic"
-      >
+      <input type="text" formControlName="nome_usuario" placeholder="Ex: carlosmusic">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('nome_usuario')">
@@ -42,11 +30,7 @@
 
     <label>
       Correo:
-      <input
-        type="email"
-        formControlName="email"
-        placeholder="correo@exemplo.com"
-      >
+      <input type="email" formControlName="email" placeholder="correo@exemplo.com">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('email')">
@@ -55,11 +39,7 @@
 
     <label>
       Contrasinal:
-      <input
-        type="password"
-        formControlName="password"
-        placeholder="Mínimo 6 caracteres"
-      >
+      <input type="password" formControlName="password" placeholder="Mínimo 6 caracteres">
     </label>
 
     <small class="erro-campo" *ngIf="campoInvalido('password')">
@@ -68,10 +48,7 @@
 
     <label>
       Repetir contrasinal:
-      <input
-        type="password"
-        formControlName="repetirPassword"
-      >
+      <input type="password" formControlName="repetirPassword">
     </label>
 
     <small class="erro-campo" *ngIf="contrasinaisNonCoinciden()">

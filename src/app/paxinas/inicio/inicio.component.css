@@ -4,6 +4,8 @@
   padding-bottom: 90px;
 }
 
+/* bloque principal de benvida */
+
 .hero-inicio {
   min-height: 320px;
   border: 1px solid var(--cor-bordo);
@@ -36,6 +38,8 @@
   font-weight: 600;
 }
 
+/* seccións da portada */
+
 .seccion-inicio {
   margin-bottom: 82px;
 }
@@ -56,7 +60,6 @@
   text-align: center;
 }
 
-.titulo-seccion a,
 .titulo-seccion span {
   color: var(--cor-texto-suave);
   font-size: 13px;
@@ -64,9 +67,7 @@
   text-decoration: none;
 }
 
-.titulo-seccion a:hover {
-  color: #ffffff;
-}
+/* última entrada destacada do blog */
 
 .entrada-destacada {
   border: 1px solid var(--cor-bordo);
@@ -103,6 +104,8 @@
   font-size: 14px;
   margin-bottom: 24px;
 }
+
+/* álbums destacados */
 
 .grella-albums {
   display: grid;
@@ -146,6 +149,8 @@
   font-weight: 700;
 }
 
+/* estados cando aínda carga ou non hai datos */
+
 .estado-carga,
 .mensaxe-inicio,
 .sen-contido {
@@ -165,10 +170,12 @@
   border-radius: 8px;
 }
 
+/* marxe para separar os dous botóns do hero */
 .botón {
   margin: 0 10px;
 }
 
+/* animación do botón de apoio deixase porque forma parte do deseño */
 .boton-apoia {
   animation: pulso-apoia 1.3s ease-in-out;
   box-shadow: 0 0 0 0 rgba(36, 75, 143, 0.9);
@@ -179,6 +186,8 @@
   transform: scale(1.08);
 }
 
+
+/* animacion especial para atrear o usuario a financiacion*/
 @keyframes pulso-apoia {
   0% {
     transform: scale(1);
@@ -196,6 +205,8 @@
   }
 }
 
+/* responsive para tablet */
+
 @media (max-width: 950px) {
   .grella-albums {
     grid-template-columns: repeat(2, 1fr);
@@ -209,6 +220,8 @@
     width: 330px;
   }
 }
+
+/* responsive para móbil */
 
 @media (max-width: 560px) {
   .logo_principal {
@@ -226,6 +239,5 @@
 
   .titulo-seccion {
     align-items: start;
-    flex-direction: column;
   }
 }

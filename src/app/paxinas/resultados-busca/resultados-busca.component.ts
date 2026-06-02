@@ -48,6 +48,7 @@ export class ResultadosBuscaComponent implements OnInit {
   }
 
   cargarResultados(): void {
+    //segun tipo de busca
     this.cargando = true;
     this.mensaxe = '';
 

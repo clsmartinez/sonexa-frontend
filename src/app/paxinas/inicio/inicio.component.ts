@@ -7,7 +7,6 @@ import { BlogService } from '../../servizos/blog.service';
 import { AlbumService } from '../../servizos/album.service';
 import { BlogPost } from '../../interfaces/blog-post';
 
-
 @Component({
   selector: 'app-inicio',
   imports: [CommonModule, RouterLink],
@@ -28,14 +27,16 @@ export class InicioComponent implements OnInit {
   constructor(
     private albumService: AlbumService,
     public blogService: BlogService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
+    // ao entrar na páxina principal cargamos as dúas partes por separado
     this.cargarAlbumsPopulares();
     this.cargarUltimaEntradaBlog();
   }
 
   cargarAlbumsPopulares(): void {
+    // colle poucos álbums para que a portada non quede demasiado cargada
     this.albumService.obterAlbumsPopulares(4).subscribe({
       next: albums => {
         this.albumsPopulares = albums;
@@ -50,6 +51,7 @@ export class InicioComponent implements OnInit {
   }
 
   cargarUltimaEntradaBlog(): void {
+    // usa a primeira entrada que devolve o servizo como entrada destacada
     this.blogService.obterPosts().subscribe({
       next: posts => {
         this.ultimoPost = posts.length > 0 ? posts[0] : undefined;

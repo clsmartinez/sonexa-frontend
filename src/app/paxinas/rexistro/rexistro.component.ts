@@ -14,7 +14,7 @@ import { AuthService } from '../../servizos/auth.service';
 
 @Component({
   selector: 'app-rexistro',
-  standalone:true,
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './rexistro.component.html',
   styleUrl: './rexistro.component.css'
@@ -29,14 +29,16 @@ export class RexistroComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
+    // se xa hai sesión iniciada, mandamos o usuario directamente ao seu perfil
     if (this.authService.estaLogueado()) {
       this.router.navigate(['/perfil']);
       return;
     }
 
+    // formulario de rexistro con validacións básicas antes de chamar ao backend
     this.formularioRexistro = this.fb.group(
       {
         name: ['', [Validators.required, Validators.minLength(2)]],
@@ -70,6 +72,7 @@ export class RexistroComponent implements OnInit {
 
     this.authService.rexistro(datos).subscribe({
       next: resposta => {
+        // ao crear a conta xa se garda a sesión para entrar sen facer login outra vez
         this.authService.gardarSesion(resposta);
         this.mensaxeExito = 'Conta creada correctamente.';
 
@@ -102,6 +105,7 @@ export class RexistroComponent implements OnInit {
   }
 
   private contrasinaisCoinciden(control: AbstractControl): ValidationErrors | null {
+    // validador xeral do formulario para comprobar que as dúas contrasinais sexan iguais
     const password = control.get('password')?.value;
     const repetirPassword = control.get('repetirPassword')?.value;
 

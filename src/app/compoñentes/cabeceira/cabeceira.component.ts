@@ -3,18 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
+
 import { UsuarioPerfil } from '../../interfaces/usuario';
+import { Album, ArtistaResultado, TipoBusca } from '../../interfaces/album';
 
-import {
-  Album,
-  ArtistaResultado,
-  TipoBusca
-} from '../../interfaces/album';
-
-import {
-  UsuarioService
-} from '../../servizos/usuario.service';
-
+import { UsuarioService } from '../../servizos/usuario.service';
 import { AuthService } from '../../servizos/auth.service';
 import { AlbumService } from '../../servizos/album.service';
 
@@ -46,6 +39,7 @@ export class CabeceiraComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // controla a busca rápida cun pequeno retraso para non chamar ao servidor en cada tecla
     this.buscaSubject
       .pipe(
         debounceTime(350),
@@ -73,7 +67,7 @@ export class CabeceiraComponent implements OnInit {
           return this.albumService.buscarAlbums(termoLimpo, 'album', 6);
         })
       )
-      .subscribe({
+      .subscribe({ //recolle resultados segun tipo
         next: resultados => {
           if (this.tipoBusca === 'perfil') {
             this.resultadosPerfis = resultados as UsuarioPerfil[];
@@ -156,6 +150,7 @@ export class CabeceiraComponent implements OnInit {
   }
 
   ocultarConRetraso(): void {
+    // espera un pouco para que dea tempo a pulsar nun resultado antes de ocultalo
     setTimeout(() => {
       this.amosarResultados = false;
     }, 180);

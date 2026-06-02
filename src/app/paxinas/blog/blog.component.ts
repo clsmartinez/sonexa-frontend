@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+
 import { BlogService } from '../../servizos/blog.service';
 import { AuthService } from '../../servizos/auth.service';
 import { BlogPost } from '../../interfaces/blog-post';
@@ -41,6 +42,7 @@ export class BlogComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // créase o formulario con límites para evitar enviar datos demasiado longos ao backend
     this.formularioBlog = this.fb.group({
       titulo: ['', [Validators.required, Validators.maxLength(this.maxTituloBlog)]],
       contido: ['', [Validators.required, Validators.maxLength(this.maxContidoBlog)]],
@@ -53,14 +55,12 @@ export class BlogComponent implements OnInit {
   }
 
   async cargarBlog(): Promise<void> {
+    // carga as entradas e deixa a páxina no principio para que non quede nunha páxina baleira
     this.cargandoBlog = true;
     this.mensaxe = '';
 
     try {
-      this.posts = await firstValueFrom(
-        this.blogService.obterPosts()
-      );
-
+      this.posts = await firstValueFrom(this.blogService.obterPosts());
       this.paginaActual = 1;
     } catch (erro) {
       console.error('Erro ao cargar o blog:', erro);
@@ -71,13 +71,14 @@ export class BlogComponent implements OnInit {
     }
   }
 
-
   seleccionarImaxe(evento: Event): void {
+    // garda a primeira imaxe seleccionada para metela logo no formdata
     const input = evento.target as HTMLInputElement;
     this.imaxe = input.files?.[0];
   }
 
   abrirCrear(): void {
+    // abre ou pecha o formulario, deixando todo limpo cando se vai crear unha entrada nova
     this.postEditando = undefined;
     this.imaxe = undefined;
     this.mensaxe = '';
@@ -95,6 +96,7 @@ export class BlogComponent implements OnInit {
   }
 
   editarPost(post: BlogPost): void {
+    // mete no formulario os datos do post para reutilizar o mesmo formulario de creación
     this.postEditando = post;
     this.imaxe = undefined;
     this.mensaxe = '';
@@ -112,6 +114,7 @@ export class BlogComponent implements OnInit {
   }
 
   gardarPost(): void {
+    // este método serve tanto para crear como para actualizar, dependendo do que este a facer o usuario
     this.mensaxe = '';
     this.mensaxeExito = '';
 
@@ -127,7 +130,6 @@ export class BlogComponent implements OnInit {
     }
 
     const valores = this.formularioBlog.value;
-
     const formData = new FormData();
 
     formData.append('titulo', valores.titulo.trim());
@@ -183,6 +185,7 @@ export class BlogComponent implements OnInit {
   }
 
   eliminarPost(id: number): void {
+    // elimina a entrada da api e tamén da lista local para que se vexa o cambio ao momento
     this.blogService.eliminarPost(id).subscribe({
       next: () => {
         this.posts = this.posts.filter(post => post.id !== id);
@@ -199,7 +202,8 @@ export class BlogComponent implements OnInit {
     });
   }
 
-  normalizarAlbumId(id: string): string {
+  normalizarAlbumId(id: string): string { //metodo para solucionar problemas de copia e pega ao pegar o id do álbum
+    // acepta tanto unha url de álbum como o id directo e intenta deixalo co formato usado na app
     if (!id || !id.trim()) {
       return '';
     }
@@ -214,6 +218,7 @@ export class BlogComponent implements OnInit {
 
     let anterior = '';
 
+    // decodifica varias veces por se o id ven copiado dunha url xa codificada
     while (anterior !== idNormalizado) {
       anterior = idNormalizado;
 
@@ -246,6 +251,7 @@ export class BlogComponent implements OnInit {
   }
 
   obterPostsPaxinados(): BlogPost[] {
+    // colle só os posts que pertencen á páxina actual
     const inicio = (this.paginaActual - 1) * this.postsPorPagina;
     const fin = inicio + this.postsPorPagina;
 

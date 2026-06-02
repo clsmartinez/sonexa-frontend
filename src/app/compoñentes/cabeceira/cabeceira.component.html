@@ -6,7 +6,8 @@
 
     <div class="zona-buscador">
       <form class="buscador" (ngSubmit)="buscarConEnter()">
-        <select aria-label="Selección de filtro de búsqueda" class="selector-busca" name="tipoBusca" [(ngModel)]="tipoBusca" (change)="cambiarTipoBusca()">
+        <select aria-label="Selección de filtro de búsqueda" class="selector-busca" name="tipoBusca"
+          [(ngModel)]="tipoBusca" (change)="cambiarTipoBusca()">
           <option value="album">Álbum</option>
           <option value="artista">Artista</option>
           <option value="perfil">Perfil</option>
@@ -32,7 +33,7 @@
           Buscando resultados...
         </p>
 
-        <!-- BUSCA POR ÁLBUM -->
+        <!-- busca por álbum -->
         <ng-container *ngIf="tipoBusca === 'album'">
           <button class="resultado-rapido" *ngFor="let album of resultadosRapidos" type="button"
             (mousedown)="irAoAlbum(album.id)">
@@ -45,7 +46,7 @@
           </button>
         </ng-container>
 
-        <!-- BUSCA POR ARTISTA -->
+        <!-- busca por artista -->
         <ng-container *ngIf="tipoBusca === 'artista'">
           <button class="resultado-rapido" *ngFor="let artista of resultadosArtistas" type="button"
             (mousedown)="irAoArtista(artista.nome)">
@@ -58,9 +59,9 @@
           </button>
         </ng-container>
 
-        <!-- BUSCA POR PERFIL -->
+        <!-- busca por perfil -->
         <ng-container *ngIf="tipoBusca === 'perfil'">
-          <button class="resultado-rapido resultado-perfil" *ngFor="let usuario of resultadosPerfis" type="button"
+          <button class="resultado-rapido" *ngFor="let usuario of resultadosPerfis" type="button"
             (mousedown)="irAoPerfil(usuario.id)">
             <img class="avatar-busca imaxe-avatar-busca" *ngIf="tenAvatarUsuario(usuario.avatar)"
               [src]="obterAvatarUsuario(usuario.avatar)" [alt]="'Avatar de ' + (usuario.nome_usuario || usuario.name)">
@@ -77,10 +78,10 @@
         </ng-container>
 
         <button class="ver-todos" type="button" *ngIf="
-      tipoBusca === 'album' && resultadosRapidos.length > 0 ||
-      tipoBusca === 'artista' && resultadosArtistas.length > 0 ||
-      tipoBusca === 'perfil' && resultadosPerfis.length > 0
-    " (mousedown)="buscarConEnter()">
+            tipoBusca === 'album' && resultadosRapidos.length > 0 ||
+            tipoBusca === 'artista' && resultadosArtistas.length > 0 ||
+            tipoBusca === 'perfil' && resultadosPerfis.length > 0
+          " (mousedown)="buscarConEnter()">
           Ver todos os resultados
         </button>
 

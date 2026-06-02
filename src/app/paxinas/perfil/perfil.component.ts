@@ -35,11 +35,7 @@ export class PerfilComponent implements OnInit {
   ePerfilPublico = false;
 
   formularioPerfil!: FormGroup;
-
   novoAvatar?: File;
-  previsualizacionAvatar = '';
-
-  avatarFallido = false;
 
   constructor(
     private reviewService: ReviewService,
@@ -48,9 +44,10 @@ export class PerfilComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private fb: FormBuilder
-  ) {}
+  ) { }
 
   ngOnInit(): void {
+    // formulario usado só cando o usuario edita o seu propio perfil
     this.formularioPerfil = this.fb.group({
       nome_usuario: ['', [Validators.required, Validators.maxLength(255)]],
       bio: ['', [Validators.maxLength(500)]]
@@ -62,7 +59,6 @@ export class PerfilComponent implements OnInit {
       this.cargandoPerfil = true;
       this.mensaxe = '';
       this.mensaxeExito = '';
-      this.avatarFallido = false;
 
       if (idPerfil) {
         this.ePerfilPublico = true;
@@ -82,9 +78,9 @@ export class PerfilComponent implements OnInit {
   }
 
   async cargarPerfilPrivado(): Promise<void> {
+    // carga os datos do usuario logueado e as súas propias reseñas
     this.cargandoPerfil = true;
     this.mensaxe = '';
-    this.avatarFallido = false;
 
     try {
       const usuario = this.authService.obterUsuario();
@@ -107,9 +103,9 @@ export class PerfilComponent implements OnInit {
   }
 
   async cargarPerfilPublico(id: number): Promise<void> {
+    // carga un perfil alleo usando o id que ven na ruta
     this.cargandoPerfil = true;
     this.mensaxe = '';
-    this.avatarFallido = false;
 
     try {
       const usuario = await firstValueFrom(
@@ -141,7 +137,6 @@ export class PerfilComponent implements OnInit {
     });
 
     this.novoAvatar = undefined;
-    this.previsualizacionAvatar = '';
 
     this.modoEditar = !this.modoEditar;
     this.mensaxe = '';
@@ -149,6 +144,7 @@ export class PerfilComponent implements OnInit {
   }
 
   seleccionarAvatar(evento: Event): void {
+    // só se garda o arquivo, a subida real faise ao gardar o formulario
     const input = evento.target as HTMLInputElement;
     const arquivo = input.files?.[0];
 
@@ -157,14 +153,6 @@ export class PerfilComponent implements OnInit {
     }
 
     this.novoAvatar = arquivo;
-
-    const lector = new FileReader();
-
-    lector.onload = () => {
-      this.previsualizacionAvatar = lector.result as string;
-    };
-
-    lector.readAsDataURL(arquivo);
   }
 
   gardarCambiosPerfil(): void {
@@ -178,8 +166,8 @@ export class PerfilComponent implements OnInit {
     }
 
     const valores = this.formularioPerfil.value;
-
     const formData = new FormData();
+
     formData.append('nome_usuario', valores.nome_usuario.trim());
     formData.append('bio', valores.bio || '');
 
@@ -189,13 +177,11 @@ export class PerfilComponent implements OnInit {
 
     this.usuarioService.actualizarPerfil(formData).subscribe({
       next: usuarioActualizado => {
+        // actualízase tamén o usuario gardado en local para que a cabeceira e o perfil cambien ao momento
         localStorage.setItem('usuario', JSON.stringify(usuarioActualizado));
 
         this.modoEditar = false;
         this.novoAvatar = undefined;
-        this.previsualizacionAvatar = '';
-        this.avatarFallido = false;
-
         this.mensaxeExito = 'Perfil actualizado correctamente.';
 
         setTimeout(() => {
@@ -270,29 +256,6 @@ export class PerfilComponent implements OnInit {
   }
 
   tenAvatar(): boolean {
-    return !!this.obterAvatarPerfil() && !this.avatarFallido;
-  }
-
-  marcarAvatarFallido(): void {
-    this.avatarFallido = true;
-  }
-
-  campoPerfilInvalido(campo: string): boolean {
-    const control = this.formularioPerfil.get(campo);
-    return !!control && control.invalid && control.touched;
-  }
-
-  podeEliminarReview(review: Review): boolean {
-    const usuario = this.authService.obterUsuario();
-
-    if (!usuario) {
-      return false;
-    }
-
-    return (
-      review.user_id === usuario.id ||
-      review.user?.id === usuario.id ||
-      this.authService.eAdmin()
-    );
+    return !!this.obterAvatarPerfil();
   }
 }

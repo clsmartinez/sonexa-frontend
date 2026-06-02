@@ -8,12 +8,12 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { BlogPost } from '../../interfaces/blog-post';
 
+import { BlogPost } from '../../interfaces/blog-post';
 import { BlogService } from '../../servizos/blog.service';
 import { Album, Cancion } from '../../interfaces/album';
 import { AuthService } from '../../servizos/auth.service';
-import {ReviewService } from '../../servizos/review.service';
+import { ReviewService } from '../../servizos/review.service';
 import { AlbumService } from '../../servizos/album.service';
 import { Review } from '../../interfaces/review';
 
@@ -41,7 +41,6 @@ export class FichaAlbumComponent implements OnInit {
   estrelaHover = 0;
 
   amosarFormularioReview = false;
-
   formularioReview!: FormGroup;
 
   maxTituloReview = 80;
@@ -54,9 +53,10 @@ export class FichaAlbumComponent implements OnInit {
     public authService: AuthService,
     private blogService: BlogService,
     private fb: FormBuilder
-  ) {}
+  ) { }
 
   ngOnInit(): void {
+    // formulario da reseña, con límites para que coincida co que acepta o backend
     this.formularioReview = this.fb.group({
       titulo: ['', [Validators.maxLength(this.maxTituloReview)]],
       contido: ['', [Validators.maxLength(this.maxContidoReview)]],
@@ -78,6 +78,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   async cargarFichaAlbum(id: string): Promise<void> {
+    // carga todo o necesario para pintar a ficha: álbum, cancións, reseñas e posts relacionados
     this.cargandoFicha = true;
     this.cargando = true;
     this.mensaxe = '';
@@ -129,6 +130,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   puntuarRapido(puntuacion: number): void {
+    // permite gardar unha puntuación sen abrir o formulario completo da reseña
     if (!this.authService.estaLogueado()) {
       this.mensaxe = 'Debes iniciar sesión para puntuar.';
       this.mensaxeExito = '';
@@ -167,6 +169,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   async recargarReviewsEPosts(): Promise<void> {
+    // actualiza a parte social da ficha despois de crear ou borrar unha reseña
     if (!this.album) {
       return;
     }
@@ -182,38 +185,6 @@ export class FichaAlbumComponent implements OnInit {
     } catch (erro) {
       console.error('Erro ao recargar reviews e posts:', erro);
     }
-  }
-
-  cargarReviews(): void {
-    if (!this.album) {
-      return;
-    }
-
-    this.reviewService.obterReviewsAlbum(this.album.id).subscribe({
-      next: reviews => {
-        this.reviews = reviews;
-      },
-      error: erro => {
-        console.error('Erro ao cargar reviews:', erro);
-        this.reviews = [];
-      }
-    });
-  }
-
-  cargarPostsBlogAlbum(): void {
-    if (!this.album) {
-      return;
-    }
-
-    this.blogService.obterPostsAlbum(this.album.id).subscribe({
-      next: posts => {
-        this.postsBlogAlbum = posts;
-      },
-      error: erro => {
-        console.error('Erro ao cargar posts do álbum:', erro);
-        this.postsBlogAlbum = [];
-      }
-    });
   }
 
   abrirFormularioReview(): void {
@@ -235,6 +206,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   gardarReview(): void {
+    // crea unha reseña completa co título, descrición e puntuación escollida
     if (!this.authService.estaLogueado()) {
       this.mensaxe = 'Debes iniciar sesión para escribir unha reseña.';
       this.mensaxeExito = '';
@@ -302,6 +274,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   podeEliminarReview(review: Review): boolean {
+    // deixa borrar unha reseña se é do usuario actual ou se o usuario é admin
     const usuario = this.authService.obterUsuario();
 
     if (!usuario) {

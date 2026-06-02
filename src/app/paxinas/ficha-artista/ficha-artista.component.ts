@@ -7,7 +7,7 @@ import { AlbumService } from '../../servizos/album.service';
 
 @Component({
   selector: 'app-ficha-artista',
-  standalone:true,
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './ficha-artista.component.html',
   styleUrl: './ficha-artista.component.css'
@@ -22,9 +22,10 @@ export class FichaArtistaComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private albumService: AlbumService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
+    // colle o nome do artista desde a url e carga os seus álbums
     this.route.paramMap.subscribe(params => {
       const nome = params.get('nome');
 
@@ -40,6 +41,7 @@ export class FichaArtistaComponent implements OnInit {
   }
 
   cargarAlbumsArtista(): void {
+    // limpa o estado anterior para que non queden álbums doutro artista mentras carga
     this.cargando = true;
     this.mensaxe = '';
     this.albums = [];

@@ -4,11 +4,15 @@
   padding-bottom: 90px;
 }
 
+/* estados da ficha */
+
 .estado-carga,
 .mensaxe-artista {
   text-align: center;
   font-weight: 800;
 }
+
+/* cabeceira co nome do artista */
 
 .cabecera-artista {
   text-align: center;
@@ -28,11 +32,7 @@
   margin-bottom: 16px;
 }
 
-.cabecera-artista span {
-  color: var(--cor-texto-suave);
-  font-size: 15px;
-  font-weight: 700;
-}
+/* listado de álbums */
 
 .bloque-albums-artista h2 {
   text-align: center;
@@ -40,6 +40,7 @@
   margin-bottom: 46px;
 }
 
+/* aquí uso medidas fixas para que todas as portadas queden iguais */
 .grella-albums-artista {
   display: grid;
   grid-template-columns: repeat(4, 170px);
@@ -79,6 +80,8 @@
   opacity: 0.82;
 }
 
+/* responsive para tablet */
+
 @media (max-width: 900px) {
   .ficha-artista {
     padding: 50px 16px 70px;
@@ -114,13 +117,11 @@
   }
 }
 
+/* responsive para móbil */
+
 @media (max-width: 560px) {
   .cabecera-artista h1 {
     font-size: 30px;
-  }
-
-  .cabecera-artista span {
-    font-size: 14px;
   }
 
   .grella-albums-artista {

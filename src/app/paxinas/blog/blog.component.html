@@ -4,7 +4,7 @@
   </p>
 </section>
 
-<section class="blog contedor"  *ngIf="!cargandoBlog">
+<section class="blog contedor" *ngIf="!cargandoBlog">
   <h1>Sonexa Blog</h1>
 
   <p class="mensaxe-blog mensaxe-erro" *ngIf="mensaxe">
@@ -103,8 +103,8 @@
   </article>
 
   <nav class="paxinacion-blog" *ngIf="posts.length > postsPorPagina" aria-label="Paxinación do blog">
-    <button type="button" *ngFor="let paxina of obterPaxinas(); let ultima = last"
-      [class.activa]="paxina === paginaActual" (click)="cambiarPaxina(paxina)">
+    <button type="button" *ngFor="let paxina of obterPaxinas()" [class.activa]="paxina === paginaActual"
+      (click)="cambiarPaxina(paxina)">
       {{ paxina }}
     </button>
   </nav>

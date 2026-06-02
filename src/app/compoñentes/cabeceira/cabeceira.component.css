@@ -16,7 +16,7 @@
   padding-bottom: 18px;
 }
 
-/* LOGO */
+/* logo */
 
 .logo-sonexa {
   display: inline-flex;
@@ -32,7 +32,7 @@
   display: block;
 }
 
-/* BUSCADOR */
+/* buscador */
 
 .zona-buscador {
   width: 100%;
@@ -105,7 +105,7 @@
   opacity: 0.7;
 }
 
-/* PANEL DE RESULTADOS */
+/* panel de resultados */
 
 .panel-resultados {
   position: absolute;
@@ -113,18 +113,17 @@
   left: 0;
   right: 0;
   width: 100%;
+  max-height: 420px;
+  padding: 10px;
+  overflow-y: auto;
+  z-index: 100;
   background-color: #ffffff;
   color: #111111;
   border-radius: 12px;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
-  padding: 10px;
-  z-index: 100;
-  max-height: 420px;
-  overflow-y: auto;
 }
 
-.estado-busca,
-.sen-resultados {
+.estado-busca {
   margin: 10px;
   font-size: 13px;
   font-weight: 800;
@@ -208,15 +207,11 @@
   cursor: pointer;
 }
 
-.ver-resultados:hover {
-  opacity: 0.9;
-}
-
-/* ICONO USUARIO */
+/* icona usuario */
 
 .icona-usuario {
   background-color: #ffffff;
-  padding:  5px 10px;
+  padding: 5px 10px;
   border-radius: 5px;
   justify-self: end;
   text-decoration: none;
@@ -232,7 +227,7 @@
   display: block;
 }
 
-/* NAVEGACIÓN AZUL */
+/* navegación */
 
 .navegacion {
   min-height: 48px;
@@ -259,7 +254,8 @@
 .navegacion a:hover {
   opacity: 0.75;
 }
-/* RESPONSIVE */
+
+/* responsive */
 
 @media (max-width: 900px) {
   .cabeceira-superior {
@@ -276,10 +272,6 @@
 
   .zona-buscador {
     max-width: none;
-  }
-
-  .navegacion {
-    gap: 34px;
   }
 }
 
@@ -316,7 +308,7 @@
     width: 40px;
     height: 40px;
     background-color: #cccccc;
-    padding: 5px 5px;
+    padding: 5px;
   }
 
   .icona-usuario img {
@@ -359,9 +351,9 @@
 
   .panel-resultados {
     top: calc(100% + 8px);
-    border-radius: 10px;
     max-height: 340px;
     padding: 8px;
+    border-radius: 10px;
   }
 
   .resultado-rapido {
@@ -370,30 +362,29 @@
     padding: 10px;
   }
 
-  .resultado-rapido img,
-  .avatar-busca {
+  .resultado-rapido img {
     width: 52px;
     height: 52px;
   }
 
   .avatar-busca {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--cor-principal);
-  color: #ffffff;
-  display: grid;
-  place-content: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--cor-principal);
+    color: #ffffff;
+    display: grid;
+    place-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
 
-.imaxe-avatar-busca {
-  object-fit: cover;
-  display: block;
-}
+  .imaxe-avatar-busca {
+    object-fit: cover;
+    display: block;
+  }
 
   .datos-resultado strong {
     font-size: 13px;
@@ -444,10 +435,8 @@
   }
 }
 
-@media print{
-  header{
+@media print {
+  header {
     display: none !important;
   }
-
-
 }

@@ -24,11 +24,13 @@ export class IniciarSesionComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // se xa hai unha sesión iniciada, non ten sentido quedar nesta pantalla
     if (this.authService.estaLogueado()) {
       this.router.navigate(['/perfil']);
       return;
     }
 
+    // formulario básico de login, co checkbox para decidir se se garda a sesión
     this.formularioLogin = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
@@ -50,6 +52,7 @@ export class IniciarSesionComponent implements OnInit {
       password: this.formularioLogin.value.password
     }).subscribe({
       next: resposta => {
+        // garda o token e os datos do usuario, usando ou non o lembrar sesión
         this.authService.gardarSesion(
           resposta,
           this.formularioLogin.value.lembrarSesion
