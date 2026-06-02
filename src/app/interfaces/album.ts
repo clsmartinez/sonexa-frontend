@@ -28,3 +28,37 @@ export interface ArtistaResultado {
 }
 
 export type TipoBusca = 'album' | 'artista' | 'perfil';
+
+export interface LastFmAlbumSearch {
+  name: string;
+  artist: string | {
+    name: string;
+    url?: string;
+    mbid?: string;
+  };
+  mbid?: string;
+  url: string;
+  image?: { '#text': string; size: string }[];
+}
+
+export interface LastFmAlbumInfo {
+  album: {
+    name: string;
+    artist: string;
+    mbid?: string;
+    url: string;
+    image?: { '#text': string; size: string }[];
+    tracks?: {
+      track?: any[] | any;
+    };
+    tags?: {
+      tag?: { name: string }[] | { name: string };
+    };
+  };
+}
+
+export interface LastFmArtistTopAlbums {
+  topalbums: {
+    album: LastFmAlbumSearch[];
+  };
+}

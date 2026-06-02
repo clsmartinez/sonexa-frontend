@@ -6,144 +6,94 @@
 
     <div class="zona-buscador">
       <form class="buscador" (ngSubmit)="buscarConEnter()">
-        <select
-          class="selector-busca"
-          name="tipoBusca"
-          [(ngModel)]="tipoBusca"
-          (change)="cambiarTipoBusca()"
-        >
+        <select aria-label="Selección de filtro de búsqueda" class="selector-busca" name="tipoBusca" [(ngModel)]="tipoBusca" (change)="cambiarTipoBusca()">
           <option value="album">Álbum</option>
           <option value="artista">Artista</option>
           <option value="perfil">Perfil</option>
         </select>
 
-        <input
-          type="search"
-          name="busca"
-          [(ngModel)]="termoBusca"
-          (input)="escribirBusca()"
-          (focus)="escribirBusca()"
-          (blur)="ocultarConRetraso()"
-          [placeholder]="
+        <input type="search" name="busca" [(ngModel)]="termoBusca" (input)="escribirBusca()" (focus)="escribirBusca()"
+          (blur)="ocultarConRetraso()" [placeholder]="
             tipoBusca === 'album'
               ? 'Buscar por título de álbum...'
               : tipoBusca === 'artista'
                 ? 'Buscar por artista...'
                 : 'Buscar perfiles...'
-          "
-          autocomplete="off"
-          aria-label="Buscar en Sonexa"
-        >
+          " autocomplete="off" aria-label="Buscar en Sonexa">
 
-        <button
-          type="button"
-          class="boton-pechar"
-          *ngIf="termoBusca.length > 0"
-          (mousedown)="pecharBusca()"
-          aria-label="Pechar busca"
-        >
+        <button type="button" class="boton-pechar" *ngIf="termoBusca.length > 0" (mousedown)="pecharBusca()"
+          aria-label="Pechar busca">
           ×
         </button>
       </form>
 
-      <section
-  class="panel-resultados"
-  *ngIf="amosarResultados && termoBusca.trim().length >= 2"
->
-  <p class="estado-busca" *ngIf="buscando">
-    Buscando resultados...
-  </p>
+      <section class="panel-resultados" *ngIf="amosarResultados && termoBusca.trim().length >= 2">
+        <p class="estado-busca" *ngIf="buscando">
+          Buscando resultados...
+        </p>
 
-  <!-- BUSCA POR ÁLBUM -->
-  <ng-container *ngIf="tipoBusca === 'album'">
-    <button
-      class="resultado-rapido"
-      *ngFor="let album of resultadosRapidos"
-      type="button"
-      (mousedown)="irAoAlbum(album.id)"
-    >
-      <img
-        [src]="album.portada"
-        [alt]="'Portada de ' + album.titulo"
-      >
+        <!-- BUSCA POR ÁLBUM -->
+        <ng-container *ngIf="tipoBusca === 'album'">
+          <button class="resultado-rapido" *ngFor="let album of resultadosRapidos" type="button"
+            (mousedown)="irAoAlbum(album.id)">
+            <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
 
-      <span class="datos-resultado">
-        <strong>{{ album.titulo }}</strong>
-        <small>{{ album.artista }}</small>
-      </span>
-    </button>
-  </ng-container>
+            <span class="datos-resultado">
+              <strong>{{ album.titulo }}</strong>
+              <small>{{ album.artista }}</small>
+            </span>
+          </button>
+        </ng-container>
 
-  <!-- BUSCA POR ARTISTA -->
-  <ng-container *ngIf="tipoBusca === 'artista'">
-    <button
-      class="resultado-rapido"
-      *ngFor="let artista of resultadosArtistas"
-      type="button"
-      (mousedown)="irAoArtista(artista.nome)"
-    >
-      <img
-        [src]="artista.imaxe"
-        [alt]="'Imaxe de ' + artista.nome"
-      >
+        <!-- BUSCA POR ARTISTA -->
+        <ng-container *ngIf="tipoBusca === 'artista'">
+          <button class="resultado-rapido" *ngFor="let artista of resultadosArtistas" type="button"
+            (mousedown)="irAoArtista(artista.nome)">
+            <img [src]="artista.imaxe" [alt]="'Imaxe de ' + artista.nome">
 
-      <span class="datos-resultado">
-        <strong>{{ artista.nome }}</strong>
-        <small>Ver perfil do artista</small>
-      </span>
-    </button>
-  </ng-container>
+            <span class="datos-resultado">
+              <strong>{{ artista.nome }}</strong>
+              <small>Ver perfil do artista</small>
+            </span>
+          </button>
+        </ng-container>
 
-  <!-- BUSCA POR PERFIL -->
-  <ng-container *ngIf="tipoBusca === 'perfil'">
-    <button
-      class="resultado-rapido resultado-perfil"
-      *ngFor="let usuario of resultadosPerfis"
-      type="button"
-      (mousedown)="irAoPerfil(usuario.id)"
-    >
-      <img
-        class="avatar-busca imaxe-avatar-busca"
-        *ngIf="tenAvatarUsuario(usuario.avatar)"
-        [src]="obterAvatarUsuario(usuario.avatar)"
-        [alt]="'Avatar de ' + (usuario.nome_usuario || usuario.name)"
-      >
+        <!-- BUSCA POR PERFIL -->
+        <ng-container *ngIf="tipoBusca === 'perfil'">
+          <button class="resultado-rapido resultado-perfil" *ngFor="let usuario of resultadosPerfis" type="button"
+            (mousedown)="irAoPerfil(usuario.id)">
+            <img class="avatar-busca imaxe-avatar-busca" *ngIf="tenAvatarUsuario(usuario.avatar)"
+              [src]="obterAvatarUsuario(usuario.avatar)" [alt]="'Avatar de ' + (usuario.nome_usuario || usuario.name)">
 
-      <div
-        class="avatar-busca"
-        *ngIf="!tenAvatarUsuario(usuario.avatar)"
-      >
-        {{ obterInicialUsuario(usuario) }}
-      </div>
+            <div class="avatar-busca" *ngIf="!tenAvatarUsuario(usuario.avatar)">
+              {{ obterInicialUsuario(usuario) }}
+            </div>
 
-      <span class="datos-resultado">
-        <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
-        <small>Perfil · {{ usuario.rol }}</small>
-      </span>
-    </button>
-  </ng-container>
+            <span class="datos-resultado">
+              <strong>{{ usuario.nome_usuario || usuario.name }}</strong>
+              <small>Perfil · {{ usuario.rol }}</small>
+            </span>
+          </button>
+        </ng-container>
 
-  <button
-    class="ver-todos"
-    type="button"
-    *ngIf="
+        <button class="ver-todos" type="button" *ngIf="
       tipoBusca === 'album' && resultadosRapidos.length > 0 ||
       tipoBusca === 'artista' && resultadosArtistas.length > 0 ||
       tipoBusca === 'perfil' && resultadosPerfis.length > 0
-    "
-    (mousedown)="buscarConEnter()"
-  >
-    Ver todos os resultados
-  </button>
+    " (mousedown)="buscarConEnter()">
+          Ver todos os resultados
+        </button>
 
-  <p class="estado-busca" *ngIf="nonHaiResultados()">
-    Non se atoparon resultados.
-  </p>
-</section>
+        <p class="estado-busca" *ngIf="nonHaiResultados()">
+          Non se atoparon resultados.
+        </p>
+      </section>
     </div>
 
-    <a routerLink="/iniciar-sesion" class="icona-usuario" aria-label="Iniciar sesión">
+    <a [routerLink]="estaAutentificado() ? '/perfil' : '/iniciar-sesion'" class="icona-usuario"
+      [attr.aria-label]="estaAutentificado() ? 'Ver perfil' : 'Iniciar sesión'">
       <img src="/media/sesion_iniciada.png" alt="Icono de sesión iniciada" *ngIf="estaAutentificado()">
+
       <img src="/media/sesion_no_iniciada.png" alt="Icono de sesión no iniciada" *ngIf="!estaAutentificado()">
     </a>
   </div>

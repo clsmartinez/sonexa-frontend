@@ -33,15 +33,16 @@
       </button>
     </div>
 
-    <form class="formulario-perfil" *ngIf="modoEditar && !ePerfilPublico" (ngSubmit)="gardarCambiosPerfil()">
+    <form class="formulario-perfil" *ngIf="modoEditar && !ePerfilPublico && formularioPerfil"
+      [formGroup]="formularioPerfil" (ngSubmit)="gardarCambiosPerfil()">
       <label>
         Nome de usuario:
-        <input type="text" name="nomeUsuario" [(ngModel)]="novoNomeUsuario" required>
+        <input type="text" formControlName="nome_usuario">
       </label>
 
       <label>
         Bio:
-        <textarea name="bio" [(ngModel)]="novaBio" placeholder="Escribe unha pequena descrición..."></textarea>
+        <textarea formControlName="bio"></textarea>
       </label>
 
       <label>
@@ -49,11 +50,7 @@
         <input type="file" accept="image/*" (change)="seleccionarAvatar($event)">
       </label>
 
-      <div class="previsualizacion-avatar" *ngIf="previsualizacionAvatar">
-        <img [src]="previsualizacionAvatar" alt="Previsualización do avatar">
-      </div>
-
-      <button class="botón" type="submit">
+      <button type="submit" class="botón">
         Gardar cambios
       </button>
     </form>
@@ -97,7 +94,7 @@
           {{ review.contido }}
         </small>
 
-        
+
 
         <button class="boton-eliminar-review" type="button" *ngIf="!ePerfilPublico || authService.eAdmin()"
           (click)="eliminarReview(review.id)">

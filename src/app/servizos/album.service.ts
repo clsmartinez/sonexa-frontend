@@ -6,42 +6,14 @@ import {
   Cancion,
   DetalleAlbum,
   ArtistaResultado,
-  TipoBusca
+  TipoBusca,
+  LastFmAlbumInfo,
+  LastFmAlbumSearch,
+  LastFmArtistTopAlbums,
+  
 } from '../interfaces/album';
 
-interface LastFmAlbumSearch {
-  name: string;
-  artist: string | {
-    name: string;
-    url?: string;
-    mbid?: string;
-  };
-  mbid?: string;
-  url: string;
-  image?: { '#text': string; size: string }[];
-}
 
-interface LastFmAlbumInfo {
-  album: {
-    name: string;
-    artist: string;
-    mbid?: string;
-    url: string;
-    image?: { '#text': string; size: string }[];
-    tracks?: {
-      track?: any[] | any;
-    };
-    tags?: {
-      tag?: { name: string }[] | { name: string };
-    };
-  };
-}
-
-interface LastFmArtistTopAlbums {
-  topalbums: {
-    album: LastFmAlbumSearch[];
-  };
-}
 
 
 @Injectable({

@@ -1,17 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators
+} from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
+
 import { ReviewService } from '../../servizos/review.service';
 import { AuthService } from '../../servizos/auth.service';
 import { UsuarioService } from '../../servizos/usuario.service';
+
 import { Review } from '../../interfaces/review';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule],
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.css'
 })
@@ -21,74 +28,118 @@ export class PerfilComponent implements OnInit {
   mensaxe = '';
   mensaxeExito = '';
 
+  cargandoPerfil = true;
   modoEditar = false;
+
   perfilPublico?: any;
   ePerfilPublico = false;
-  novoNomeUsuario = '';
-  novaBio = '';
+
+  formularioPerfil!: FormGroup;
+
   novoAvatar?: File;
   previsualizacionAvatar = '';
-  cargandoPerfil = true;
 
+  avatarFallido = false;
 
   constructor(
     private reviewService: ReviewService,
     public authService: AuthService,
     private usuarioService: UsuarioService,
     private router: Router,
-    private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute,
+    private fb: FormBuilder
+  ) {}
 
   ngOnInit(): void {
-  this.route.paramMap.subscribe(async params => {
-    const idPerfil = params.get('id');
+    this.formularioPerfil = this.fb.group({
+      nome_usuario: ['', [Validators.required, Validators.maxLength(255)]],
+      bio: ['', [Validators.maxLength(500)]]
+    });
 
-    this.cargandoPerfil = true;
+    this.route.paramMap.subscribe(async params => {
+      const idPerfil = params.get('id');
 
-    if (idPerfil) {
-      this.ePerfilPublico = true;
-      await this.cargarPerfilPublico(Number(idPerfil));
-      return;
-    }
+      this.cargandoPerfil = true;
+      this.mensaxe = '';
+      this.mensaxeExito = '';
+      this.avatarFallido = false;
 
-    this.ePerfilPublico = false;
+      if (idPerfil) {
+        this.ePerfilPublico = true;
+        await this.cargarPerfilPublico(Number(idPerfil));
+        return;
+      }
 
-    if (!this.authService.estaLogueado()) {
-      this.router.navigate(['/rexistro']);
-      return;
-    }
+      this.ePerfilPublico = false;
 
-    await this.cargarPerfilPrivado();
-  });
-}
+      if (!this.authService.estaLogueado()) {
+        this.router.navigate(['/rexistro']);
+        return;
+      }
 
-
-async cargarPerfilPrivado(): Promise<void> {
-  this.cargandoPerfil = true;
-  this.mensaxe = '';
-
-  try {
-    const usuario = this.authService.obterUsuario();
-
-    this.novoNomeUsuario = usuario?.nome_usuario || '';
-    this.novaBio = usuario?.bio || '';
-
-    this.reviews = await firstValueFrom(
-      this.reviewService.obterMiñasReviews()
-    );
-  } catch (erro) {
-    console.error('Erro ao cargar o perfil:', erro);
-    this.reviews = [];
-    this.mensaxe = 'Non se puido cargar o perfil.';
-  } finally {
-    this.cargandoPerfil = false;
+      await this.cargarPerfilPrivado();
+    });
   }
-}
+
+  async cargarPerfilPrivado(): Promise<void> {
+    this.cargandoPerfil = true;
+    this.mensaxe = '';
+    this.avatarFallido = false;
+
+    try {
+      const usuario = this.authService.obterUsuario();
+
+      this.formularioPerfil.patchValue({
+        nome_usuario: usuario?.nome_usuario || '',
+        bio: usuario?.bio || ''
+      });
+
+      this.reviews = await firstValueFrom(
+        this.reviewService.obterMiñasReviews()
+      );
+    } catch (erro) {
+      console.error('Erro ao cargar perfil:', erro);
+      this.reviews = [];
+      this.mensaxe = 'Non se puido cargar o perfil.';
+    } finally {
+      this.cargandoPerfil = false;
+    }
+  }
+
+  async cargarPerfilPublico(id: number): Promise<void> {
+    this.cargandoPerfil = true;
+    this.mensaxe = '';
+    this.avatarFallido = false;
+
+    try {
+      const usuario = await firstValueFrom(
+        this.usuarioService.obterPerfilPublico(id)
+      );
+
+      this.perfilPublico = usuario;
+      this.reviews = usuario.reviews || [];
+    } catch (erro) {
+      console.error('Erro ao cargar perfil público:', erro);
+      this.perfilPublico = undefined;
+      this.reviews = [];
+      this.mensaxe = 'Non se puido cargar o perfil.';
+    } finally {
+      this.cargandoPerfil = false;
+    }
+  }
+
   abrirEdicionPerfil(): void {
+    if (this.ePerfilPublico) {
+      return;
+    }
+
     const usuario = this.authService.obterUsuario();
 
-    this.novoNomeUsuario = usuario?.nome_usuario || '';
-    this.novaBio = usuario?.bio || '';
+    this.formularioPerfil.patchValue({
+      nome_usuario: usuario?.nome_usuario || '',
+      bio: usuario?.bio || ''
+    });
+
     this.novoAvatar = undefined;
     this.previsualizacionAvatar = '';
 
@@ -120,15 +171,17 @@ async cargarPerfilPrivado(): Promise<void> {
     this.mensaxe = '';
     this.mensaxeExito = '';
 
-    if (!this.novoNomeUsuario.trim()) {
-      this.mensaxe = 'O nome de usuario non pode quedar baleiro.';
+    if (this.formularioPerfil.invalid) {
+      this.formularioPerfil.markAllAsTouched();
+      this.mensaxe = 'Revisa os datos do perfil.';
       return;
     }
 
-    const formData = new FormData();
+    const valores = this.formularioPerfil.value;
 
-    formData.append('nome_usuario', this.novoNomeUsuario.trim());
-    formData.append('bio', this.novaBio || '');
+    const formData = new FormData();
+    formData.append('nome_usuario', valores.nome_usuario.trim());
+    formData.append('bio', valores.bio || '');
 
     if (this.novoAvatar) {
       formData.append('avatar', this.novoAvatar);
@@ -141,6 +194,7 @@ async cargarPerfilPrivado(): Promise<void> {
         this.modoEditar = false;
         this.novoAvatar = undefined;
         this.previsualizacionAvatar = '';
+        this.avatarFallido = false;
 
         this.mensaxeExito = 'Perfil actualizado correctamente.';
 
@@ -150,7 +204,14 @@ async cargarPerfilPrivado(): Promise<void> {
       },
       error: erro => {
         console.error('Erro ao actualizar perfil:', erro);
-        this.mensaxe = 'Non se puido actualizar o perfil.';
+
+        if (erro.status === 422) {
+          this.mensaxe = 'Os datos do perfil non son válidos.';
+        } else {
+          this.mensaxe = 'Non se puido actualizar o perfil.';
+        }
+
+        this.mensaxeExito = '';
       }
     });
   }
@@ -164,6 +225,7 @@ async cargarPerfilPrivado(): Promise<void> {
       next: () => {
         this.reviews = this.reviews.filter(review => review.id !== id);
         this.mensaxeExito = 'Reseña eliminada correctamente.';
+        this.mensaxe = '';
 
         setTimeout(() => {
           this.mensaxeExito = '';
@@ -172,6 +234,7 @@ async cargarPerfilPrivado(): Promise<void> {
       error: erro => {
         console.error('Erro ao eliminar review:', erro);
         this.mensaxe = 'Non se puido eliminar a reseña.';
+        this.mensaxeExito = '';
       }
     });
   }
@@ -182,7 +245,8 @@ async cargarPerfilPrivado(): Promise<void> {
   }
 
   obterEstrelas(puntuacion: number): string {
-    return '★'.repeat(puntuacion) + '☆'.repeat(5 - puntuacion);
+    const valor = Number(puntuacion) || 0;
+    return '★'.repeat(valor) + '☆'.repeat(5 - valor);
   }
 
   obterNomePerfil(): string {
@@ -206,26 +270,29 @@ async cargarPerfilPrivado(): Promise<void> {
   }
 
   tenAvatar(): boolean {
-    return !!this.obterAvatarPerfil();
+    return !!this.obterAvatarPerfil() && !this.avatarFallido;
   }
 
-  async cargarPerfilPublico(id: number): Promise<void> {
-  this.cargandoPerfil = true;
-  this.mensaxe = '';
+  marcarAvatarFallido(): void {
+    this.avatarFallido = true;
+  }
 
-  try {
-    const usuario = await firstValueFrom(
-      this.usuarioService.obterPerfilPublico(id)
+  campoPerfilInvalido(campo: string): boolean {
+    const control = this.formularioPerfil.get(campo);
+    return !!control && control.invalid && control.touched;
+  }
+
+  podeEliminarReview(review: Review): boolean {
+    const usuario = this.authService.obterUsuario();
+
+    if (!usuario) {
+      return false;
+    }
+
+    return (
+      review.user_id === usuario.id ||
+      review.user?.id === usuario.id ||
+      this.authService.eAdmin()
     );
-
-    this.perfilPublico = usuario;
-    this.reviews = usuario.reviews || [];
-  } catch (erro) {
-    console.error('Erro ao cargar perfil público:', erro);
-    this.mensaxe = 'Non se puido cargar o perfil.';
-    this.reviews = [];
-  } finally {
-    this.cargandoPerfil = false;
   }
-}
 }

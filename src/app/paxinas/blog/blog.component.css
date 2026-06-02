@@ -207,7 +207,7 @@
 }
 
 .paxinacion-blog button.activa {
-  color: var(--cor-principal);
+  color: white;
   text-decoration: underline;
 }
 

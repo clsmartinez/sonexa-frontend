@@ -100,7 +100,7 @@
 .estrelas-clickables button {
   border: none;
   background: transparent;
-  color: #111111;
+  color: black ;
   font-size: 23px;
   line-height: 1;
   cursor: pointer;
@@ -113,6 +113,7 @@
   opacity: 1;
   transform: scale(1.08);
 }
+
 
 /* NOTA MEDIA / Nº CANCIÓNS */
 

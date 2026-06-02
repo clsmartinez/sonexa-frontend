@@ -1,8 +1,8 @@
 .contido-blog {
   white-space: pre-line;
-  text-align: justify;
-  margin-bottom: 50px;
-  margin-top: 45px;
+  text-align: left;
+  margin-bottom: 80px;
+  margin-top: 90px;
 }
 
 .album-relacionado {
@@ -16,6 +16,7 @@
   width: 100%;
   height: auto;
   object-fit: cover;
+  margin-bottom: 70px;
 }
 
 .entrada-completa h1 {

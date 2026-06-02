@@ -112,7 +112,6 @@
 
 .tarxeta-album {
   min-height: 330px;
-  border: 1px solid var(--cor-bordo);
   color: var(--cor-texto);
   text-decoration: none;
   display: flex;

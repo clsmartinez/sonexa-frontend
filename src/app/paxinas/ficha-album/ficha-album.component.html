@@ -27,7 +27,7 @@
           <span>Puntúa:</span>
 
           <div class="estrelas-clickables">
-            <button type="button" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHoverRapida = estrela"
+            <button type="button" class="boton-estrela" *ngFor="let estrela of [1,2,3,4,5]" (mouseenter)="estrelaHoverRapida = estrela"
               (mouseleave)="estrelaHoverRapida = 0" (click)="puntuarRapido(estrela)"
               [class.activa]="estrela <= (estrelaHoverRapida || puntuacionRapida)">
               ★
