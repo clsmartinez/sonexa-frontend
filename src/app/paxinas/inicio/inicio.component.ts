@@ -30,7 +30,7 @@ export class InicioComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // ao entrar na páxina principal cargamos as dúas partes por separado
+    // ao entrar na páxina principal cargamos blog e álbums antes de mostrar o contido
     this.cargarAlbumsPopulares();
     this.cargarUltimaEntradaBlog();
   }
@@ -63,5 +63,10 @@ export class InicioComponent implements OnInit {
         this.cargandoBlog = false;
       }
     });
+  }
+
+  inicioCargando(): boolean {
+    // ata que non rematen as dúas peticións non se mostra o contido da portada
+    return this.cargandoAlbums || this.cargandoBlog;
   }
 }

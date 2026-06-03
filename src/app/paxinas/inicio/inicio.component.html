@@ -1,4 +1,10 @@
-<section id="inicio" class="contedor">
+<section id="inicio" class="contedor" *ngIf="inicioCargando()">
+  <p class="estado-carga">
+    Cargando inicio...
+  </p>
+</section>
+
+<section id="inicio" class="contedor" *ngIf="!inicioCargando()">
   <section id="hero-inicio">
     <div id="texto-hero">
       <img src="/media/logo_blanco.png" alt="Logo Sonexa" id="logo-principal">
@@ -22,15 +28,11 @@
       <h2>Última entrada do blog</h2>
     </div>
 
-    <p class="estado-carga" *ngIf="cargandoBlog">
-      Cargando última entrada...
-    </p>
-
     <p class="mensaxe-inicio" *ngIf="mensaxeBlog">
       {{ mensaxeBlog }}
     </p>
 
-    <article id="entrada-destacada" *ngIf="ultimoPost && !cargandoBlog">
+    <article id="entrada-destacada" *ngIf="ultimoPost">
       <img [src]="blogService.obterUrlImaxe(ultimoPost.imaxe)" [alt]="'Imaxe de ' + ultimoPost.titulo">
 
       <div id="contido-entrada-destacada">
@@ -48,7 +50,7 @@
       </div>
     </article>
 
-    <p class="sen-contido" *ngIf="!ultimoPost && !cargandoBlog && !mensaxeBlog">
+    <p class="sen-contido" *ngIf="!ultimoPost && !mensaxeBlog">
       Aínda non hai entradas publicadas no blog.
     </p>
   </section>
@@ -59,15 +61,11 @@
       <span>Unha selección especial do máis popular</span>
     </div>
 
-    <p class="estado-carga" *ngIf="cargandoAlbums">
-      Cargando álbums populares...
-    </p>
-
     <p class="mensaxe-inicio" *ngIf="mensaxeAlbums">
       {{ mensaxeAlbums }}
     </p>
 
-    <div class="grella-albums" *ngIf="!cargandoAlbums && albumsPopulares.length > 0">
+    <div class="grella-albums" *ngIf="albumsPopulares.length > 0">
       <a class="tarxeta-album" *ngFor="let album of albumsPopulares" [routerLink]="['/album', album.id]">
         <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
 
@@ -78,7 +76,7 @@
       </a>
     </div>
 
-    <p class="sen-contido" *ngIf="!cargandoAlbums && albumsPopulares.length === 0 && !mensaxeAlbums">
+    <p class="sen-contido" *ngIf="albumsPopulares.length === 0 && !mensaxeAlbums">
       Non hai álbums dispoñibles neste momento.
     </p>
   </section>
