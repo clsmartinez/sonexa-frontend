@@ -1,4 +1,4 @@
-.declaracion-responsabilidad {
+#declaracion-responsabilidad {
   min-height: 760px;
   max-width: 900px;
   padding-top: 70px;
@@ -6,7 +6,7 @@
 }
 
 
-.declaracion-responsabilidad p {
+#declaracion-responsabilidad p {
   font-size: 15px;
   line-height: 1.75;
   margin-bottom: 22px;
@@ -16,18 +16,18 @@
 
 @media (max-width: 768px) {
 
-  .declaracion-responsabilidad {
+  #declaracion-responsabilidad {
     padding: 46px 16px 70px;
   }
 
 
-  .declaracion-responsabilidad h1 {
+  #declaracion-responsabilidad h1 {
     font-size: 28px;
     line-height: 1.2;
     margin-bottom: 32px;
   }
 
-  .declaracion-responsabilidad p {
+  #declaracion-responsabilidad p {
     font-size: 14px;
     line-height: 1.7;
     text-align: left;

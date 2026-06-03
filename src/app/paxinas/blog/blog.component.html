@@ -15,11 +15,11 @@
     {{ mensaxeExito }}
   </p>
 
-  <button class="boton-admin-blog" type="button" *ngIf="authService.eAdmin()" (click)="abrirCrear()">
+  <button id="boton-admin-blog" type="button" *ngIf="authService.eAdmin()" (click)="abrirCrear()">
     {{ amosarFormulario ? 'Cancelar' : 'Crear entrada' }}
   </button>
 
-  <form class="formulario-blog" *ngIf="amosarFormulario && authService.eAdmin()" [formGroup]="formularioBlog"
+  <form id="formulario-blog" *ngIf="amosarFormulario && authService.eAdmin()" [formGroup]="formularioBlog"
     (ngSubmit)="gardarPost()">
     <label>
       Título:
@@ -48,7 +48,7 @@
       <input type="file" accept="image/*" (change)="seleccionarImaxe($event)">
     </label>
 
-    <fieldset class="bloque-album-blog">
+    <fieldset id="bloque-album-blog">
       <legend>Álbum relacionado opcional</legend>
 
       <label>
@@ -102,7 +102,7 @@
     </div>
   </article>
 
-  <nav class="paxinacion-blog" *ngIf="posts.length > postsPorPagina" aria-label="Paxinación do blog">
+  <nav id="paxinacion-blog" *ngIf="posts.length > postsPorPagina" aria-label="Paxinación do blog">
     <button type="button" *ngFor="let paxina of obterPaxinas()" [class.activa]="paxina === paginaActual"
       (click)="cambiarPaxina(paxina)">
       {{ paxina }}

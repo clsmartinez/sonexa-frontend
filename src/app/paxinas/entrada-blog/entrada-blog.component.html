@@ -1,4 +1,4 @@
-<article class="entrada-completa contedor">
+<article id="entrada-completa" class="contedor">
   <p *ngIf="cargando">
     Cargando entrada...
   </p>
@@ -10,13 +10,13 @@
   <ng-container *ngIf="post && !cargando">
     <h1>{{ post.titulo }}</h1>
 
-    <img [src]="blogService.obterUrlImaxe(post.imaxe)" [alt]="'Imaxe de ' + post.titulo" class="imaxe-destacada">
+    <img [src]="blogService.obterUrlImaxe(post.imaxe)" [alt]="'Imaxe de ' + post.titulo" id="imaxe-destacada">
 
-    <p class="data-publicacion">
+    <p id="data-publicacion">
       Publicado o {{ post.created_at | date:'dd/MM/yyyy' }}
     </p>
 
-    <div class="album-relacionado" *ngIf="post.album_id">
+    <div id="album-relacionado" *ngIf="post.album_id">
       <p>
         Esta entrada fala de
         <strong>{{ post.album_titulo }}</strong>
@@ -28,7 +28,7 @@
       </a>
     </div>
 
-    <div class="contido-blog">
+    <div id="contido-blog">
       {{ post.contido }}
     </div>
   </ng-container>

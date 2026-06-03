@@ -33,7 +33,7 @@
           Buscando resultados...
         </p>
 
-        <!-- busca por álbum -->
+  
         <ng-container *ngIf="tipoBusca === 'album'">
           <button class="resultado-rapido" *ngFor="let album of resultadosRapidos" type="button"
             (mousedown)="irAoAlbum(album.id)">
@@ -46,7 +46,7 @@
           </button>
         </ng-container>
 
-        <!-- busca por artista -->
+
         <ng-container *ngIf="tipoBusca === 'artista'">
           <button class="resultado-rapido" *ngFor="let artista of resultadosArtistas" type="button"
             (mousedown)="irAoArtista(artista.nome)">
@@ -59,7 +59,7 @@
           </button>
         </ng-container>
 
-        <!-- busca por perfil -->
+
         <ng-container *ngIf="tipoBusca === 'perfil'">
           <button class="resultado-rapido" *ngFor="let usuario of resultadosPerfis" type="button"
             (mousedown)="irAoPerfil(usuario.id)">

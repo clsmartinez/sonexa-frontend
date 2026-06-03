@@ -1,4 +1,4 @@
-.aviso-legal {
+#aviso-legal {
   min-height: 760px;
   max-width: 900px;
   padding-top: 70px;
@@ -6,7 +6,7 @@
 }
 
 
-.aviso-legal p{
+#aviso-legal p{
   font-size: 15px;
   line-height: 1.75;
   margin-bottom: 22px;
@@ -17,17 +17,17 @@
 
 
 @media (max-width: 768px) {
-  .aviso-legal{
+  #aviso-legal{
     padding: 46px 16px 70px;
   }
 
-  .aviso-legal h1 {
+  #aviso-legal h1 {
     font-size: 28px;
     line-height: 1.2;
     margin-bottom: 32px;
   }
 
-  .aviso-legal p{
+  #aviso-legal p{
     font-size: 14px;
     line-height: 1.7;
     text-align: left;

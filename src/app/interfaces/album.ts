@@ -3,8 +3,6 @@ export interface Album {
   titulo: string;
   artista: string;
   portada: string;
-  data: string;
-  xenero: string;
   enlace: string;
   numeroCancions: number;
   mbid?: string;
@@ -28,6 +26,8 @@ export interface ArtistaResultado {
 }
 
 export type TipoBusca = 'album' | 'artista' | 'perfil';
+
+//interfaces da api
 
 export interface LastFmAlbumSearch {
   name: string;

@@ -31,26 +31,26 @@ export class AuthService {
   gardarSesion(resposta: any, lembrarSesion: boolean = false): void {
     // se lembrar sesión está marcado, a sesión queda gardada aínda que se peche o navegador
     // se non está marcado, só dura mentres a pestana ou sesión siga aberta
-    const storage = lembrarSesion ? localStorage : sessionStorage;
+    let storage = lembrarSesion ? localStorage : sessionStorage;
 
     storage.setItem('token', resposta.token);
     storage.setItem('usuario', JSON.stringify(resposta.user));
 
     // limpase o outro storage para non deixar tokens duplicados en dous sitios
-    const outroStorage = lembrarSesion ? sessionStorage : localStorage;
+    let outroStorage = lembrarSesion ? sessionStorage : localStorage;
     outroStorage.removeItem('token');
     outroStorage.removeItem('usuario');
   }
 
   obterToken(): string | null {
     // busca primeiro no localstorage e despois no sessionstorage
-    // así funciona tanto con lembrar sesión como sen el
+    // así funciona tanto con lembrar sesión como sin el
     return localStorage.getItem('token') || sessionStorage.getItem('token');
   }
 
   obterUsuario(): any | null {
     // recupera o usuario gardado en texto e convérteo de novo a obxecto
-    const usuario =
+    let usuario =
       localStorage.getItem('usuario') ||
       sessionStorage.getItem('usuario');
 
@@ -58,7 +58,7 @@ export class AuthService {
   }
 
   estaLogueado(): boolean {
-    // se hai token, consideramos que hai unha sesión activa
+    // se hai token, é que hai unha sesión activa
     return !!this.obterToken();
   }
 
@@ -72,7 +72,7 @@ export class AuthService {
   }
 
   eAdmin(): boolean {
-    // comproba o rol do usuario gardado para mostrar opcións de administración
+    // comproba o rol do usuario gardado para mostrar as opcións de administración
     return this.obterUsuario()?.rol === 'admin';
   }
 }

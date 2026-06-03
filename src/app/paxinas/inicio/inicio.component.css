@@ -1,4 +1,4 @@
-.inicio {
+#inicio {
   min-height: 760px;
   padding-top: 56px;
   padding-bottom: 90px;
@@ -6,7 +6,7 @@
 
 /* bloque principal de benvida */
 
-.hero-inicio {
+#hero-inicio {
   min-height: 320px;
   border: 1px solid var(--cor-bordo);
   display: flex;
@@ -15,12 +15,12 @@
   margin-bottom: 74px;
 }
 
-.texto-hero {
+#texto-hero {
   max-width: 720px;
   text-align: center;
 }
 
-.logo_principal {
+#logo-principal {
   display: block;
   width: 400px;
   max-width: 90%;
@@ -29,7 +29,7 @@
   object-fit: contain;
 }
 
-.texto-hero p {
+#texto-hero p {
   max-width: 560px;
   margin: 0 auto 30px;
   color: var(--cor-texto-suave);
@@ -69,7 +69,7 @@
 
 /* última entrada destacada do blog */
 
-.entrada-destacada {
+#entrada-destacada {
   border: 1px solid var(--cor-bordo);
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -78,26 +78,26 @@
   align-items: center;
 }
 
-.entrada-destacada img {
+#entrada-destacada img {
   width: 100%;
   height: 190px;
   object-fit: cover;
   border-radius: 4px;
 }
 
-.contido-entrada-destacada small {
+#contido-entrada-destacada small {
   display: block;
   color: var(--cor-texto-suave);
   font-weight: 800;
   margin-bottom: 12px;
 }
 
-.contido-entrada-destacada h3 {
+#contido-entrada-destacada h3 {
   font-size: 26px;
   margin-bottom: 16px;
 }
 
-.contido-entrada-destacada p {
+#contido-entrada-destacada p {
   max-width: 650px;
   color: var(--cor-texto-suave);
   line-height: 1.6;
@@ -121,20 +121,15 @@
   flex-direction: column;
   padding: 18px;
   background-color: transparent;
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.tarxeta-album:hover {
-  transform: translateY(-4px);
-  border-color: var(--cor-principal);
-}
 
 .tarxeta-album img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   margin-bottom: 18px;
-  background-color: #111111;
+  background-color: black;
 }
 
 .datos-album h3 {
@@ -163,9 +158,9 @@
   width: fit-content;
   max-width: min(90%, 720px);
   margin: 0 auto 24px;
-  background-color: #ffffff;
-  color: #b00020;
-  border: 1px solid #b00020;
+  background-color: white;
+  color: red;
+  border: 1px solid red;
   padding: 12px 18px;
   border-radius: 8px;
 }
@@ -176,12 +171,12 @@
 }
 
 /* animación do botón de apoio deixase porque forma parte do deseño */
-.boton-apoia {
+#boton-apoia {
   animation: pulso-apoia 1.3s ease-in-out;
   box-shadow: 0 0 0 0 rgba(36, 75, 143, 0.9);
 }
 
-.boton-apoia:hover {
+#boton-apoia:hover {
   animation: none;
   transform: scale(1.08);
 }
@@ -212,11 +207,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .entrada-destacada {
+  #entrada-destacada {
     grid-template-columns: 1fr;
   }
 
-  .logo_principal {
+  #logo-principal {
     width: 330px;
   }
 }
@@ -224,12 +219,12 @@
 /* responsive para móbil */
 
 @media (max-width: 560px) {
-  .logo_principal {
+  #logo-principal {
     width: 260px;
     margin-bottom: 20px;
   }
 
-  .hero-inicio {
+  #hero-inicio {
     min-height: 280px;
   }
 

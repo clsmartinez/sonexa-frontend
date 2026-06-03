@@ -69,11 +69,14 @@ export class UsuarioService {
 
   obterPerfilPublico(id: number) {
     // carga o perfil público dun usuario
-    // agora usa o mesmo endpoint que obterperfil, pero queda máis claro no compoñente
+    // e o mesmo que obterPerfil pero queda máis claro na compoñente
     return this.http.get<UsuarioPerfil>(`${this.apiUrl}/usuarios/${id}`);
   }
 
+
+
   private cabecerasAuth(): HttpHeaders {
+    // bearer indica al backend que o valor enviado é un token de acceso
     // cabeceira común para peticións que precisan token
     return new HttpHeaders({
       Authorization: `Bearer ${this.authService.obterToken()}`

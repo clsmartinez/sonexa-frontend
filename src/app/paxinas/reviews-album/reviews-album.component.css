@@ -24,7 +24,7 @@
 .volver {
   display: inline-block;
   margin-bottom: 24px;
-  color: #ffffff;
+  color: white;
   font-weight: 800;
 }
 
@@ -38,8 +38,8 @@
 }
 
 .tarxeta-review-completa {
-  background-color: #ffffff;
-  color: #111111;
+  background-color: white;
+  color: black;
   padding: 22px;
   border-radius: 12px;
 }
@@ -85,8 +85,8 @@
   width: fit-content;
   margin-top: 10px;
   background-color: transparent;
-  color: #b00020;
-  border: 1px solid #b00020;
+  color: red;
+  border: 1px solid red;
   border-radius: 6px;
   padding: 7px 12px;
   font-weight: 800;

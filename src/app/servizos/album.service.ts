@@ -33,9 +33,9 @@ export class AlbumService {
   }
 
   buscarAlbumsPorTitulo(termo: string, limite: number = 12): Observable<Album[]> {
-    const termoLimpo = termo.trim();
+    let termoLimpo = termo.trim();
 
-    // evítanse chamadas innecesarias cando o texto aínda é moi curto
+    // evítanse busquedas innecesarias cando o texto aínda é moi curto
     if (termoLimpo.length < 2) {
       return of([]);
     }
@@ -65,7 +65,7 @@ export class AlbumService {
   }
 
   buscarAlbumsPorArtista(termo: string, limite: number = 12): Observable<Album[]> {
-    const artista = termo.trim();
+    let artista = termo.trim();
 
     if (artista.length < 2) {
       return of([]);
@@ -86,13 +86,13 @@ export class AlbumService {
         map(resposta => resposta?.results?.artistmatches?.artist || []),
         map((artistas: any[]) => artistas.slice(0, 5)),
 
-        // despois, por cada artista atopado, pídense algúns dos seus álbums principais
+        // despois o switchMap serve para que, por cada artista atopado, pídense algúns dos seus álbums principais
         switchMap((artistas: any[]) => {
           if (artistas.length === 0) {
             return of([]);
           }
 
-          const peticions = artistas.map(artistaAtopado =>
+          let peticions = artistas.map(artistaAtopado =>
             this.http.get<LastFmArtistTopAlbums>(this.lastFmUrl, {
               params: {
                 method: 'artist.gettopalbums',
@@ -105,7 +105,7 @@ export class AlbumService {
               map(resposta => resposta?.topalbums?.album || []),
               map((albums: LastFmAlbumSearch[] | LastFmAlbumSearch) => {
                 // ás veces last.fm devolve un array e outras un único obxecto
-                const listaAlbums = Array.isArray(albums) ? albums : [albums];
+                let listaAlbums = Array.isArray(albums) ? albums : [albums];
 
                 return listaAlbums.map(album => this.mapearDesdeLastFm(album));
               }),
@@ -113,7 +113,7 @@ export class AlbumService {
             )
           );
 
-          // xunta todas as peticións e recorta o resultado ao límite pedido
+          // este forkjoin xunta todas as peticións e recorta o resultado ao límite pedido
           return forkJoin(peticions).pipe(
             map(resultados => resultados.flat().slice(0, limite))
           );
@@ -125,7 +125,7 @@ export class AlbumService {
   obterAlbumPorId(id: string): Observable<DetalleAlbum> {
     // o id propio da app ten formato artista---titulo
     // aquí se separa outra vez para poder pedir o álbum a last.fm
-    const { artista, titulo } = this.obterPartesIdAlbum(id);
+    let { artista, titulo } = this.obterPartesIdAlbum(id);
 
     return this.http
       .get<LastFmAlbumInfo>(this.lastFmUrl, {
@@ -139,17 +139,15 @@ export class AlbumService {
       })
       .pipe(
         map(resposta => {
-          const albumLastFm = resposta.album;
-          const cancions = this.mapearCancions(albumLastFm.tracks?.track);
+          let albumLastFm = resposta.album;
+          let cancions = this.mapearCancions(albumLastFm.tracks?.track);
 
           // aquí se crea o obxecto album co formato que usan os compoñentes
-          const album: Album = {
+          let album: Album = {
             id: this.crearIdAlbum(albumLastFm.artist, albumLastFm.name),
             titulo: albumLastFm.name,
             artista: albumLastFm.artist,
             portada: this.obterImaxeLastFm(albumLastFm.image),
-            data: 'Non dispoñible',
-            xenero: this.obterXenero(albumLastFm.tags?.tag),
             enlace: albumLastFm.url,
             numeroCancions: cancions.length,
             mbid: albumLastFm.mbid
@@ -168,8 +166,6 @@ export class AlbumService {
               titulo,
               artista,
               portada: '/media/album-defecto.png',
-              data: 'Non dispoñible',
-              xenero: 'Música',
               enlace: '',
               numeroCancions: 0
             },
@@ -181,11 +177,11 @@ export class AlbumService {
 
   obterAlbumsPopulares(limite: number = 12): Observable<Album[]> {
     // neste caso uso a etiqueta rock para ter unha lista estable de álbums populares
-    const url = `${this.lastFmUrl}?method=tag.gettopalbums&tag=rock&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+    let url = `${this.lastFmUrl}?method=tag.gettopalbums&tag=rock&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
 
     return this.http.get<any>(url).pipe(
       map(resposta => {
-        const albums = resposta.albums?.album || [];
+        let albums = resposta.albums?.album || [];
 
         return albums.map((album: any) => this.mapearDesdeLastFm(album));
       }),
@@ -197,12 +193,12 @@ export class AlbumService {
   }
 
   obterAlbumsArtista(nomeArtista: string, limite: number = 24): Observable<Album[]> {
-    // úsase na ficha dun artista para mostrar unha grella cos seus álbums
-    const url = `${this.lastFmUrl}?method=artist.gettopalbums&artist=${encodeURIComponent(nomeArtista)}&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
+    // úsase na ficha dun artista para mostrar os seus álbums
+    let url = `${this.lastFmUrl}?method=artist.gettopalbums&artist=${encodeURIComponent(nomeArtista)}&api_key=${this.lastFmApiKey}&format=json&limit=${limite}`;
 
     return this.http.get<any>(url).pipe(
       map(resposta => {
-        const albums = resposta.topalbums?.album || [];
+        let albums = resposta.topalbums?.album || [];
 
         return albums
           .map((album: any) => this.mapearDesdeLastFm(album))
@@ -216,7 +212,7 @@ export class AlbumService {
   }
 
   buscarArtistas(termo: string, limite: number = 12): Observable<ArtistaResultado[]> {
-    const termoLimpo = termo.trim();
+    let termoLimpo = termo.trim();
 
     if (termoLimpo.length < 2) {
       return of([]);
@@ -242,7 +238,7 @@ export class AlbumService {
             return of([]);
           }
 
-          const peticions = artistas.map(artista =>
+          let peticions = artistas.map(artista =>
             this.http.get<LastFmArtistTopAlbums>(this.lastFmUrl, {
               params: {
                 method: 'artist.gettopalbums',
@@ -253,10 +249,10 @@ export class AlbumService {
               }
             }).pipe(
               map(resposta => {
-                const albums = resposta?.topalbums?.album || [];
-                const primeiroAlbum = Array.isArray(albums) ? albums[0] : albums;
+                let albums = resposta?.topalbums?.album || [];
+                let primeiroAlbum = Array.isArray(albums) ? albums[0] : albums;
 
-                const albumDestacado = primeiroAlbum
+                let albumDestacado = primeiroAlbum
                   ? this.mapearDesdeLastFm(primeiroAlbum)
                   : undefined;
 
@@ -273,6 +269,7 @@ export class AlbumService {
               }))
             )
           );
+          // o forkjoin xunta todas as peticións e espera a que acaben todas
 
           return forkJoin(peticions);
         }),
@@ -282,15 +279,13 @@ export class AlbumService {
 
   private mapearDesdeLastFm(album: LastFmAlbumSearch): Album {
     // converte o formato de last.fm ao formato simple que usa sonexa
-    const nomeArtista = this.obterNomeArtista(album.artist);
+    let nomeArtista = this.obterNomeArtista(album.artist);
 
     return {
       id: this.crearIdAlbum(nomeArtista, album.name),
       titulo: album.name,
       artista: nomeArtista,
       portada: this.obterImaxeLastFm(album.image),
-      data: 'Non dispoñible',
-      xenero: 'Música',
       enlace: album.url,
       numeroCancions: 0,
       mbid: album.mbid
@@ -308,13 +303,13 @@ export class AlbumService {
 
   private crearIdAlbum(artista: string, titulo: string): string {
     // créase un id propio porque last.fm non sempre dá un mbid fiable
-    // codificar as partes evita problemas con espazos, acentos ou barras
+    // codificar as partes evita problemas cos espazos acentos ...
     return `${encodeURIComponent(artista)}---${encodeURIComponent(titulo)}`;
   }
 
   private obterPartesIdAlbum(id: string): { artista: string; titulo: string } {
     // desfai o id propio artista---titulo para volver aos datos separados
-    const partes = id.split('---');
+    let partes = id.split('---');
 
     return {
       artista: decodeURIComponent(partes[0] || ''),
@@ -329,24 +324,11 @@ export class AlbumService {
       return '/media/album-defecto.png';
     }
 
-    const imaxeGrande = [...imaxes].reverse().find(imaxe => imaxe['#text']);
+    let imaxeGrande = [...imaxes].reverse().find(imaxe => imaxe['#text']);
 
     return imaxeGrande?.['#text'] || '/media/album-defecto.png';
   }
 
-  private obterXenero(tags?: { name: string }[] | { name: string }): string {
-    // colle o primeiro xénero que veña de last.fm
-    // se non hai etiquetas, ponse música como valor xenérico
-    if (!tags) {
-      return 'Música';
-    }
-
-    if (Array.isArray(tags)) {
-      return tags[0]?.name || 'Música';
-    }
-
-    return tags.name || 'Música';
-  }
 
   private mapearCancions(track?: any[] | any): Cancion[] {
     // igual que cos álbums, last.fm pode devolver unha canción soa ou un array
@@ -354,7 +336,7 @@ export class AlbumService {
       return [];
     }
 
-    const lista = Array.isArray(track) ? track : [track];
+    let lista = Array.isArray(track) ? track : [track];
 
     return lista.map((cancion, index) => ({
       titulo: cancion.name,

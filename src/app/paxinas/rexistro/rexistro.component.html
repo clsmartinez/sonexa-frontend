@@ -1,4 +1,4 @@
-<section class="rexistro contedor">
+<section id="rexistro" class="contedor">
   <h1>Crear conta</h1>
 
   <p class="mensaxe-rexistro mensaxe-erro" *ngIf="mensaxeErro">
@@ -9,7 +9,7 @@
     {{ mensaxeExito }}
   </p>
 
-  <form class="formulario-rexistro" [formGroup]="formularioRexistro" (ngSubmit)="rexistrarse()">
+  <form id="formulario-rexistro" [formGroup]="formularioRexistro" (ngSubmit)="rexistrarse()">
     <label>
       Nome completo:
       <input type="text" formControlName="name" placeholder="Ex: Carlos Martínez">

@@ -1,7 +1,7 @@
-<section class="inicio contedor">
-  <section class="hero-inicio">
-    <div class="texto-hero">
-      <img src="/media/logo_blanco.png" alt="Logo Sonexa" class="logo_principal">
+<section id="inicio" class="contedor">
+  <section id="hero-inicio">
+    <div id="texto-hero">
+      <img src="/media/logo_blanco.png" alt="Logo Sonexa" id="logo-principal">
 
       <p>
         Descubre álbums, consulta reseñas e comparte a túa opinión sobre a música que escoitas.
@@ -11,7 +11,7 @@
         Ir ao blog
       </a>
 
-      <a href="https://buymeacoffee.com/sonexa" target="_blank" rel="noopener noreferrer" class="botón boton-apoia">
+      <a href="https://buymeacoffee.com/sonexa" target="_blank" rel="noopener noreferrer" class="botón" id="boton-apoia">
         Apoia Sonexa
       </a>
     </div>
@@ -30,10 +30,10 @@
       {{ mensaxeBlog }}
     </p>
 
-    <article class="entrada-destacada" *ngIf="ultimoPost && !cargandoBlog">
+    <article id="entrada-destacada" *ngIf="ultimoPost && !cargandoBlog">
       <img [src]="blogService.obterUrlImaxe(ultimoPost.imaxe)" [alt]="'Imaxe de ' + ultimoPost.titulo">
 
-      <div class="contido-entrada-destacada">
+      <div id="contido-entrada-destacada">
         <small>Sonexa Blog</small>
 
         <h3>{{ ultimoPost.titulo }}</h3>

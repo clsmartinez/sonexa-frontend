@@ -19,7 +19,7 @@ export class ReviewService {
   obterReviewsAlbum(albumId: string) {
     // prepara o id do álbum para poder mandalo na url sen problemas
     // isto é necesario porque o id leva artista e título, e pode conter espazos ou caracteres raros
-    const albumIdPreparado = encodeURIComponent(albumId);
+    let albumIdPreparado = encodeURIComponent(albumId);
 
     return this.http.get<Review[]>(
       `${this.apiUrl}/albums/${albumIdPreparado}/reviews`
@@ -51,6 +51,7 @@ export class ReviewService {
   }
 
   private cabecerasAuth(): HttpHeaders {
+    // bearer indica al backend que o valor enviado é un token de acceso
     // método privado para non repetir a cabeceira de autorización en cada petición
     // se non hai token, o backend simplemente rexeitará a petición protexida
     return new HttpHeaders({

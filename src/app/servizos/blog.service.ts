@@ -63,7 +63,7 @@ export class BlogService {
   obterUrlImaxe(ruta?: string): string {
     // devolve unha imaxe por defecto se a entrada non ten imaxe gardada
     if (!ruta) {
-      return '/media/imgs/blog-defecto.jpg';
+      return '/media/blog-defecto.png';
     }
 
     // se hai ruta, constrúese a url completa do storage de laravel
@@ -71,6 +71,7 @@ export class BlogService {
   }
 
   private cabecerasAuth(): HttpHeaders {
+    // bearer indica al backend que o valor enviado é un token de acceso
     // evita repetir a cabeceira bearer en crear, editar e eliminar
     return new HttpHeaders({
       Authorization: `Bearer ${this.authService.obterToken()}`

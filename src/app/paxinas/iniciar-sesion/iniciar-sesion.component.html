@@ -1,11 +1,11 @@
-<section class="iniciar-sesion contedor">
+<section id="iniciar-sesion" class="contedor">
   <h1>Iniciar sesión</h1>
 
   <p class="mensaxe-login mensaxe-erro" *ngIf="mensaxeErro">
     {{ mensaxeErro }}
   </p>
 
-  <form class="formulario-login" [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
+  <form id="formulario-login" [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
     <label>
       Correo:
       <input type="email" formControlName="email" placeholder="correo@exemplo.com">
@@ -24,7 +24,7 @@
       A contrasinal é obrigatoria.
     </small>
 
-    <label class="checkbox-sesion">
+    <label id="checkbox-sesion">
       <input type="checkbox" formControlName="lembrarSesion">
       Manter sesión iniciada
     </label>
