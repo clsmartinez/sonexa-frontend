@@ -73,7 +73,7 @@ export class IniciarSesionComponent implements OnInit {
   }
 
   campoInvalido(campo: string): boolean {
-    const control = this.formularioLogin.get(campo);
+    let control = this.formularioLogin.get(campo);
     return !!control && control.invalid && control.touched;
   }
 }

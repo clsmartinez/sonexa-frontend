@@ -54,7 +54,7 @@ export class PerfilComponent implements OnInit {
     });
 
     this.route.paramMap.subscribe(async params => {
-      const idPerfil = params.get('id');
+      let idPerfil = params.get('id');
 
       this.cargandoPerfil = true;
       this.mensaxe = '';
@@ -83,7 +83,7 @@ export class PerfilComponent implements OnInit {
     this.mensaxe = '';
 
     try {
-      const usuario = this.authService.obterUsuario();
+      let usuario = this.authService.obterUsuario();
 
       this.formularioPerfil.patchValue({
         nome_usuario: usuario?.nome_usuario || '',
@@ -108,7 +108,7 @@ export class PerfilComponent implements OnInit {
     this.mensaxe = '';
 
     try {
-      const usuario = await firstValueFrom(
+      let usuario = await firstValueFrom(
         this.usuarioService.obterPerfilPublico(id)
       );
 
@@ -129,7 +129,7 @@ export class PerfilComponent implements OnInit {
       return;
     }
 
-    const usuario = this.authService.obterUsuario();
+    let usuario = this.authService.obterUsuario();
 
     this.formularioPerfil.patchValue({
       nome_usuario: usuario?.nome_usuario || '',
@@ -145,8 +145,8 @@ export class PerfilComponent implements OnInit {
 
   seleccionarAvatar(evento: Event): void {
     // só se garda o arquivo, a subida real faise ao gardar o formulario
-    const input = evento.target as HTMLInputElement;
-    const arquivo = input.files?.[0];
+    let input = evento.target as HTMLInputElement;
+    let arquivo = input.files?.[0];
 
     if (!arquivo) {
       return;
@@ -165,8 +165,8 @@ export class PerfilComponent implements OnInit {
       return;
     }
 
-    const valores = this.formularioPerfil.value;
-    const formData = new FormData();
+    let valores = this.formularioPerfil.value;
+    let formData = new FormData();
 
     formData.append('nome_usuario', valores.nome_usuario.trim());
     formData.append('bio', valores.bio || '');
@@ -231,12 +231,12 @@ export class PerfilComponent implements OnInit {
   }
 
   obterEstrelas(puntuacion: number): string {
-    const valor = Number(puntuacion) || 0;
+    let valor = Number(puntuacion) || 0;
     return '★'.repeat(valor) + '☆'.repeat(5 - valor);
   }
 
   obterNomePerfil(): string {
-    const usuario = this.ePerfilPublico
+    let usuario = this.ePerfilPublico
       ? this.perfilPublico
       : this.authService.obterUsuario();
 
@@ -248,7 +248,7 @@ export class PerfilComponent implements OnInit {
   }
 
   obterAvatarPerfil(): string {
-    const usuario = this.ePerfilPublico
+    let usuario = this.ePerfilPublico
       ? this.perfilPublico
       : this.authService.obterUsuario();
 
@@ -258,4 +258,68 @@ export class PerfilComponent implements OnInit {
   tenAvatar(): boolean {
     return !!this.obterAvatarPerfil();
   }
+
+  obterRolPerfil(): string {
+  const usuario = this.ePerfilPublico
+    ? this.perfilPublico
+    : this.authService.obterUsuario();
+
+  return usuario?.rol || 'usuario';
+}
+
+obterBioPerfil(): string {
+  const usuario = this.ePerfilPublico
+    ? this.perfilPublico
+    : this.authService.obterUsuario();
+
+  return usuario?.bio || '';
+}
+
+podeCambiarRolPerfil(): boolean {
+  const usuarioLogueado = this.authService.obterUsuario();
+
+  if (!this.ePerfilPublico || !this.perfilPublico || !usuarioLogueado) {
+    return false;
+  }
+
+  return (
+    this.authService.eAdmin() &&
+    this.perfilPublico.id !== usuarioLogueado.id
+  );
+}
+
+cambiarRolPerfil(): void {
+  if (!this.perfilPublico) {
+    return;
+  }
+
+  const novoRol = this.perfilPublico.rol === 'admin'
+    ? 'usuario'
+    : 'admin';
+
+  this.usuarioService.cambiarRolUsuario(this.perfilPublico.id, novoRol).subscribe({
+    next: usuarioActualizado => {
+      this.perfilPublico = usuarioActualizado;
+      this.mensaxe = '';
+      this.mensaxeExito = novoRol === 'admin'
+        ? 'Usuario convertido en administrador.'
+        : 'Permisos de administrador retirados.';
+
+      setTimeout(() => {
+        this.mensaxeExito = '';
+      }, 2500);
+    },
+    error: erro => {
+      console.error('Erro ao cambiar rol:', erro);
+
+      if (erro.status === 403) {
+        this.mensaxe = 'Non tes permisos para cambiar o rol deste usuario.';
+      } else {
+        this.mensaxe = 'Non se puido cambiar o rol do usuario.';
+      }
+
+      this.mensaxeExito = '';
+    }
+  });
+}
 }

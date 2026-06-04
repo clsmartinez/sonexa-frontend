@@ -64,7 +64,7 @@ export class FichaAlbumComponent implements OnInit {
     });
 
     this.route.paramMap.subscribe(async params => {
-      const id = params.get('id');
+      let id = params.get('id');
 
       if (!id) {
         this.mensaxe = 'Non se atopou o álbum.';
@@ -90,14 +90,14 @@ export class FichaAlbumComponent implements OnInit {
     this.postsBlogAlbum = [];
 
     try {
-      const detalle = await firstValueFrom(
+      let detalle = await firstValueFrom(
         this.albumService.obterAlbumPorId(id)
       );
 
       this.album = detalle.album;
       this.cancions = detalle.cancions;
 
-      const [reviews, postsBlog] = await Promise.all([
+      let [reviews, postsBlog] = await Promise.all([
         firstValueFrom(this.reviewService.obterReviewsAlbum(this.album.id)),
         firstValueFrom(this.blogService.obterPostsAlbum(this.album.id))
       ]);
@@ -120,11 +120,11 @@ export class FichaAlbumComponent implements OnInit {
       return 'Sen puntuacións';
     }
 
-    const suma = this.reviews.reduce((total, review) => {
+    let suma = this.reviews.reduce((total, review) => {
       return total + Number(review.puntuacion);
     }, 0);
 
-    const media = suma / this.reviews.length;
+    let media = suma / this.reviews.length;
 
     return media.toFixed(1) + ' / 5';
   }
@@ -143,7 +143,7 @@ export class FichaAlbumComponent implements OnInit {
 
     this.puntuacionRapida = puntuacion;
 
-    const review: Review = {
+    let review: Review = {
       album_id: this.album.id,
       album_titulo: this.album.titulo,
       album_artista: this.album.artista,
@@ -175,7 +175,7 @@ export class FichaAlbumComponent implements OnInit {
     }
 
     try {
-      const [reviews, postsBlog] = await Promise.all([
+      let [reviews, postsBlog] = await Promise.all([
         firstValueFrom(this.reviewService.obterReviewsAlbum(this.album.id)),
         firstValueFrom(this.blogService.obterPostsAlbum(this.album.id))
       ]);
@@ -224,9 +224,9 @@ export class FichaAlbumComponent implements OnInit {
       return;
     }
 
-    const valores = this.formularioReview.value;
+    let valores = this.formularioReview.value;
 
-    const review: Review = {
+    let review: Review = {
       album_id: this.album.id,
       album_titulo: this.album.titulo,
       album_artista: this.album.artista,
@@ -253,12 +253,6 @@ export class FichaAlbumComponent implements OnInit {
       error: erro => {
         console.error('Erro ao gardar review:', erro);
 
-        if (erro.status === 422) {
-          this.mensaxe = 'A reseña non cumpre os límites permitidos.';
-        } else {
-          this.mensaxe = 'Non se puido gardar a reseña.';
-        }
-
         this.mensaxeExito = '';
       }
     });
@@ -269,13 +263,13 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   obterEstrelas(puntuacion: number): string {
-    const valor = Number(puntuacion) || 0;
+    let valor = Number(puntuacion) || 0;
     return '★'.repeat(valor) + '☆'.repeat(5 - valor);
   }
 
   podeEliminarReview(review: Review): boolean {
     // deixa borrar unha reseña se é do usuario actual ou se o usuario é admin
-    const usuario = this.authService.obterUsuario();
+    let usuario = this.authService.obterUsuario();
 
     if (!usuario) {
       return false;
@@ -293,9 +287,7 @@ export class FichaAlbumComponent implements OnInit {
       return;
     }
 
-    if (!confirm('Seguro que queres eliminar esta reseña?')) {
-      return;
-    }
+    
 
     this.reviewService.eliminarReview(id).subscribe({
       next: async () => {
@@ -314,7 +306,7 @@ export class FichaAlbumComponent implements OnInit {
   }
 
   campoReviewInvalido(campo: string): boolean {
-    const control = this.formularioReview.get(campo);
+    let control = this.formularioReview.get(campo);
     return !!control && control.invalid && control.touched;
   }
 

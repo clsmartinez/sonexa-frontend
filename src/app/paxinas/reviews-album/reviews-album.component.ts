@@ -31,7 +31,7 @@ export class ReviewsAlbumComponent implements OnInit {
 
   ngOnInit(): void {
     // colle o id do álbum desde a ruta para cargar primeiro a ficha
-    const id = this.route.snapshot.paramMap.get('id');
+    let id = this.route.snapshot.paramMap.get('id');
 
     if (!id) {
       this.mensaxe = 'Non se atopou o álbum.';
@@ -70,13 +70,13 @@ export class ReviewsAlbumComponent implements OnInit {
   }
 // recolle as estrelas e as repite para o factor visual
   obterEstrelas(puntuacion: number): string {
-    const valor = Number(puntuacion) || 0;
+    let valor = Number(puntuacion) || 0;
     return '★'.repeat(valor) + '☆'.repeat(5 - valor);
   }
 
   podeEliminarReview(review: Review): boolean {
     // pode borrar a reseña o seu autor ou un usuario administrador
-    const usuario = this.authService.obterUsuario();
+    let usuario = this.authService.obterUsuario();
 
     if (!usuario) {
       return false;

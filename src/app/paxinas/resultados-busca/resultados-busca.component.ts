@@ -138,4 +138,9 @@ export class ResultadosBuscaComponent implements OnInit {
       this.perfis.length > 0
     );
   }
+
+  cargarImaxePorDefecto(evento: Event) {
+    let imaxe = evento.target as HTMLImageElement;
+    imaxe.src = '/media/album-defecto.png';
+  }
 }

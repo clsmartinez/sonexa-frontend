@@ -76,9 +76,15 @@
   cursor: pointer;
 }
 
-.boton-editar-perfil:hover {
-  background-color: white;
-  color: var(--cor-principal);
+.facer-admin {
+  width: fit-content;
+  background-color: var(--cor-principal);
+  color: white;
+  border: 1px solid white;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .boton-pechar-sesion {

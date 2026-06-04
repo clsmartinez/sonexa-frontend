@@ -37,7 +37,7 @@
         <ng-container *ngIf="tipoBusca === 'album'">
           <button class="resultado-rapido" *ngFor="let album of resultadosRapidos" type="button"
             (mousedown)="irAoAlbum(album.id)">
-            <img [src]="album.portada" [alt]="'Portada de ' + album.titulo">
+            <img [src]="album.portada" [alt]="'Portada de ' + album.titulo" (error)="cargarImaxePorDefecto($event)">
 
             <span class="datos-resultado">
               <strong>{{ album.titulo }}</strong>
@@ -50,7 +50,7 @@
         <ng-container *ngIf="tipoBusca === 'artista'">
           <button class="resultado-rapido" *ngFor="let artista of resultadosArtistas" type="button"
             (mousedown)="irAoArtista(artista.nome)">
-            <img [src]="artista.imaxe" [alt]="'Imaxe de ' + artista.nome">
+            <img [src]="artista.imaxe" [alt]="'Imaxe de ' + artista.nome" (error)="cargarImaxePorDefecto($event)">
 
             <span class="datos-resultado">
               <strong>{{ artista.nome }}</strong>

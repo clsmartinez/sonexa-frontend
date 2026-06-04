@@ -73,7 +73,7 @@ export class BlogComponent implements OnInit {
 
   seleccionarImaxe(evento: Event): void {
     // garda a primeira imaxe seleccionada para metela logo no formdata
-    const input = evento.target as HTMLInputElement;
+    let input = evento.target as HTMLInputElement;
     this.imaxe = input.files?.[0];
   }
 
@@ -129,8 +129,8 @@ export class BlogComponent implements OnInit {
       return;
     }
 
-    const valores = this.formularioBlog.value;
-    const formData = new FormData();
+    let valores = this.formularioBlog.value;
+    let formData = new FormData();
 
     formData.append('titulo', valores.titulo.trim());
     formData.append('contido', valores.contido.trim());
@@ -142,7 +142,7 @@ export class BlogComponent implements OnInit {
       formData.append('imaxe', this.imaxe);
     }
 
-    const peticion = this.postEditando
+    let peticion = this.postEditando
       ? this.blogService.actualizarPost(this.postEditando.id, formData)
       : this.blogService.crearPost(formData);
 
@@ -229,20 +229,20 @@ export class BlogComponent implements OnInit {
       }
     }
 
-    const partes = idNormalizado.split('---');
+    let partes = idNormalizado.split('---');
 
     if (partes.length !== 2) {
       return id.trim();
     }
 
-    const artista = partes[0].trim();
-    const titulo = partes[1].trim();
+    let artista = partes[0].trim();
+    let titulo = partes[1].trim();
 
-    return `${encodeURIComponent(artista)}---${encodeURIComponent(titulo)}`;
+    return '${encodeURIComponent(artista)}---${encodeURIComponent(titulo)}';
   }
 
   campoBlogInvalido(campo: string): boolean {
-    const control = this.formularioBlog.get(campo);
+    let control = this.formularioBlog.get(campo);
     return !!control && control.invalid && control.touched;
   }
 
@@ -252,8 +252,8 @@ export class BlogComponent implements OnInit {
 
   obterPostsPaxinados(): BlogPost[] {
     // colle só os posts que pertencen á páxina actual
-    const inicio = (this.paginaActual - 1) * this.postsPorPagina;
-    const fin = inicio + this.postsPorPagina;
+    let inicio = (this.paginaActual - 1) * this.postsPorPagina;
+    let fin = inicio + this.postsPorPagina;
 
     return this.posts.slice(inicio, fin);
   }
@@ -263,7 +263,7 @@ export class BlogComponent implements OnInit {
   }
 
   obterPaxinas(): number[] {
-    const total = this.obterTotalPaxinas();
+    let total = this.obterTotalPaxinas();
 
     return Array.from({ length: total }, (_, index) => index + 1);
   }

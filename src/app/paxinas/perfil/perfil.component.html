@@ -10,22 +10,24 @@
       {{ obterInicialPerfil() }}
     </div>
 
-    <img
-      class="avatar-perfil-grande imaxe-avatar"
-      *ngIf="tenAvatar()"
-      [src]="obterAvatarPerfil()"
-      [alt]="'Avatar de ' + obterNomePerfil()"
-    >
+    <img class="avatar-perfil-grande imaxe-avatar" *ngIf="tenAvatar()" [src]="obterAvatarPerfil()"
+      [alt]="'Avatar de ' + obterNomePerfil()">
 
     <h1>{{ obterNomePerfil() }}</h1>
 
     <p class="rol-perfil">
-      {{ authService.obterUsuario()?.rol }}
+      {{ obterRolPerfil() }}
     </p>
 
-    <p class="bio-perfil" *ngIf="authService.obterUsuario()?.bio">
-      {{ authService.obterUsuario()?.bio }}
+    <p class="bio-perfil" *ngIf="obterBioPerfil()">
+      {{ obterBioPerfil() }}
     </p>
+
+    <div class="accions-admin-perfil" *ngIf="podeCambiarRolPerfil()">
+      <button class="facer-admin" type="button" (click)="cambiarRolPerfil()">
+        {{ perfilPublico?.rol === 'admin' ? 'Quitar admin' : 'Facer admin' }}
+      </button>
+    </div>
 
     <div class="accions-perfil" *ngIf="!ePerfilPublico">
       <button class="boton-editar-perfil" type="button" (click)="abrirEdicionPerfil()">
@@ -37,12 +39,8 @@
       </button>
     </div>
 
-    <form
-      class="formulario-perfil"
-      *ngIf="modoEditar && !ePerfilPublico && formularioPerfil"
-      [formGroup]="formularioPerfil"
-      (ngSubmit)="gardarCambiosPerfil()"
-    >
+    <form class="formulario-perfil" *ngIf="modoEditar && !ePerfilPublico && formularioPerfil"
+      [formGroup]="formularioPerfil" (ngSubmit)="gardarCambiosPerfil()">
       <label>
         Nome de usuario:
         <input type="text" formControlName="nome_usuario">
@@ -80,11 +78,7 @@
     <div class="grella-reseñas" *ngIf="reviews.length > 0">
       <article class="reseña-usuario" *ngFor="let review of reviews">
         <a class="ligazon-album" [routerLink]="['/album', review.album_id]">
-          <img
-            *ngIf="review.album_portada"
-            [src]="review.album_portada"
-            [alt]="'Portada de ' + review.album_titulo"
-          >
+          <img *ngIf="review.album_portada" [src]="review.album_portada" [alt]="'Portada de ' + review.album_titulo">
 
           <div>
             <p>
@@ -106,12 +100,8 @@
           {{ review.contido }}
         </small>
 
-        <button
-          class="boton-eliminar-review"
-          type="button"
-          *ngIf="!ePerfilPublico || authService.eAdmin()"
-          (click)="eliminarReview(review.id)"
-        >
+        <button class="boton-eliminar-review" type="button" *ngIf="!ePerfilPublico || authService.eAdmin()"
+          (click)="eliminarReview(review.id)">
           Eliminar
         </button>
       </article>

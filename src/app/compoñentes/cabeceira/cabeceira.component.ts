@@ -19,6 +19,7 @@ import { AlbumService } from '../../servizos/album.service';
   styleUrl: './cabeceira.component.css'
 })
 export class CabeceiraComponent implements OnInit {
+
   termoBusca = '';
   tipoBusca: TipoBusca = 'album';
 
@@ -45,7 +46,7 @@ export class CabeceiraComponent implements OnInit {
         debounceTime(350),
         distinctUntilChanged(),
         switchMap(termo => {
-          const termoLimpo = termo.trim();
+          let termoLimpo = termo.trim();
 
           this.limparResultados();
 
@@ -89,7 +90,7 @@ export class CabeceiraComponent implements OnInit {
   }
 
   escribirBusca(): void {
-    const termo = this.termoBusca.trim();
+    let termo = this.termoBusca.trim();
 
     this.amosarResultados = termo.length >= 2;
 
@@ -111,7 +112,7 @@ export class CabeceiraComponent implements OnInit {
   }
 
   buscarConEnter(): void {
-    const termo = this.termoBusca.trim();
+    let termo = this.termoBusca.trim();
 
     if (termo.length < 2) {
       return;
@@ -171,7 +172,7 @@ export class CabeceiraComponent implements OnInit {
   }
 
   obterInicialUsuario(usuario: UsuarioPerfil): string {
-    const nome = usuario.nome_usuario || usuario.name || 'U';
+    let nome = usuario.nome_usuario || usuario.name || 'U';
     return nome.charAt(0).toUpperCase();
   }
 
@@ -186,5 +187,10 @@ export class CabeceiraComponent implements OnInit {
       this.resultadosArtistas.length === 0 &&
       this.resultadosPerfis.length === 0
     );
+  }
+
+  cargarImaxePorDefecto(evento: Event) {
+    let imaxe = evento.target as HTMLImageElement;
+    imaxe.src = '/media/album-defecto.png';
   }
 }

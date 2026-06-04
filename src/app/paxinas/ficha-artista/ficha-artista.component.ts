@@ -27,7 +27,7 @@ export class FichaArtistaComponent implements OnInit {
   ngOnInit(): void {
     // colle o nome do artista desde a url e carga os seus álbums
     this.route.paramMap.subscribe(params => {
-      const nome = params.get('nome');
+      let nome = params.get('nome');
 
       if (!nome) {
         this.mensaxe = 'Non se indicou ningún artista.';

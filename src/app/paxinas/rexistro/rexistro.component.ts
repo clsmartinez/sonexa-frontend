@@ -63,7 +63,7 @@ export class RexistroComponent implements OnInit {
       return;
     }
 
-    const datos = {
+    let datos = {
       name: this.formularioRexistro.value.name.trim(),
       nome_usuario: this.formularioRexistro.value.nome_usuario.trim(),
       email: this.formularioRexistro.value.email.trim(),
@@ -93,7 +93,7 @@ export class RexistroComponent implements OnInit {
   }
 
   campoInvalido(campo: string): boolean {
-    const control = this.formularioRexistro.get(campo);
+    let control = this.formularioRexistro.get(campo);
     return !!control && control.invalid && control.touched;
   }
 
@@ -106,8 +106,8 @@ export class RexistroComponent implements OnInit {
 
   private contrasinaisCoinciden(control: AbstractControl): ValidationErrors | null {
     // validador xeral do formulario para comprobar que as dúas contrasinais sexan iguais
-    const password = control.get('password')?.value;
-    const repetirPassword = control.get('repetirPassword')?.value;
+    let password = control.get('password')?.value;
+    let repetirPassword = control.get('repetirPassword')?.value;
 
     if (!password || !repetirPassword) {
       return null;

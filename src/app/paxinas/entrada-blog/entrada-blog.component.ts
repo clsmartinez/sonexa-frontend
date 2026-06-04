@@ -22,7 +22,7 @@ export class EntradaBlogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    let id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.blogService.obterPost(id).subscribe({
       next: post => {
